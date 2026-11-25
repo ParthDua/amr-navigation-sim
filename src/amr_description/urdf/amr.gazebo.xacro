@@ -1,0 +1,224 @@
+<?xml version="1.0"?>
+<!-- Gazebo Fortress (ignition-gazebo 6) parts: friction, sensors with noise, plugins.
+     Topics here are Gazebo topics; amr_gazebo/config/bridge.yaml maps them to ROS.
+     <ignition_frame_id> sets the frame_id the bridge puts in each ROS message:
+     without it Gazebo uses names like "amr/base_link/lidar". -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ===== Friction: wheels grip, caster slides ===== -->
+  <gazebo reference="left_wheel">
+    <mu1>${P['wheel']['mu']}</mu1><mu2>${P['wheel']['mu']}</mu2>
+  </gazebo>
+  <gazebo reference="right_wheel">
+    <mu1>${P['wheel']['mu']}</mu1><mu2>${P['wheel']['mu']}</mu2>
+  </gazebo>
+  <gazebo reference="caster_link">
+    <mu1>${P['caster']['mu']}</mu1><mu2>${P['caster']['mu']}</mu2>
+  </gazebo>
+
+  <!-- ===== 2D LiDAR (GPU ray casting) with Gaussian range noise ===== -->
+  <xacro:property name="L" value="${P['lidar']}"/>
+  <gazebo reference="lidar_link">
+    <sensor name="lidar" type="gpu_lidar">
+      <ignition_frame_id>lidar_link</ignition_frame_id>
+      <topic>scan</topic>
+      <update_rate>${L['rate']}</update_rate>
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>${L['samples']}</samples>
+            <resolution>1</resolution>
+            <min_angle>${-pi}</min_angle>
+            <max_angle>${pi - 2*pi/L['samples']}</max_angle>
+          </horizontal>
+          <vertical>
+            <samples>1</samples>
+            <resolution>1</resolution>
+            <min_angle>0</min_angle>
+            <max_angle>0</max_angle>
+          </vertical>
+        </scan>
+        <range>
+          <min>${L['min_range']}</min>
+          <max>${L['max_range']}</max>
+          <resolution>0.01</resolution>
+        </range>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>${L['noise_stddev']}</stddev>
+        </noise>
+      </lidar>
+    </sensor>
+  </gazebo>
+
+  <!-- ===== Ultrasonics ===== -->
+  <!-- Fortress has no sonar sensor. Each ultrasonic is a tiny GPU LiDAR: a 5 x 3 fan of
+       rays spread over the beam cone. amr_drivers/ultrasonic_to_range (Saturday) takes the
+       closest ray and publishes sensor_msgs/Range, which is what a real sonar reports. -->
+  <xacro:macro name="ultrasonic_sensor" params="name">
+    <gazebo reference="${name}_link">
+      <sensor name="${name}" type="gpu_lidar">
+        <ignition_frame_id>${name}_link</ignition_frame_id>
+        <topic>ultrasonic/${name}/scan</topic>
+        <update_rate>${US['rate']}</update_rate>
+        <always_on>true</always_on>
+        <visualize>false</visualize>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>${US['rays_h']}</samples>
+              <resolution>1</resolution>
+              <min_angle>${-US['cone']/2}</min_angle>
+              <max_angle>${US['cone']/2}</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>${US['rays_v']}</samples>
+              <resolution>1</resolution>
+              <min_angle>${-US['cone_down']}</min_angle>
+              <max_angle>${US['cone_up']}</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>${US['min_range']}</min>
+            <max>${US['max_range']}</max>
+            <resolution>0.01</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>${US['noise_stddev']}</stddev>
+          </noise>
+        </lidar>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+  <xacro:ultrasonic_sensor name="us_front_left"/>
+  <xacro:ultrasonic_sensor name="us_front_right"/>
+  <xacro:ultrasonic_sensor name="us_rear_left"/>
+  <xacro:ultrasonic_sensor name="us_rear_right"/>
+
+  <!-- ===== Depth camera ===== -->
+  <xacro:property name="C" value="${P['camera']}"/>
+  <gazebo reference="camera_link">
+    <sensor name="depth_camera" type="depth_camera">
+      <ignition_frame_id>camera_optical_frame</ignition_frame_id>
+      <topic>camera/depth</topic>
+      <update_rate>${C['rate']}</update_rate>
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+      <camera>
+        <horizontal_fov>${C['hfov']}</horizontal_fov>
+        <image>
+          <width>${C['width']}</width>
+          <height>${C['height_px']}</height>
+          <format>R_FLOAT32</format>
+        </image>
+        <clip>
+          <near>${C['near']}</near>
+          <far>${C['far']}</far>
+        </clip>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>${C['noise_stddev']}</stddev>
+        </noise>
+      </camera>
+    </sensor>
+  </gazebo>
+
+  <!-- ===== BNO055-like IMU: gyro + accelerometer (+ orientation) and a magnetometer ===== -->
+  <xacro:property name="I" value="${P['imu']}"/>
+  <xacro:macro name="axis_noise" params="axis stddev bias">
+    <xacro:element xacro:name="${axis}">
+      <noise type="gaussian">
+        <mean>0.0</mean>
+        <stddev>${stddev}</stddev>
+        <bias_mean>0.0</bias_mean>
+        <bias_stddev>${bias}</bias_stddev>
+      </noise>
+    </xacro:element>
+  </xacro:macro>
+  <gazebo reference="imu_link">
+    <sensor name="imu" type="imu">
+      <ignition_frame_id>imu_link</ignition_frame_id>
+      <topic>imu</topic>
+      <update_rate>${I['rate']}</update_rate>
+      <always_on>true</always_on>
+      <imu>
+        <angular_velocity>
+          <xacro:axis_noise axis="x" stddev="${I['gyro_stddev']}" bias="${I['gyro_bias_stddev']}"/>
+          <xacro:axis_noise axis="y" stddev="${I['gyro_stddev']}" bias="${I['gyro_bias_stddev']}"/>
+          <xacro:axis_noise axis="z" stddev="${I['gyro_stddev']}" bias="${I['gyro_bias_stddev']}"/>
+        </angular_velocity>
+        <linear_acceleration>
+          <xacro:axis_noise axis="x" stddev="${I['accel_stddev']}" bias="${I['accel_bias_stddev']}"/>
+          <xacro:axis_noise axis="y" stddev="${I['accel_stddev']}" bias="${I['accel_bias_stddev']}"/>
+          <xacro:axis_noise axis="z" stddev="${I['accel_stddev']}" bias="${I['accel_bias_stddev']}"/>
+        </linear_acceleration>
+      </imu>
+    </sensor>
+    <sensor name="magnetometer" type="magnetometer">
+      <ignition_frame_id>imu_link</ignition_frame_id>
+      <topic>magnetometer</topic>
+      <update_rate>${I['rate']}</update_rate>
+      <always_on>true</always_on>
+      <magnetometer>
+        <x><noise type="gaussian"><mean>0</mean><stddev>${I['mag_stddev']}</stddev></noise></x>
+        <y><noise type="gaussian"><mean>0</mean><stddev>${I['mag_stddev']}</stddev></noise></y>
+        <z><noise type="gaussian"><mean>0</mean><stddev>${I['mag_stddev']}</stddev></noise></z>
+      </magnetometer>
+    </sensor>
+  </gazebo>
+
+  <!-- ===== Plugins on the model ===== -->
+  <xacro:property name="D" value="${P['drive']}"/>
+  <gazebo>
+    <!-- Drives the two wheels from /cmd_vel. Its odometry is PERFECT (no noise):
+         it is temporary, so teleop works tonight. On Saturday our own noisy
+         wheel_odometry node + the EKF replace it, and its TF gets switched off. -->
+    <plugin filename="libignition-gazebo-diff-drive-system.so"
+            name="ignition::gazebo::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>${P['wheel']['separation']}</wheel_separation>
+      <wheel_radius>${R}</wheel_radius>
+      <max_linear_velocity>${D['max_linear_velocity']}</max_linear_velocity>
+      <min_linear_velocity>${-D['max_linear_velocity']}</min_linear_velocity>
+      <max_angular_velocity>${D['max_angular_velocity']}</max_angular_velocity>
+      <min_angular_velocity>${-D['max_angular_velocity']}</min_angular_velocity>
+      <max_linear_acceleration>${D['max_linear_acceleration']}</max_linear_acceleration>
+      <min_linear_acceleration>${-D['max_linear_acceleration']}</min_linear_acceleration>
+      <max_angular_acceleration>${D['max_angular_acceleration']}</max_angular_acceleration>
+      <min_angular_acceleration>${-D['max_angular_acceleration']}</min_angular_acceleration>
+      <topic>cmd_vel</topic>
+      <odom_topic>odom</odom_topic>
+      <tf_topic>tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+      <odom_publish_frequency>${D['odom_rate']}</odom_publish_frequency>
+    </plugin>
+
+    <!-- Wheel joint angles -> /joint_states, so robot_state_publisher can draw the wheels
+         and (Saturday) our wheel_odometry node can integrate them. -->
+    <plugin filename="libignition-gazebo-joint-state-publisher-system.so"
+            name="ignition::gazebo::systems::JointStatePublisher">
+      <topic>joint_states</topic>
+    </plugin>
+
+    <!-- Ground truth pose (exact). Used ONLY for evaluation (EKF vs raw odometry error),
+         never for navigation. Its TF goes to a topic we don't bridge. -->
+    <plugin filename="libignition-gazebo-odometry-publisher-system.so"
+            name="ignition::gazebo::systems::OdometryPublisher">
+      <odom_frame>world</odom_frame>
+      <robot_base_frame>base_footprint</robot_base_frame>
+      <odom_topic>ground_truth/odom</odom_topic>
+      <tf_topic>ground_truth/tf</tf_topic>
+      <odom_publish_frequency>${D['odom_rate']}</odom_publish_frequency>
+      <dimensions>2</dimensions>
+    </plugin>
+  </gazebo>
+
+</robot>

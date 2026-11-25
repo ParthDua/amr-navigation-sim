@@ -1,0 +1,91 @@
+# All robot dimensions, masses and sensor settings in one place.
+# The Xacro reads this file; change a number here and rebuild, nothing else.
+# Units: metres, kilograms, radians, seconds, Hz.
+#
+# Frame convention: base_footprint is on the ground under the wheel axle.
+# base_link sits on the wheel axle (height = wheel radius), so the robot
+# turns about base_link. x forward, y left, z up.
+
+chassis:
+  length: 0.60        # wide, cleaner-like body (see README for the reasons)
+  width: 0.50
+  height: 0.15
+  ground_clearance: 0.04   # gap between floor and chassis underside
+  axle_offset: 0.12        # rear edge of chassis is this far behind the axle
+  mass: 8.0
+
+wheel:
+  radius: 0.08
+  width: 0.05
+  separation: 0.46    # centre-to-centre distance between the two drive wheels
+  mass: 0.5
+  mu: 1.0             # rubber on floor: grips
+
+caster:
+  radius: 0.04        # ball caster; touches the floor (radius = ground contact)
+  x: 0.40             # forward of the axle
+  mass: 0.2
+  mu: 0.0             # slides, so it never drags the robot sideways
+
+drive:                # Gazebo DiffDrive limits
+  max_linear_velocity: 0.5
+  max_angular_velocity: 1.5
+  max_linear_acceleration: 1.0
+  max_angular_acceleration: 2.0
+  odom_rate: 50
+
+lidar:                # 2D LiDAR, RPLIDAR-like
+  x: 0.25
+  height: 0.25        # scan plane height above the floor
+  rate: 10
+  samples: 360
+  min_range: 0.12
+  max_range: 12.0
+  noise_stddev: 0.01  # 1 cm Gaussian range noise
+  mass: 0.17
+
+ultrasonic:           # HC-SR04-like: 2 cm to 4 m, modelled as a tiny 3D LiDAR
+  height: 0.08        # below the LiDAR plane on purpose: sees low obstacles
+  cone: 0.52          # horizontal beam cone, ~30 degrees
+  # Vertical cone points only upwards from the horizontal: at 8 cm height even a
+  # ray 3 deg down hits the floor ~1.5 m ahead (tested), so the sensor would always
+  # read ~1.5 m. Real robots tilt sonars up for the same reason.
+  # Cost: obstacles lower than 8 cm are missed (known limitation).
+  cone_down: 0.0
+  cone_up: 0.26
+  rays_h: 5
+  rays_v: 3
+  rate: 10
+  min_range: 0.02
+  max_range: 4.0
+  noise_stddev: 0.01
+  front_x: 0.48       # front face of the chassis (length - axle_offset)
+  rear_x: -0.12       # rear face of the chassis (-axle_offset)
+  y: 0.15             # left/right offset of each pair
+  mass: 0.01
+
+camera:               # depth camera, RealSense-D435-like
+  x: 0.46
+  height: 0.30
+  pitch: 0.25         # tilted down ~14 deg so it sees the floor ahead
+  rate: 15
+  width: 320
+  height_px: 240
+  hfov: 1.5           # ~86 degrees
+  near: 0.1
+  far: 5.0
+  noise_stddev: 0.01
+  mass: 0.07
+
+imu:                  # BNO055: 9-axis (gyro, accel, magnetometer)
+  height: 0.12
+  rate: 100
+  # Noise per sample = noise density * sqrt(rate).
+  # Gyro: 0.014 deg/s/sqrt(Hz) * sqrt(100) = 0.14 deg/s = 0.0024 rad/s
+  gyro_stddev: 0.0024
+  gyro_bias_stddev: 0.0005
+  # Accel: 150 ug/sqrt(Hz) * sqrt(100) = 1.5 mg = 0.0147 m/s^2
+  accel_stddev: 0.0147
+  accel_bias_stddev: 0.005
+  mag_stddev: 1.0e-6  # tesla (~1 uT); BNO055 resolution is 0.3 uT
+  mass: 0.02

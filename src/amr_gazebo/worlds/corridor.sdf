@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<!-- Simple test corridor: 8 m long (x), 2 m wide (y), closed at both ends.
+     One low box (0.12 m tall), below the LiDAR plane (0.25 m) but in front of the
+     ultrasonics (0.08 m): only the ultrasonics and depth camera should see it. -->
+<sdf version="1.8">
+  <world name="corridor">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- World systems: physics, GUI commands (spawn/move), scene for the GUI,
+         rendering sensors (LiDAR, camera), IMU and magnetometer. -->
+    <plugin filename="libignition-gazebo-physics-system.so" name="ignition::gazebo::systems::Physics"/>
+    <plugin filename="libignition-gazebo-user-commands-system.so" name="ignition::gazebo::systems::UserCommands"/>
+    <plugin filename="libignition-gazebo-scene-broadcaster-system.so" name="ignition::gazebo::systems::SceneBroadcaster"/>
+    <plugin filename="libignition-gazebo-sensors-system.so" name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="libignition-gazebo-imu-system.so" name="ignition::gazebo::systems::Imu"/>
+    <plugin filename="libignition-gazebo-magnetometer-system.so" name="ignition::gazebo::systems::Magnetometer"/>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry>
+          <material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Walls: 0.1 m thick, 1 m tall. Inner faces at y = +-1.0 and x = +-4.0 -->
+    <model name="corridor_walls">
+      <static>true</static>
+      <link name="walls">
+        <collision name="left_c"><pose>0 1.05 0.5 0 0 0</pose><geometry><box><size>8.2 0.1 1</size></box></geometry></collision>
+        <visual name="left_v"><pose>0 1.05 0.5 0 0 0</pose><geometry><box><size>8.2 0.1 1</size></box></geometry>
+          <material><ambient>0.6 0.55 0.5 1</ambient><diffuse>0.6 0.55 0.5 1</diffuse></material></visual>
+        <collision name="right_c"><pose>0 -1.05 0.5 0 0 0</pose><geometry><box><size>8.2 0.1 1</size></box></geometry></collision>
+        <visual name="right_v"><pose>0 -1.05 0.5 0 0 0</pose><geometry><box><size>8.2 0.1 1</size></box></geometry>
+          <material><ambient>0.6 0.55 0.5 1</ambient><diffuse>0.6 0.55 0.5 1</diffuse></material></visual>
+        <collision name="end_x_pos_c"><pose>4.05 0 0.5 0 0 0</pose><geometry><box><size>0.1 2.2 1</size></box></geometry></collision>
+        <visual name="end_x_pos_v"><pose>4.05 0 0.5 0 0 0</pose><geometry><box><size>0.1 2.2 1</size></box></geometry>
+          <material><ambient>0.6 0.55 0.5 1</ambient><diffuse>0.6 0.55 0.5 1</diffuse></material></visual>
+        <collision name="end_x_neg_c"><pose>-4.05 0 0.5 0 0 0</pose><geometry><box><size>0.1 2.2 1</size></box></geometry></collision>
+        <visual name="end_x_neg_v"><pose>-4.05 0 0.5 0 0 0</pose><geometry><box><size>0.1 2.2 1</size></box></geometry>
+          <material><ambient>0.6 0.55 0.5 1</ambient><diffuse>0.6 0.55 0.5 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Low obstacle under the LiDAR plane -->
+    <model name="low_box">
+      <static>true</static>
+      <pose>1.0 0.3 0.06 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.3 0.3 0.12</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.3 0.3 0.12</size></box></geometry>
+          <material><ambient>0.9 0.3 0.1 1</ambient><diffuse>0.9 0.3 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>

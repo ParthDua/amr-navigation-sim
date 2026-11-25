@@ -1,0 +1,177 @@
+<?xml version="1.0"?>
+<!-- AMR: wide differential-drive chassis, two rear drive wheels, one front ball caster.
+     All numbers come from config/robot.yaml. Gazebo-only parts (sensors, plugins,
+     friction) are in amr.gazebo.xacro. -->
+<robot name="amr" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:include filename="$(find amr_description)/urdf/inertial_macros.xacro"/>
+  <xacro:property name="P" value="${xacro.load_yaml('$(find amr_description)/config/robot.yaml')}"/>
+
+  <!-- Short names for values used many times -->
+  <xacro:property name="R"  value="${P['wheel']['radius']}"/>
+  <xacro:property name="CL" value="${P['chassis']['length']}"/>
+  <xacro:property name="CW" value="${P['chassis']['width']}"/>
+  <xacro:property name="CH" value="${P['chassis']['height']}"/>
+  <!-- Chassis centre, relative to base_link (on the axle, height R above the floor) -->
+  <xacro:property name="chassis_x" value="${CL/2 - P['chassis']['axle_offset']}"/>
+  <xacro:property name="chassis_z" value="${P['chassis']['ground_clearance'] + CH/2 - R}"/>
+  <xacro:property name="chassis_top" value="${P['chassis']['ground_clearance'] + CH}"/>  <!-- above floor -->
+
+  <!-- ===== Body ===== -->
+  <!-- base_footprint: on the floor under the axle. Nav2 and the EKF use it as the robot frame. -->
+  <link name="base_footprint"/>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 ${R}" rpy="0 0 0"/>
+  </joint>
+
+  <link name="base_link">
+    <visual>
+      <origin xyz="${chassis_x} 0 ${chassis_z}" rpy="0 0 0"/>
+      <geometry><box size="${CL} ${CW} ${CH}"/></geometry>
+      <material name="blue"><color rgba="0.15 0.35 0.75 1"/></material>
+    </visual>
+    <!-- Camera mast (visual only): from the chassis top up to the camera -->
+    <visual>
+      <origin xyz="${P['camera']['x'] - 0.03} 0 ${(chassis_top + P['camera']['height'])/2 - R}" rpy="0 0 0"/>
+      <geometry><box size="0.02 0.02 ${P['camera']['height'] - chassis_top}"/></geometry>
+      <material name="grey"><color rgba="0.5 0.5 0.5 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="${chassis_x} 0 ${chassis_z}" rpy="0 0 0"/>
+      <geometry><box size="${CL} ${CW} ${CH}"/></geometry>
+    </collision>
+    <xacro:box_inertial m="${P['chassis']['mass']}" x="${CL}" y="${CW}" z="${CH}">
+      <origin xyz="${chassis_x} 0 ${chassis_z}" rpy="0 0 0"/>
+    </xacro:box_inertial>
+  </link>
+
+  <!-- ===== Drive wheels (continuous joints, spin about the wheel axis) ===== -->
+  <xacro:macro name="wheel" params="side y_sign">
+    <link name="${side}_wheel">
+      <visual>
+        <geometry><cylinder radius="${R}" length="${P['wheel']['width']}"/></geometry>
+        <material name="black"><color rgba="0.1 0.1 0.1 1"/></material>
+      </visual>
+      <collision>
+        <geometry><cylinder radius="${R}" length="${P['wheel']['width']}"/></geometry>
+      </collision>
+      <xacro:cylinder_inertial m="${P['wheel']['mass']}" r="${R}" h="${P['wheel']['width']}">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+      </xacro:cylinder_inertial>
+    </link>
+    <!-- rpy -pi/2 about x turns the cylinder's z axis to point along +y (left).
+         Positive rotation about it then rolls the robot forward. -->
+    <joint name="${side}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${side}_wheel"/>
+      <origin xyz="0 ${y_sign*P['wheel']['separation']/2} 0" rpy="${-pi/2} 0 0"/>
+      <axis xyz="0 0 1"/>
+    </joint>
+  </xacro:macro>
+  <xacro:wheel side="left"  y_sign="1"/>
+  <xacro:wheel side="right" y_sign="-1"/>
+
+  <!-- ===== Front ball caster (fixed sphere, near-zero friction in Gazebo) ===== -->
+  <link name="caster_link">
+    <visual>
+      <geometry><sphere radius="${P['caster']['radius']}"/></geometry>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <geometry><sphere radius="${P['caster']['radius']}"/></geometry>
+    </collision>
+    <xacro:sphere_inertial m="${P['caster']['mass']}" r="${P['caster']['radius']}">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </xacro:sphere_inertial>
+  </link>
+  <joint name="caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="caster_link"/>
+    <!-- sphere centre at caster radius above the floor, so it touches the floor -->
+    <origin xyz="${P['caster']['x']} 0 ${P['caster']['radius'] - R}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ===== Sensor links (fixed). Small inertials: Gazebo drops links without one. ===== -->
+
+  <!-- 2D LiDAR: scan plane at lidar.height above the floor -->
+  <link name="lidar_link">
+    <visual>
+      <!-- the visual reaches down to the chassis top so it doesn't float -->
+      <origin xyz="0 0 ${-(P['lidar']['height'] - chassis_top)/2 + 0.01}" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.04" length="${P['lidar']['height'] - chassis_top + 0.02}"/></geometry>
+      <material name="black"/>
+    </visual>
+    <xacro:cylinder_inertial m="${P['lidar']['mass']}" r="0.04" h="0.04">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </xacro:cylinder_inertial>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="${P['lidar']['x']} 0 ${P['lidar']['height'] - R}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Ultrasonics: two front, two rear, at ultrasonic.height above the floor -->
+  <xacro:macro name="ultrasonic_link" params="name x y yaw">
+    <link name="${name}_link">
+      <visual>
+        <geometry><box size="0.02 0.045 0.02"/></geometry>
+        <material name="silver"><color rgba="0.8 0.8 0.8 1"/></material>
+      </visual>
+      <xacro:box_inertial m="${P['ultrasonic']['mass']}" x="0.02" y="0.045" z="0.02">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+      </xacro:box_inertial>
+    </link>
+    <joint name="${name}_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="${name}_link"/>
+      <origin xyz="${x} ${y} ${P['ultrasonic']['height'] - R}" rpy="0 0 ${yaw}"/>
+    </joint>
+  </xacro:macro>
+  <xacro:property name="US" value="${P['ultrasonic']}"/>
+  <xacro:ultrasonic_link name="us_front_left"  x="${US['front_x']}" y="${US['y']}"  yaw="0"/>
+  <xacro:ultrasonic_link name="us_front_right" x="${US['front_x']}" y="${-US['y']}" yaw="0"/>
+  <xacro:ultrasonic_link name="us_rear_left"   x="${US['rear_x']}"  y="${US['y']}"  yaw="${pi}"/>
+  <xacro:ultrasonic_link name="us_rear_right"  x="${US['rear_x']}"  y="${-US['y']}" yaw="${pi}"/>
+
+  <!-- Depth camera, pitched down. camera_link: x forward (ROS body convention). -->
+  <link name="camera_link">
+    <visual>
+      <geometry><box size="0.025 0.09 0.025"/></geometry>
+      <material name="grey"/>
+    </visual>
+    <xacro:box_inertial m="${P['camera']['mass']}" x="0.025" y="0.09" z="0.025">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </xacro:box_inertial>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="${P['camera']['x']} 0 ${P['camera']['height'] - R}" rpy="0 ${P['camera']['pitch']} 0"/>
+  </joint>
+  <!-- Optical frame: z forward, x right, y down (the convention images use). -->
+  <link name="camera_optical_frame"/>
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_optical_frame"/>
+    <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+  </joint>
+
+  <!-- BNO055 IMU, on the axle line at the robot's centre of rotation -->
+  <link name="imu_link">
+    <xacro:box_inertial m="${P['imu']['mass']}" x="0.02" y="0.02" z="0.005">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </xacro:box_inertial>
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0 0 ${P['imu']['height'] - R}" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:include filename="$(find amr_description)/urdf/amr.gazebo.xacro"/>
+
+</robot>
