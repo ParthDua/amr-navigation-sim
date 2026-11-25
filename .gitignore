@@ -1,0 +1,7 @@
+# Confidential brief: keep out of git
+docs/brief_task1.txt
+build/
+install/
+log/
+__pycache__/
+*.pyc
