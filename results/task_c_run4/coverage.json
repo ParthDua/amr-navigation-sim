@@ -1,0 +1,78 @@
+{
+ "floor": {
+  "coverage_pct": 65.58,
+  "overlap_pct": 57.81,
+  "cells": 6112
+ },
+ "reachable": {
+  "coverage_pct": 86.21,
+  "overlap_pct": 59.0,
+  "cells": 3910
+ },
+ "plan": {
+  "measured_width": 1.999,
+  "left": 0.999,
+  "right": 1.0,
+  "front": 6.737,
+  "lane_length": 5.787,
+  "n_lanes": 4,
+  "shift": 0.3995,
+  "offsets_from_left": [
+   0.4,
+   0.7995,
+   1.199,
+   1.5985
+  ],
+  "actual_overlap": 0.201,
+  "robot_width": 0.5,
+  "overlap": 0.1,
+  "clearance": 0.15,
+  "corridor_origin": [
+   1.0,
+   0.999
+  ],
+  "corridor_yaw": -0.0002,
+  "lanes_world": [
+   [
+    [
+     1.0,
+     0.599
+    ],
+    [
+     6.787,
+     0.598
+    ]
+   ],
+   [
+    [
+     6.787,
+     0.199
+    ],
+    [
+     1.0,
+     0.199
+    ]
+   ],
+   [
+    [
+     1.0,
+     -0.2
+    ],
+    [
+     6.787,
+     -0.201
+    ]
+   ],
+   [
+    [
+     6.787,
+     -0.6
+    ],
+    [
+     1.0,
+     -0.6
+    ]
+   ]
+  ]
+ }
+}

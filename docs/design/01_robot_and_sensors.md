@@ -184,6 +184,16 @@ The fixed transforms come from `robot_state_publisher` on `/tf_static`. The whee
      ~5 degree blind spot straight ahead.
    - *Fix:* camera height 0.22 m (mast 0.19-0.22 m, below the LiDAR plane). Lesson: check sensor
      self-occlusion by looking at the scan with the robot in free space.
+9. **Depth point cloud in the wrong frame (found 30 Nov in Task C).**
+   - *Problem:* Nav2's spin/backup failed with "Collision Ahead" in open space. A probe of the
+     local costmap showed a lethal block 0.3-0.6 m to the robot's right where the world is empty.
+     Fortress publishes the depth point cloud x-forward / z-up (one message: x 0.21..4.72 m, floor
+     at z = -0.20 m), but the sensor was labelled `camera_optical_frame` (z-forward). TF rotated
+     every point by 90 degrees, so the floor ahead was drawn beside the robot.
+   - *Fix:* the depth sensor's `ignition_frame_id` is `camera_link` (x forward). The optical frame
+     stays in the TF tree for image consumers; only the point cloud is used (voxel layer).
+   - Task A/B runs before this fix had the phantom in their local costmaps (it made several
+     recovery behaviours fail); they were re-run after the fix.
 
 ---
 

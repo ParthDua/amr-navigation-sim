@@ -1,0 +1,439 @@
+[INFO] [launch]: All log files can be found below /home/parth/.ros/log/2026-11-30-02-37-17-311552-humble.HAL-13000-124101
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [ign gazebo-1]: process started with pid [124108]
+[INFO] [robot_state_publisher-2]: process started with pid [124111]
+[INFO] [create-3]: process started with pid [124113]
+[INFO] [parameter_bridge-4]: process started with pid [124115]
+[INFO] [wheel_odometry-5]: process started with pid [124117]
+[INFO] [ultrasonic_to_range-6]: process started with pid [124119]
+[INFO] [imu_covariance-7]: process started with pid [124121]
+[INFO] [ekf_node-8]: process started with pid [124123]
+[INFO] [scan_relay-9]: process started with pid [124125]
+[INFO] [safety_gate-10]: process started with pid [124127]
+[INFO] [map_server-11]: process started with pid [124129]
+[INFO] [amcl-12]: process started with pid [124131]
+[INFO] [lifecycle_manager-13]: process started with pid [124133]
+[INFO] [controller_server-14]: process started with pid [124135]
+[INFO] [smoother_server-15]: process started with pid [124137]
+[INFO] [planner_server-16]: process started with pid [124146]
+[INFO] [behavior_server-17]: process started with pid [124157]
+[INFO] [bt_navigator-18]: process started with pid [124179]
+[INFO] [waypoint_follower-19]: process started with pid [124198]
+[INFO] [velocity_smoother-20]: process started with pid [124203]
+[INFO] [lifecycle_manager-21]: process started with pid [124216]
+[INFO] [coverage_planner-22]: process started with pid [124220]
+[INFO] [coverage_tracker-23]: process started with pid [124234]
+[INFO] [metrics_logger-24]: process started with pid [124242]
+[amcl-12] [INFO] [1795986437.966009856] [amcl]: 
+[amcl-12] 	amcl lifecycle node launched. 
+[amcl-12] 	Waiting on external lifecycle transitions to activate
+[amcl-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-12] [INFO] [1795986437.966617470] [amcl]: Creating
+[robot_state_publisher-2] [INFO] [1795986437.985503306] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1795986437.985645129] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1795986437.985660116] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-2] [INFO] [1795986437.985667099] [robot_state_publisher]: got segment camera_optical_frame
+[robot_state_publisher-2] [INFO] [1795986437.985674192] [robot_state_publisher]: got segment caster_link
+[robot_state_publisher-2] [INFO] [1795986437.985680594] [robot_state_publisher]: got segment imu_link
+[robot_state_publisher-2] [INFO] [1795986437.985686936] [robot_state_publisher]: got segment left_wheel
+[robot_state_publisher-2] [INFO] [1795986437.985693288] [robot_state_publisher]: got segment lidar_link
+[robot_state_publisher-2] [INFO] [1795986437.985699720] [robot_state_publisher]: got segment right_wheel
+[robot_state_publisher-2] [INFO] [1795986437.985705891] [robot_state_publisher]: got segment us_front_left_link
+[robot_state_publisher-2] [INFO] [1795986437.985712824] [robot_state_publisher]: got segment us_front_right_link
+[robot_state_publisher-2] [INFO] [1795986437.985718564] [robot_state_publisher]: got segment us_rear_left_link
+[robot_state_publisher-2] [INFO] [1795986437.985724816] [robot_state_publisher]: got segment us_rear_right_link
+[lifecycle_manager-13] [INFO] [1795986437.990291256] [lifecycle_manager_localization]: Creating
+[controller_server-14] [INFO] [1795986437.997727661] [controller_server]: 
+[controller_server-14] 	controller_server lifecycle node launched. 
+[controller_server-14] 	Waiting on external lifecycle transitions to activate
+[controller_server-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-13] [INFO] [1795986438.001341160] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[controller_server-14] [INFO] [1795986438.005589712] [controller_server]: Creating controller server
+[create-3] [INFO] [1795986438.008815565] [ros_gz_sim]: Requesting list of world names.
+[behavior_server-17] [INFO] [1795986438.025353472] [behavior_server]: 
+[behavior_server-17] 	behavior_server lifecycle node launched. 
+[behavior_server-17] 	Waiting on external lifecycle transitions to activate
+[behavior_server-17] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-14] [INFO] [1795986438.030399458] [local_costmap.local_costmap]: 
+[controller_server-14] 	local_costmap lifecycle node launched. 
+[controller_server-14] 	Waiting on external lifecycle transitions to activate
+[controller_server-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-14] [INFO] [1795986438.031099422] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-13] [INFO] [1795986438.041887261] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-13] [INFO] [1795986438.041949506] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-11] [INFO] [1795986438.054321664] [map_server]: 
+[map_server-11] 	map_server lifecycle node launched. 
+[map_server-11] 	Waiting on external lifecycle transitions to activate
+[map_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-11] [INFO] [1795986438.054470549] [map_server]: Creating
+[map_server-11] [INFO] [1795986438.054811078] [map_server]: Configuring
+[map_server-11] [INFO] [1795986438.054872532] [map_io]: Loading yaml file: /home/parth/projects/AMR_NavSim_T1/install/amr_navigation/share/amr_navigation/maps/coverage.yaml
+[map_server-11] [INFO] [1795986438.055139626] [map_io]: resolution: 0.05
+[map_server-11] [INFO] [1795986438.055152029] [map_io]: origin[0]: -0.05
+[map_server-11] [INFO] [1795986438.055158140] [map_io]: origin[1]: -1.06
+[map_server-11] [INFO] [1795986438.055163520] [map_io]: origin[2]: 0
+[map_server-11] [INFO] [1795986438.055169270] [map_io]: free_thresh: 0.25
+[map_server-11] [INFO] [1795986438.055174590] [map_io]: occupied_thresh: 0.65
+[map_server-11] [INFO] [1795986438.055180481] [map_io]: mode: trinary
+[map_server-11] [INFO] [1795986438.055187083] [map_io]: negate: 0
+[map_server-11] [INFO] [1795986438.055416207] [map_io]: Loading image_file: /home/parth/projects/AMR_NavSim_T1/install/amr_navigation/share/amr_navigation/maps/coverage.pgm
+[map_server-11] [INFO] [1795986438.056398542] [map_io]: Read map /home/parth/projects/AMR_NavSim_T1/install/amr_navigation/share/amr_navigation/maps/coverage.pgm: 161 X 42 map @ 0.05 m/cell
+[planner_server-16] [INFO] [1795986438.065744587] [planner_server]: 
+[planner_server-16] 	planner_server lifecycle node launched. 
+[planner_server-16] 	Waiting on external lifecycle transitions to activate
+[planner_server-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-16] [INFO] [1795986438.068378866] [planner_server]: Creating
+[waypoint_follower-19] [INFO] [1795986438.094643030] [waypoint_follower]: 
+[waypoint_follower-19] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-19] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-19] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-19] [INFO] [1795986438.095439462] [waypoint_follower]: Creating
+[lifecycle_manager-21] [INFO] [1795986438.104682877] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-13] [INFO] [1795986438.110955761] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-12] [INFO] [1795986438.111242641] [amcl]: Configuring
+[amcl-12] [INFO] [1795986438.111339230] [amcl]: initTransforms
+[smoother_server-15] [INFO] [1795986438.112188058] [smoother_server]: 
+[smoother_server-15] 	smoother_server lifecycle node launched. 
+[smoother_server-15] 	Waiting on external lifecycle transitions to activate
+[smoother_server-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-15] [INFO] [1795986438.114792833] [smoother_server]: Creating smoother server
+[lifecycle_manager-21] [INFO] [1795986438.119653918] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[velocity_smoother-20] [INFO] [1795986438.124033322] [velocity_smoother]: 
+[velocity_smoother-20] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-20] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-20] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-21] [INFO] [1795986438.156900040] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-21] [INFO] [1795986438.156950363] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[bt_navigator-18] [INFO] [1795986438.157295310] [bt_navigator]: 
+[bt_navigator-18] 	bt_navigator lifecycle node launched. 
+[bt_navigator-18] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-18] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-18] [INFO] [1795986438.157444206] [bt_navigator]: Creating
+[controller_server-14] [INFO] [1795986438.159072816] [controller_server]: Configuring controller interface
+[controller_server-14] [INFO] [1795986438.159260823] [controller_server]: getting goal checker plugins..
+[controller_server-14] [INFO] [1795986438.159352643] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-14] [INFO] [1795986438.159390683] [local_costmap.local_costmap]: Configuring
+[planner_server-16] [INFO] [1795986438.160663786] [global_costmap.global_costmap]: 
+[planner_server-16] 	global_costmap lifecycle node launched. 
+[planner_server-16] 	Waiting on external lifecycle transitions to activate
+[planner_server-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-12] [INFO] [1795986438.162238126] [amcl]: initPubSub
+[planner_server-16] [INFO] [1795986438.162617167] [global_costmap.global_costmap]: Creating Costmap
+[amcl-12] [INFO] [1795986438.170362162] [amcl]: Subscribed to map topic.
+[controller_server-14] [INFO] [1795986438.176119303] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[lifecycle_manager-13] [INFO] [1795986438.177094796] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-11] [INFO] [1795986438.180083961] [map_server]: Activating
+[map_server-11] [INFO] [1795986438.180244868] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-12] [INFO] [1795986438.180445729] [amcl]: Received a 161 X 42 map @ 0.050 m/pix
+[controller_server-14] [INFO] [1795986438.182465142] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-14] [INFO] [1795986438.189265441] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-14] [INFO] [1795986438.189303090] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-14] [INFO] [1795986438.189623813] [local_costmap.local_costmap]: Subscribed to Topics: depth
+[controller_server-14] [INFO] [1795986438.194443782] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-14] [INFO] [1795986438.194482674] [local_costmap.local_costmap]: Using plugin "range_layer"
+[controller_server-14] [INFO] [1795986438.195023714] [local_costmap.local_costmap]: range_layer: VARIABLE as input_sensor_type given
+[controller_server-14] [INFO] [1795986438.196078313] [local_costmap.local_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_front_left/range
+[controller_server-14] [INFO] [1795986438.197301153] [local_costmap.local_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_front_right/range
+[controller_server-14] [INFO] [1795986438.199021413] [local_costmap.local_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_rear_left/range
+[controller_server-14] [INFO] [1795986438.199816092] [local_costmap.local_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_rear_right/range
+[controller_server-14] [INFO] [1795986438.199854473] [local_costmap.local_costmap]: Initialized plugin "range_layer"
+[controller_server-14] [INFO] [1795986438.199862638] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-14] [INFO] [1795986438.200491911] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-14] [INFO] [1795986438.215311402] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-14] [INFO] [1795986438.216373415] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-14] [INFO] [1795986438.217515055] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-14] [INFO] [1795986438.219832849] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-14] [INFO] [1795986438.221720417] [controller_server]: Setting transform_tolerance to 0.200000
+[controller_server-14] [INFO] [1795986438.234853862] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-14] [INFO] [1795986438.236088133] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1795986438.236230276] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-14] [INFO] [1795986438.236544817] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1795986438.236640645] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-14] [INFO] [1795986438.236767960] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1795986438.236861493] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-14] [INFO] [1795986438.237171466] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1795986438.237280377] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-14] [INFO] [1795986438.237557249] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1795986438.237656572] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-14] [INFO] [1795986438.237895975] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1795986438.238000117] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-14] [INFO] [1795986438.238217379] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1795986438.238237215] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-21] [INFO] [1795986438.257610854] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-15] [INFO] [1795986438.257997318] [smoother_server]: Configuring smoother server
+[smoother_server-15] [INFO] [1795986438.284460200] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-15] [INFO] [1795986438.284712766] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-13] [INFO] [1795986438.289665140] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-13] [INFO] [1795986438.289718068] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-12] [INFO] [1795986438.293415191] [amcl]: Activating
+[amcl-12] [INFO] [1795986438.293465724] [amcl]: initialPoseReceived
+[amcl-12] [INFO] [1795986438.293536996] [amcl]: Setting pose (0.000000): 1.000 0.000 0.000
+[amcl-12] [INFO] [1795986438.294041749] [amcl]: Creating bond (amcl) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1795986438.353072636] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-16] [INFO] [1795986438.356652853] [planner_server]: Configuring
+[planner_server-16] [INFO] [1795986438.356733573] [global_costmap.global_costmap]: Configuring
+[scan_relay-9] [INFO] [1795986438.391923134] [scan_relay]: scan_relay up, no scheduled dropout
+[planner_server-16] [INFO] [1795986438.395976335] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-16] [INFO] [1795986438.401100536] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-16] [INFO] [1795986438.408588236] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-16] [INFO] [1795986438.408632608] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-16] [INFO] [1795986438.415907674] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[lifecycle_manager-13] [INFO] [1795986438.422693557] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-13] [INFO] [1795986438.422738670] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-13] [INFO] [1795986438.422753497] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[planner_server-16] [INFO] [1795986438.436110365] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-16] [INFO] [1795986438.436154927] [global_costmap.global_costmap]: Using plugin "range_layer"
+[planner_server-16] [INFO] [1795986438.447652889] [global_costmap.global_costmap]: range_layer: VARIABLE as input_sensor_type given
+[planner_server-16] [INFO] [1795986438.457738360] [global_costmap.global_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_front_left/range
+[planner_server-16] [INFO] [1795986438.461029473] [global_costmap.global_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_front_right/range
+[planner_server-16] [INFO] [1795986438.465720043] [global_costmap.global_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_rear_left/range
+[planner_server-16] [INFO] [1795986438.470176860] [global_costmap.global_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_rear_right/range
+[planner_server-16] [INFO] [1795986438.470225831] [global_costmap.global_costmap]: Initialized plugin "range_layer"
+[planner_server-16] [INFO] [1795986438.470238394] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-16] [INFO] [1795986438.474764189] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-16] [INFO] [1795986438.491905211] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 161 X 42 at 0.050000 m/pix
+[planner_server-16] [INFO] [1795986438.492442935] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-16] [INFO] [1795986438.492473912] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-16] [INFO] [1795986438.494578893] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-21] [INFO] [1795986438.507906877] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-17] [INFO] [1795986438.508277692] [behavior_server]: Configuring
+[safety_gate-10] [INFO] [1795986438.512623074] [safety_gate]: safety_gate up: stop 0.25 m, slow 0.5 m, scan timeout 0.5 s, 20.0 Hz
+[behavior_server-17] [INFO] [1795986438.519196694] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-17] [INFO] [1795986438.520175874] [behavior_server]: Configuring spin
+[behavior_server-17] [INFO] [1795986438.526598535] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-17] [INFO] [1795986438.527321200] [behavior_server]: Configuring backup
+[behavior_server-17] [INFO] [1795986438.531749225] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-17] [INFO] [1795986438.532399837] [behavior_server]: Configuring drive_on_heading
+[behavior_server-17] [INFO] [1795986438.539676927] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-17] [INFO] [1795986438.541648962] [behavior_server]: Configuring assisted_teleop
+[behavior_server-17] [INFO] [1795986438.567777426] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-17] [INFO] [1795986438.568362377] [behavior_server]: Configuring wait
+[lifecycle_manager-21] [INFO] [1795986438.573546759] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-18] [INFO] [1795986438.573786372] [bt_navigator]: Configuring
+[metrics_logger-24] [INFO] [1795986438.605126458] [metrics_logger]: metrics_logger writing to /home/parth/projects/AMR_NavSim_T1/results/task_c_run3 at 10.0 Hz
+[lifecycle_manager-21] [INFO] [1795986438.647814959] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-19] [INFO] [1795986438.648068117] [waypoint_follower]: Configuring
+[waypoint_follower-19] [INFO] [1795986438.658539351] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-21] [INFO] [1795986438.659220971] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-20] [INFO] [1795986438.659372421] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-21] [INFO] [1795986438.662460950] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-14] [INFO] [1795986438.662603573] [controller_server]: Activating
+[controller_server-14] [INFO] [1795986438.662634210] [local_costmap.local_costmap]: Activating
+[controller_server-14] [INFO] [1795986438.662644459] [local_costmap.local_costmap]: Checking transform
+[controller_server-14] [INFO] [1795986438.662662853] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-3] [INFO] [1795986438.811694448] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-3] [INFO] [1795986438.823697954] [ros_gz_sim]: Requested creation of entity.
+[create-3] [INFO] [1795986438.823719624] [ros_gz_sim]: OK creation of entity.
+[INFO] [create-3]: process has finished cleanly [pid 124113]
+[parameter_bridge-4] [INFO] [1795986439.038110333] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (ignition.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795986439.039534706] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/cmd_vel_safe (geometry_msgs/msg/Twist) -> /cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795986439.041220001] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/odom (ignition.msgs.Odometry) -> /odom/gz_perfect (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795986439.042593710] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/joint_states (ignition.msgs.Model) -> /joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795986439.044028842] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ground_truth/odom (ignition.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795986439.044925049] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/scan (ignition.msgs.LaserScan) -> /scan_raw (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795986439.045810125] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/imu (ignition.msgs.IMU) -> /imu/data_raw (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795986439.046702524] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/magnetometer (ignition.msgs.Magnetometer) -> /imu/mag (sensor_msgs/msg/MagneticField)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795986439.047569907] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/depth (ignition.msgs.Image) -> /camera/depth/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795986439.048528449] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/depth/points (ignition.msgs.PointCloudPacked) -> /camera/depth/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795986439.049507629] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/camera_info (ignition.msgs.CameraInfo) -> /camera/depth/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795986439.050533805] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ultrasonic/us_front_left/scan/points (ignition.msgs.PointCloudPacked) -> /ultrasonic/us_front_left/scan/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795986439.051347990] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ultrasonic/us_front_right/scan/points (ignition.msgs.PointCloudPacked) -> /ultrasonic/us_front_right/scan/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795986439.052195637] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ultrasonic/us_rear_left/scan/points (ignition.msgs.PointCloudPacked) -> /ultrasonic/us_rear_left/scan/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795986439.053047832] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ultrasonic/us_rear_right/scan/points (ignition.msgs.PointCloudPacked) -> /ultrasonic/us_rear_right/scan/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[controller_server-14] [INFO] [1795986439.163362626] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-14] [INFO] [1795986439.663028206] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-14] [INFO] [1795986440.163012415] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-14] [INFO] [1795986440.662721622] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[ign gazebo-1] libEGL warning: egl: failed to create dri2 screen
+[ign gazebo-1] libEGL warning: egl: failed to create dri2 screen
+[metrics_logger-24] [INFO] [1795986440.964022343] [metrics_logger]: spawn pose from first ground truth: x=1.000 y=-0.000 yaw=0.000
+[parameter_bridge-4] [INFO] [1795986440.993026952] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[safety_gate-10] [INFO] [1795986440.993514122] [safety_gate]: [t=0.05s] safety None -> IDLE: no fresh /cmd_vel
+[amcl-12] [INFO] [1795986441.076668104] [amcl]: createLaserObject
+[controller_server-14] [INFO] [1795986441.162855583] [local_costmap.local_costmap]: start
+[controller_server-14] [INFO] [1795986441.414545387] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1795986441.520559150] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-21] [INFO] [1795986441.520607580] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-15] [INFO] [1795986441.520843195] [smoother_server]: Activating
+[smoother_server-15] [INFO] [1795986441.520873341] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1795986441.625312254] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-21] [INFO] [1795986441.625348421] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-16] [INFO] [1795986441.625606458] [planner_server]: Activating
+[planner_server-16] [INFO] [1795986441.625651451] [global_costmap.global_costmap]: Activating
+[planner_server-16] [INFO] [1795986441.625665777] [global_costmap.global_costmap]: Checking transform
+[planner_server-16] [INFO] [1795986441.625730597] [global_costmap.global_costmap]: Timed out waiting for transform from base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.660000 but the earliest data is at time 1.100000, when looking up transform from frame [base_footprint] to frame [map]
+[planner_server-16] [INFO] [1795986442.125828549] [global_costmap.global_costmap]: start
+[imu_covariance-7] [INFO] [1795986442.963821681] [imu_covariance]: gyro bias (rad/s): x -0.00072 y -0.00007 z 0.00047
+[planner_server-16] [INFO] [1795986443.176683568] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-16] [INFO] [1795986443.179125761] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1795986443.284260859] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-21] [INFO] [1795986443.284322954] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-17] [INFO] [1795986443.284620093] [behavior_server]: Activating
+[behavior_server-17] [INFO] [1795986443.284646532] [behavior_server]: Activating spin
+[behavior_server-17] [INFO] [1795986443.284656791] [behavior_server]: Activating backup
+[behavior_server-17] [INFO] [1795986443.284664065] [behavior_server]: Activating drive_on_heading
+[behavior_server-17] [INFO] [1795986443.284671078] [behavior_server]: Activating assisted_teleop
+[behavior_server-17] [INFO] [1795986443.284677820] [behavior_server]: Activating wait
+[behavior_server-17] [INFO] [1795986443.284687969] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1795986443.390839866] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-21] [INFO] [1795986443.390879259] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-18] [INFO] [1795986443.391250114] [bt_navigator]: Activating
+[bt_navigator-18] [INFO] [1795986443.466000173] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1795986443.572657544] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-21] [INFO] [1795986443.572693601] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-19] [INFO] [1795986443.572962217] [waypoint_follower]: Activating
+[waypoint_follower-19] [INFO] [1795986443.573001891] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[coverage_planner-22] [INFO] [1795986443.586314566] [coverage_planner]: Nav2 active: measuring the corridor
+[lifecycle_manager-21] [INFO] [1795986443.678266287] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-21] [INFO] [1795986443.678328743] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-20] [INFO] [1795986443.678596538] [velocity_smoother]: Activating
+[velocity_smoother-20] [INFO] [1795986443.678740674] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1795986443.785208475] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-21] [INFO] [1795986443.785250533] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-21] [INFO] [1795986443.785262165] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[coverage_planner-22] [INFO] [1795986445.579492050] [coverage_planner]: EVENT {"mission": "coverage", "event": "mission_start", "t": 4.6}
+[coverage_planner-22] [INFO] [1795986445.580088983] [coverage_planner]: EVENT {"measured_width": 2.001, "left": 1.001, "right": 1.0, "front": 6.741, "lane_length": 5.791, "n_lanes": 4, "shift": 0.4335, "offsets_from_left": [0.35, 0.7835, 1.217, 1.6506], "actual_overlap": 0.133, "robot_width": 0.5, "overlap": 0.1, "clearance": 0.1, "corridor_origin": [1.0, 1.001], "corridor_yaw": -0.0005, "lanes_world": [[[1.0, 0.651], [6.791, 0.648]], [[6.791, 0.214], [1.0, 0.217]], [[1.0, -0.216], [6.791, -0.219]], [[6.791, -0.653], [1.0, -0.65]]], "event": "coverage_plan", "t": 4.6}
+[coverage_planner-22] [INFO] [1795986445.580741840] [coverage_planner]: EVENT {"lane": 0, "steps": [["spin", -1.571], ["backup", 0.621], ["spin", -0.0]], "event": "lane_change", "t": 4.6}
+[behavior_server-17] [INFO] [1795986445.581487718] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1795986445.581643597] [behavior_server]: Turning -1.57 for spin behavior.
+[coverage_tracker-23] [INFO] [1795986445.617500880] [coverage_tracker]: grid 159 x 40, free 6112, reachable 4142 (map yes)
+[safety_gate-10] [INFO] [1795986445.617589674] [safety_gate]: [t=4.65s] safety IDLE -> OK: clear
+[behavior_server-17] [INFO] [1795986447.581840848] [behavior_server]: spin completed successfully
+[behavior_server-17] [INFO] [1795986447.583258598] [behavior_server]: Running backup
+[behavior_server-17] [INFO] [1795986447.583379933] [behavior_server]: DriveOnHeading: no acceleration or deceleration limits set
+[safety_gate-10] [WARN] [1795986450.340351517] [safety_gate]: [t=9.35s] safety OK -> SLOW: rear obstacle 0.48 m, speed x0.93
+[behavior_server-17] [INFO] [1795986454.683486868] [behavior_server]: backup completed successfully
+[behavior_server-17] [INFO] [1795986454.684631884] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1795986454.684697155] [behavior_server]: Turning 1.71 for spin behavior.
+[safety_gate-10] [INFO] [1795986454.722468795] [safety_gate]: [t=13.70s] safety SLOW -> OK: clear
+[behavior_server-17] [WARN] [1795986455.984906029] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1795986455.984950992] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1795986455.984962523] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[coverage_planner-22] [INFO] [1795986455.986227341] [coverage_planner]: EVENT {"lane": 0, "step": "spin", "status": 6, "event": "lane_change_step_failed", "t": 14.961}
+[coverage_planner-22] [INFO] [1795986455.990604281] [coverage_planner]: EVENT {"lane": 0, "from_s": 0.0, "length": 5.79, "event": "lane_follow", "t": 14.961}
+[controller_server-14] [INFO] [1795986455.992040505] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [WARN] [1795986459.893169125] [safety_gate]: [t=18.85s] safety OK -> SLOW: front obstacle 0.49 m, speed x0.97
+[safety_gate-10] [INFO] [1795986460.393786765] [safety_gate]: [t=19.35s] safety SLOW -> OK: clear
+[coverage_planner-22] [INFO] [1795986460.547732651] [coverage_planner]: EVENT {"lane": 0, "at_s": 2.2, "robot_s": 1.69, "event": "obstacle_on_lane", "t": 19.5}
+[controller_server-14] [INFO] [1795986460.592310799] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1795986460.592359579] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[coverage_planner-22] [INFO] [1795986460.593912619] [coverage_planner]: EVENT {"lane": 0, "target_s": 3.2, "target": [4.2, -0.0], "event": "detour", "t": 19.541}
+[bt_navigator-18] [INFO] [1795986460.594852266] [bt_navigator]: Begin navigating from current location (2.71, 0.58) to (4.20, -0.00)
+[planner_server-16] [WARN] [1795986460.595625415] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1795986460.595675097] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (4.20, -0.00)
+[planner_server-16] [WARN] [1795986460.595692018] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1795986460.615199040] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1795986461.136097431] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.9608 Hz
+[controller_server-14] [INFO] [1795986461.155424380] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [WARN] [1795986461.155467039] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[safety_gate-10] [WARN] [1795986461.614363107] [safety_gate]: [t=20.55s] safety OK -> SLOW: front obstacle 0.49 m, speed x0.95
+[controller_server-14] [INFO] [1795986462.205654411] [controller_server]: Passing new path to controller.
+[safety_gate-10] [INFO] [1795986462.614120795] [safety_gate]: [t=21.55s] safety SLOW -> OK: clear
+[controller_server-14] [INFO] [1795986463.255655231] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795986464.255654464] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795986465.150667214] [safety_gate]: [t=24.05s] safety OK -> SLOW: front obstacle 0.47 m, speed x0.87
+[controller_server-14] [INFO] [1795986465.305655341] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795986466.305654621] [controller_server]: Passing new path to controller.
+[safety_gate-10] [INFO] [1795986466.351533230] [safety_gate]: [t=25.25s] safety SLOW -> OK: clear
+[controller_server-14] [INFO] [1795986467.355654351] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795986468.405654255] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795986469.405654377] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795986470.455656611] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795986471.110483049] [controller_server]: Reached the goal!
+[bt_navigator-18] [INFO] [1795986471.145156298] [bt_navigator]: Goal succeeded
+[coverage_planner-22] [INFO] [1795986471.146511272] [coverage_planner]: EVENT {"lane": 0, "from_s": 3.2, "steps": [["spin", -1.571], ["backup", 0.844], ["spin", -0.0]], "event": "resume_lane", "t": 30.013}
+[behavior_server-17] [INFO] [1795986471.146993674] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1795986471.147061179] [behavior_server]: Turning -1.81 for spin behavior.
+[behavior_server-17] [WARN] [1795986472.447229137] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1795986472.447271245] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1795986472.447283187] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[coverage_planner-22] [INFO] [1795986472.448893332] [coverage_planner]: EVENT {"lane": 0, "step": "spin", "status": 6, "event": "lane_change_step_failed", "t": 31.312}
+[behavior_server-17] [INFO] [1795986472.449262374] [behavior_server]: Running backup
+[behavior_server-17] [WARN] [1795986472.449499823] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1795986472.449522936] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1795986472.449531852] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[coverage_planner-22] [INFO] [1795986472.450967025] [coverage_planner]: EVENT {"lane": 0, "step": "backup", "status": 6, "event": "lane_change_step_failed", "t": 31.314}
+[behavior_server-17] [INFO] [1795986472.451470155] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1795986472.451537800] [behavior_server]: Turning -0.16 for spin behavior.
+[behavior_server-17] [INFO] [1795986472.751700404] [behavior_server]: spin completed successfully
+[coverage_planner-22] [INFO] [1795986472.754585215] [coverage_planner]: EVENT {"lane": 0, "from_s": 3.2, "length": 5.79, "event": "lane_follow", "t": 31.616}
+[controller_server-14] [INFO] [1795986472.755485218] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [WARN] [1795986475.201838478] [safety_gate]: [t=34.05s] safety OK -> SLOW: front obstacle 0.48 m, speed x0.90
+[coverage_planner-22] [INFO] [1795986475.452417864] [coverage_planner]: EVENT {"lane": 0, "at_s": 4.39, "robot_s": 3.9, "event": "obstacle_on_lane", "t": 34.3}
+[controller_server-14] [INFO] [1795986475.455842433] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1795986475.455890201] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[coverage_planner-22] [INFO] [1795986475.457519462] [coverage_planner]: EVENT {"lane": 0, "target_s": 5.39, "target": [6.39, -0.0], "event": "detour", "t": 34.305}
+[bt_navigator-18] [INFO] [1795986475.458186124] [bt_navigator]: Begin navigating from current location (4.91, 0.15) to (6.39, -0.00)
+[controller_server-14] [INFO] [1795986475.478563102] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [INFO] [1795986476.203253562] [safety_gate]: [t=35.05s] safety SLOW -> OK: clear
+[controller_server-14] [INFO] [1795986476.528821328] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795986477.578815390] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795986478.579193011] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795986479.628891753] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795986480.628815432] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795986481.678814856] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795986481.732163265] [controller_server]: Reached the goal!
+[bt_navigator-18] [INFO] [1795986481.768421761] [bt_navigator]: Goal succeeded
+[coverage_planner-22] [INFO] [1795986481.769856443] [coverage_planner]: EVENT {"lane": 0, "from_s": 5.39, "steps": [["spin", -1.571], ["backup", 0.573], ["spin", -0.0]], "event": "resume_lane", "t": 40.58}
+[behavior_server-17] [INFO] [1795986481.770241965] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1795986481.770314259] [behavior_server]: Turning -1.33 for spin behavior.
+[behavior_server-17] [INFO] [1795986484.470464858] [behavior_server]: spin completed successfully
+[behavior_server-17] [INFO] [1795986484.471483480] [behavior_server]: Running backup
+[safety_gate-10] [WARN] [1795986486.656144306] [safety_gate]: [t=45.45s] safety OK -> SLOW: rear obstacle 0.47 m, speed x0.89
+[behavior_server-17] [WARN] [1795986492.571730799] [behavior_server]: Exceeded time allowance before reaching the DriveOnHeading goal - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1795986492.571788896] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1795986492.571800638] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[coverage_planner-22] [INFO] [1795986492.573013479] [coverage_planner]: EVENT {"lane": 0, "step": "backup", "status": 6, "event": "lane_change_step_failed", "t": 51.335}
+[behavior_server-17] [INFO] [1795986492.573457219] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1795986492.573517010] [behavior_server]: Turning 1.68 for spin behavior.
+[safety_gate-10] [INFO] [1795986492.587891583] [safety_gate]: [t=51.35s] safety SLOW -> OK: clear
+[behavior_server-17] [WARN] [1795986493.873720600] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1795986493.873763599] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1795986493.873774880] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[coverage_planner-22] [INFO] [1795986493.875041782] [coverage_planner]: EVENT {"lane": 0, "step": "spin", "status": 6, "event": "lane_change_step_failed", "t": 52.628}
+[coverage_planner-22] [INFO] [1795986493.875954228] [coverage_planner]: EVENT {"lane": 0, "from_s": 5.39, "length": 5.79, "event": "lane_follow", "t": 52.628}
+[controller_server-14] [INFO] [1795986493.876390043] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [WARN] [1795986495.304347844] [safety_gate]: [t=54.05s] safety OK -> SLOW: front obstacle 0.41 m, speed x0.63
+[safety_gate-10] [WARN] [1795986495.605478694] [safety_gate]: [t=54.35s] safety SLOW -> STOP_FRONT: front obstacle 0.22 m < stop 0.25 m
+[controller_server-14] [ERROR] [1795986503.976680564] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795986503.976780949] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[coverage_planner-22] [INFO] [1795986503.978584051] [coverage_planner]: EVENT {"lane": 0, "ok": false, "status": 6, "event": "lane_done", "t": 62.673}
+[coverage_planner-22] [INFO] [1795986503.979206491] [coverage_planner]: EVENT {"lane": 1, "steps": [["spin", 1.57], ["backup", 0.284], ["spin", 3.141]], "event": "lane_change", "t": 62.673}
+[behavior_server-17] [INFO] [1795986503.979603836] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1795986503.979683373] [behavior_server]: Turning 0.88 for spin behavior.
+[safety_gate-10] [INFO] [1795986504.004713445] [safety_gate]: [t=62.70s] safety STOP_FRONT -> OK: clear
+[safety_gate-10] [WARN] [1795986504.054535360] [safety_gate]: [t=62.75s] safety OK -> STOP_FRONT: front obstacle 0.07 m < stop 0.25 m
+[behavior_server-17] [WARN] [1795986504.079970521] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1795986504.080013000] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1795986504.080050449] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[coverage_planner-22] [INFO] [1795986504.081275192] [coverage_planner]: EVENT {"lane": 1, "step": "spin", "status": 6, "event": "lane_change_step_failed", "t": 62.773}
+[behavior_server-17] [INFO] [1795986504.081616162] [behavior_server]: Running backup
+[behavior_server-17] [WARN] [1795986504.081741384] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1795986504.081758716] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1795986504.081765659] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[coverage_planner-22] [INFO] [1795986504.083067053] [coverage_planner]: EVENT {"lane": 1, "step": "backup", "status": 6, "event": "lane_change_step_failed", "t": 62.773}
+[behavior_server-17] [INFO] [1795986504.084789366] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1795986504.084871167] [behavior_server]: Turning 2.45 for spin behavior.
+[safety_gate-10] [INFO] [1795986504.104646740] [safety_gate]: [t=62.80s] safety STOP_FRONT -> OK: clear
+[behavior_server-17] [WARN] [1795986504.185050397] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1795986504.185084129] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1795986504.185091873] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[coverage_planner-22] [INFO] [1795986504.186472054] [coverage_planner]: EVENT {"lane": 1, "step": "spin", "status": 6, "event": "lane_change_step_failed", "t": 62.881}
+[coverage_planner-22] [INFO] [1795986504.189936646] [coverage_planner]: EVENT {"lane": 1, "from_s": 0.0, "length": 5.79, "event": "lane_follow", "t": 62.881}
+[controller_server-14] [INFO] [1795986504.191041848] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [WARN] [1795986504.560673133] [safety_gate]: [t=63.25s] safety OK -> STOP_FRONT: front obstacle 0.10 m < stop 0.25 m
+[safety_gate-10] [INFO] [1795986504.661101813] [safety_gate]: [t=63.35s] safety STOP_FRONT -> OK: clear
+[safety_gate-10] [WARN] [1795986504.816129305] [safety_gate]: [t=63.50s] safety OK -> STOP_FRONT: front obstacle 0.17 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795986504.960695997] [safety_gate]: [t=63.65s] safety STOP_FRONT -> SLOW: front obstacle 0.33 m, speed x0.31
+[safety_gate-10] [INFO] [1795986505.160635991] [safety_gate]: [t=63.85s] safety SLOW -> OK: clear
+[coverage_planner-22] [INFO] [1795986512.047591043] [coverage_planner]: EVENT {"lane": 1, "at_s": 2.72, "robot_s": 1.66, "event": "obstacle_on_lane", "t": 70.7}
+[controller_server-14] [INFO] [1795986512.091226975] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1795986512.091270565] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[coverage_planner-22] [INFO] [1795986512.092922097] [coverage_planner]: EVENT {"lane": 1, "target_s": 3.72, "target": [3.07, -0.0], "event": "detour", "t": 70.746}
+[bt_navigator-18] [INFO] [1795986512.093464730] [bt_navigator]: Begin navigating from current location (5.11, 0.20) to (3.07, -0.00)
+[planner_server-16] [WARN] [1795986512.093817802] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1795986512.093871241] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.07, -0.00)
+[planner_server-16] [WARN] [1795986512.093885698] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1795986512.113775411] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-14] [INFO] [1795986512.153884716] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [WARN] [1795986512.296626960] [safety_gate]: [t=70.95s] safety OK -> SLOW: front obstacle 0.47 m, speed x0.87

@@ -1,0 +1,35 @@
+# Task C: corridor coverage (coverage.sdf). The corridor width and length are MEASURED from the
+# LiDAR at the start; nothing here describes the corridor geometry.
+coverage_planner:
+  ros__parameters:
+    robot_width: 0.5        # = cleaning width (robot.yaml chassis.width)
+    overlap: 0.10           # requested overlap between adjacent lanes (fraction of robot width)
+    clearance: 0.15         # m gap between the robot side and the wall. 0.15, not 0.10: turning in
+                            # place on an outer lane needs the axle >= ~0.40 m from the wall
+                            # (rear corners 0.30 m incl. padding + margin); see coverage_path.py
+    lidar_x: 0.25           # LiDAR position ahead of the axle (robot.yaml lidar.x)
+    robot_front: 0.48       # front face ahead of the axle
+    end_margin: 1.2         # m kept between the axle and the end wall to turn between lanes
+    measure_scans: 20       # scans averaged (median) for the measurement (2 s at 10 Hz)
+    side_sector: 0.17       # rad (+-10 deg) around +-90 deg used for wall distances
+    front_sector: 0.05      # rad around 0 deg for the end-wall distance
+    path_step: 0.05         # m between poses of the lane path
+    detect_distance: 0.6    # m ahead of the front face: obstacle on the lane -> detour
+    detect_half_width: 0.30 # m either side of the lane line (robot half width + 5 cm)
+    obstacle_clear: 1.0     # m past the first obstacle hit (its front face) to rejoin the lane
+    detour_step: 0.5        # m further along the lane if a detour target is unreachable
+    # Lane change = spin, back up sideways, spin (amr_missions/coverage_path.py)
+    backup_speed: 0.15      # m/s while backing onto the next lane
+    outer_lane_shortfall: 0.03  # m: back up this much less onto the outermost lanes, so the rear
+                                # stays outside the safety gate's 0.25 m rear stop distance
+    frame_id: map
+    base_frame: base_footprint
+
+coverage_tracker:
+  ros__parameters:
+    cell_size: 0.05
+    clean_width: 0.5        # cleaning footprint width (= robot width)
+    clean_length: 0.4       # cleaning footprint length (a brush deck under the chassis)
+    clean_offset_x: 0.18    # centre of the cleaning footprint ahead of the axle (chassis centre)
+    output_dir: results
+    run_name: task_c

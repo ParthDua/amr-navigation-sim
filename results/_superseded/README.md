@@ -14,3 +14,14 @@
   front ultrasonics stopped it (STOP_FRONT) and the goal failed after 165 s of recoveries. The
   "obstacle on lane" that followed was the wall, seen from the wrong pose. Fix: lane change =
   spin to face away from the lane, back up onto it, spin (amr_missions/coverage_path.py).
+- task_c_run2 (30 Nov): stopped by hand. First try of the spin/backup/spin lane change: every
+  /spin and /backup was aborted with "Collision Ahead" because the depth point cloud was in the
+  wrong frame (x-forward cloud labelled camera_optical_frame), which put a phantom lethal block
+  beside the robot in the local costmap. Detours to a lane point 0.3 m behind the obstacle also
+  failed. Fixes: depth sensor frame camera_link; detour via the corridor middle + lane change.
+- task_c_run3 (30 Nov): stopped by hand. Depth-frame fix worked (spin and backup ran), but
+  (1) the final spin onto lane 0 was refused: with clearance 0.10 m the axle was 0.38 m from the
+  wall and the rear corners (0.30 m incl. padding) came within one costmap cell of it; (2) the
+  rule "face away from the next lane" made the robot face the WALL when moving from an outer
+  lane inwards. Fixes: clearance 0.15 m; always face the corridor middle, drive forward towards
+  the middle and back up towards a wall.

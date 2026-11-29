@@ -1,0 +1,1121 @@
+[INFO] [launch]: All log files can be found below /home/parth/.ros/log/2026-11-30-02-16-56-765770-humble.HAL-13000-116242
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [ign gazebo-1]: process started with pid [116250]
+[INFO] [robot_state_publisher-2]: process started with pid [116252]
+[INFO] [create-3]: process started with pid [116255]
+[INFO] [parameter_bridge-4]: process started with pid [116257]
+[INFO] [wheel_odometry-5]: process started with pid [116259]
+[INFO] [ultrasonic_to_range-6]: process started with pid [116261]
+[INFO] [imu_covariance-7]: process started with pid [116263]
+[INFO] [ekf_node-8]: process started with pid [116265]
+[INFO] [scan_relay-9]: process started with pid [116267]
+[INFO] [safety_gate-10]: process started with pid [116269]
+[INFO] [map_server-11]: process started with pid [116271]
+[INFO] [amcl-12]: process started with pid [116273]
+[INFO] [lifecycle_manager-13]: process started with pid [116275]
+[INFO] [controller_server-14]: process started with pid [116277]
+[INFO] [smoother_server-15]: process started with pid [116281]
+[INFO] [planner_server-16]: process started with pid [116284]
+[INFO] [behavior_server-17]: process started with pid [116296]
+[INFO] [bt_navigator-18]: process started with pid [116318]
+[INFO] [waypoint_follower-19]: process started with pid [116325]
+[INFO] [velocity_smoother-20]: process started with pid [116332]
+[INFO] [lifecycle_manager-21]: process started with pid [116340]
+[INFO] [coverage_planner-22]: process started with pid [116347]
+[INFO] [coverage_tracker-23]: process started with pid [116351]
+[INFO] [metrics_logger-24]: process started with pid [116367]
+[controller_server-14] [INFO] [1795985217.400419385] [controller_server]: 
+[controller_server-14] 	controller_server lifecycle node launched. 
+[controller_server-14] 	Waiting on external lifecycle transitions to activate
+[controller_server-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-14] [INFO] [1795985217.413263011] [controller_server]: Creating controller server
+[lifecycle_manager-13] [INFO] [1795985217.417481314] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-13] [INFO] [1795985217.424803085] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[amcl-12] [INFO] [1795985217.418216468] [amcl]: 
+[amcl-12] 	amcl lifecycle node launched. 
+[amcl-12] 	Waiting on external lifecycle transitions to activate
+[amcl-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-12] [INFO] [1795985217.420845984] [amcl]: Creating
+[robot_state_publisher-2] [INFO] [1795985217.454402606] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1795985217.455883625] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1795985217.455901889] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-2] [INFO] [1795985217.455909042] [robot_state_publisher]: got segment camera_optical_frame
+[robot_state_publisher-2] [INFO] [1795985217.455916325] [robot_state_publisher]: got segment caster_link
+[robot_state_publisher-2] [INFO] [1795985217.455922216] [robot_state_publisher]: got segment imu_link
+[robot_state_publisher-2] [INFO] [1795985217.455928377] [robot_state_publisher]: got segment left_wheel
+[robot_state_publisher-2] [INFO] [1795985217.455934479] [robot_state_publisher]: got segment lidar_link
+[robot_state_publisher-2] [INFO] [1795985217.455940800] [robot_state_publisher]: got segment right_wheel
+[robot_state_publisher-2] [INFO] [1795985217.455946371] [robot_state_publisher]: got segment us_front_left_link
+[robot_state_publisher-2] [INFO] [1795985217.455952632] [robot_state_publisher]: got segment us_front_right_link
+[robot_state_publisher-2] [INFO] [1795985217.455958222] [robot_state_publisher]: got segment us_rear_left_link
+[robot_state_publisher-2] [INFO] [1795985217.455964003] [robot_state_publisher]: got segment us_rear_right_link
+[controller_server-14] [INFO] [1795985217.480433361] [local_costmap.local_costmap]: 
+[controller_server-14] 	local_costmap lifecycle node launched. 
+[controller_server-14] 	Waiting on external lifecycle transitions to activate
+[controller_server-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-14] [INFO] [1795985217.481540972] [local_costmap.local_costmap]: Creating Costmap
+[velocity_smoother-20] [INFO] [1795985217.483536339] [velocity_smoother]: 
+[velocity_smoother-20] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-20] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-20] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-18] [INFO] [1795985217.488980170] [bt_navigator]: 
+[bt_navigator-18] 	bt_navigator lifecycle node launched. 
+[bt_navigator-18] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-18] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-18] [INFO] [1795985217.489139002] [bt_navigator]: Creating
+[create-3] [INFO] [1795985217.509411277] [ros_gz_sim]: Requesting list of world names.
+[lifecycle_manager-21] [INFO] [1795985217.514276902] [lifecycle_manager_navigation]: Creating
+[map_server-11] [INFO] [1795985217.529825763] [map_server]: 
+[map_server-11] 	map_server lifecycle node launched. 
+[map_server-11] 	Waiting on external lifecycle transitions to activate
+[map_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-11] [INFO] [1795985217.529987181] [map_server]: Creating
+[lifecycle_manager-13] [INFO] [1795985217.533916461] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-13] [INFO] [1795985217.533971352] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-11] [INFO] [1795985217.535559759] [map_server]: Configuring
+[map_server-11] [INFO] [1795985217.535628365] [map_io]: Loading yaml file: /home/parth/projects/AMR_NavSim_T1/install/amr_navigation/share/amr_navigation/maps/coverage.yaml
+[map_server-11] [INFO] [1795985217.535913571] [map_io]: resolution: 0.05
+[map_server-11] [INFO] [1795985217.535925523] [map_io]: origin[0]: -0.05
+[map_server-11] [INFO] [1795985217.535931925] [map_io]: origin[1]: -1.06
+[map_server-11] [INFO] [1795985217.535937615] [map_io]: origin[2]: 0
+[map_server-11] [INFO] [1795985217.535943656] [map_io]: free_thresh: 0.25
+[map_server-11] [INFO] [1795985217.535949297] [map_io]: occupied_thresh: 0.65
+[map_server-11] [INFO] [1795985217.535955378] [map_io]: mode: trinary
+[map_server-11] [INFO] [1795985217.535961810] [map_io]: negate: 0
+[map_server-11] [INFO] [1795985217.536179471] [map_io]: Loading image_file: /home/parth/projects/AMR_NavSim_T1/install/amr_navigation/share/amr_navigation/maps/coverage.pgm
+[map_server-11] [INFO] [1795985217.537161851] [map_io]: Read map /home/parth/projects/AMR_NavSim_T1/install/amr_navigation/share/amr_navigation/maps/coverage.pgm: 161 X 42 map @ 0.05 m/cell
+[lifecycle_manager-21] [INFO] [1795985217.538886669] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[smoother_server-15] [INFO] [1795985217.546708712] [smoother_server]: 
+[smoother_server-15] 	smoother_server lifecycle node launched. 
+[smoother_server-15] 	Waiting on external lifecycle transitions to activate
+[smoother_server-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-15] [INFO] [1795985217.556789488] [smoother_server]: Creating smoother server
+[waypoint_follower-19] [INFO] [1795985217.561215884] [waypoint_follower]: 
+[waypoint_follower-19] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-19] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-19] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-19] [INFO] [1795985217.562933899] [waypoint_follower]: Creating
+[lifecycle_manager-13] [INFO] [1795985217.583971063] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[planner_server-16] [INFO] [1795985217.585060781] [planner_server]: 
+[planner_server-16] 	planner_server lifecycle node launched. 
+[planner_server-16] 	Waiting on external lifecycle transitions to activate
+[planner_server-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-12] [INFO] [1795985217.585430152] [amcl]: Configuring
+[amcl-12] [INFO] [1795985217.585520168] [amcl]: initTransforms
+[behavior_server-17] [INFO] [1795985217.587994307] [behavior_server]: 
+[behavior_server-17] 	behavior_server lifecycle node launched. 
+[behavior_server-17] 	Waiting on external lifecycle transitions to activate
+[behavior_server-17] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-16] [INFO] [1795985217.592264094] [planner_server]: Creating
+[amcl-12] [INFO] [1795985217.612075139] [amcl]: initPubSub
+[amcl-12] [INFO] [1795985217.623446452] [amcl]: Subscribed to map topic.
+[lifecycle_manager-13] [INFO] [1795985217.632730379] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-11] [INFO] [1795985217.633326016] [map_server]: Activating
+[map_server-11] [INFO] [1795985217.633477215] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-12] [INFO] [1795985217.635010170] [amcl]: Received a 161 X 42 map @ 0.050 m/pix
+[planner_server-16] [INFO] [1795985217.643672601] [global_costmap.global_costmap]: 
+[planner_server-16] 	global_costmap lifecycle node launched. 
+[planner_server-16] 	Waiting on external lifecycle transitions to activate
+[planner_server-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-16] [INFO] [1795985217.644382720] [global_costmap.global_costmap]: Creating Costmap
+[lifecycle_manager-13] [INFO] [1795985217.743207798] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-13] [INFO] [1795985217.743253803] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-12] [INFO] [1795985217.743995530] [amcl]: Activating
+[amcl-12] [INFO] [1795985217.744035804] [amcl]: initialPoseReceived
+[amcl-12] [INFO] [1795985217.744108909] [amcl]: Setting pose (0.000000): 1.000 0.000 0.000
+[amcl-12] [INFO] [1795985217.744607077] [amcl]: Creating bond (amcl) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1795985217.918229569] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-21] [INFO] [1795985217.918279942] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-14] [INFO] [1795985217.918624787] [controller_server]: Configuring controller interface
+[controller_server-14] [INFO] [1795985217.919415394] [controller_server]: getting goal checker plugins..
+[controller_server-14] [INFO] [1795985217.920637636] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-14] [INFO] [1795985217.920751847] [local_costmap.local_costmap]: Configuring
+[scan_relay-9] [INFO] [1795985217.933269572] [scan_relay]: scan_relay up, no scheduled dropout
+[controller_server-14] [INFO] [1795985217.935635923] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-14] [INFO] [1795985217.939118981] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-14] [INFO] [1795985217.941684899] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-14] [INFO] [1795985217.941716858] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-14] [INFO] [1795985217.943030528] [local_costmap.local_costmap]: Subscribed to Topics: depth
+[controller_server-14] [INFO] [1795985217.950543141] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-14] [INFO] [1795985217.950580109] [local_costmap.local_costmap]: Using plugin "range_layer"
+[lifecycle_manager-13] [INFO] [1795985217.952118404] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-13] [INFO] [1795985217.952154450] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-13] [INFO] [1795985217.952167494] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[controller_server-14] [INFO] [1795985217.952224309] [local_costmap.local_costmap]: range_layer: VARIABLE as input_sensor_type given
+[controller_server-14] [INFO] [1795985217.954545125] [local_costmap.local_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_front_left/range
+[controller_server-14] [INFO] [1795985217.955282654] [local_costmap.local_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_front_right/range
+[controller_server-14] [INFO] [1795985217.955854458] [local_costmap.local_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_rear_left/range
+[controller_server-14] [INFO] [1795985217.956523511] [local_costmap.local_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_rear_right/range
+[controller_server-14] [INFO] [1795985217.956547495] [local_costmap.local_costmap]: Initialized plugin "range_layer"
+[controller_server-14] [INFO] [1795985217.956557574] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-14] [INFO] [1795985217.960209753] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[safety_gate-10] [INFO] [1795985217.994748996] [safety_gate]: safety_gate up: stop 0.25 m, slow 0.5 m, scan timeout 0.5 s, 20.0 Hz
+[controller_server-14] [INFO] [1795985218.016632860] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-14] [INFO] [1795985218.017533891] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-14] [INFO] [1795985218.017755830] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-14] [INFO] [1795985218.019630965] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-14] [INFO] [1795985218.020447139] [controller_server]: Setting transform_tolerance to 0.200000
+[metrics_logger-24] [INFO] [1795985218.023509862] [metrics_logger]: metrics_logger writing to /home/parth/projects/AMR_NavSim_T1/results/task_c_run1 at 10.0 Hz
+[controller_server-14] [INFO] [1795985218.028998295] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-14] [INFO] [1795985218.029499539] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1795985218.029617626] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-14] [INFO] [1795985218.029999159] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1795985218.030100316] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-14] [INFO] [1795985218.030244321] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1795985218.030345598] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-14] [INFO] [1795985218.030615164] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1795985218.030714497] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-14] [INFO] [1795985218.030968986] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1795985218.031064182] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-14] [INFO] [1795985218.031299876] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1795985218.031403367] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-14] [INFO] [1795985218.031597715] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1795985218.031617521] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-21] [INFO] [1795985218.038730007] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-15] [INFO] [1795985218.038971652] [smoother_server]: Configuring smoother server
+[smoother_server-15] [INFO] [1795985218.058284539] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-15] [INFO] [1795985218.061612651] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[create-3] [INFO] [1795985218.084064852] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-3] [INFO] [1795985218.103074129] [ros_gz_sim]: Requested creation of entity.
+[create-3] [INFO] [1795985218.103113532] [ros_gz_sim]: OK creation of entity.
+[lifecycle_manager-21] [INFO] [1795985218.108524041] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-16] [INFO] [1795985218.108794349] [planner_server]: Configuring
+[planner_server-16] [INFO] [1795985218.108936131] [global_costmap.global_costmap]: Configuring
+[planner_server-16] [INFO] [1795985218.115949734] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-16] [INFO] [1795985218.120604732] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-16] [INFO] [1795985218.122582947] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-16] [INFO] [1795985218.122618452] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-16] [INFO] [1795985218.123740800] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-16] [INFO] [1795985218.129715449] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-16] [INFO] [1795985218.129752027] [global_costmap.global_costmap]: Using plugin "range_layer"
+[planner_server-16] [INFO] [1795985218.131831268] [global_costmap.global_costmap]: range_layer: VARIABLE as input_sensor_type given
+[planner_server-16] [INFO] [1795985218.133858253] [global_costmap.global_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_front_left/range
+[planner_server-16] [INFO] [1795985218.134556700] [global_costmap.global_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_front_right/range
+[planner_server-16] [INFO] [1795985218.135108667] [global_costmap.global_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_rear_left/range
+[planner_server-16] [INFO] [1795985218.135687123] [global_costmap.global_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_rear_right/range
+[planner_server-16] [INFO] [1795985218.135714493] [global_costmap.global_costmap]: Initialized plugin "range_layer"
+[planner_server-16] [INFO] [1795985218.135724392] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-16] [INFO] [1795985218.136325680] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-16] [INFO] [1795985218.144228542] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 161 X 42 at 0.050000 m/pix
+[planner_server-16] [INFO] [1795985218.144470788] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-16] [INFO] [1795985218.144492859] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-16] [INFO] [1795985218.144783745] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-21] [INFO] [1795985218.153082476] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-17] [INFO] [1795985218.153280561] [behavior_server]: Configuring
+[behavior_server-17] [INFO] [1795985218.160343576] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-17] [INFO] [1795985218.160998953] [behavior_server]: Configuring spin
+[behavior_server-17] [INFO] [1795985218.165462768] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-17] [INFO] [1795985218.166097438] [behavior_server]: Configuring backup
+[behavior_server-17] [INFO] [1795985218.170235803] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-17] [INFO] [1795985218.170848272] [behavior_server]: Configuring drive_on_heading
+[behavior_server-17] [INFO] [1795985218.175027252] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-17] [INFO] [1795985218.176322319] [behavior_server]: Configuring assisted_teleop
+[behavior_server-17] [INFO] [1795985218.181731476] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-17] [INFO] [1795985218.182350566] [behavior_server]: Configuring wait
+[lifecycle_manager-21] [INFO] [1795985218.186501224] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-18] [INFO] [1795985218.186680535] [bt_navigator]: Configuring
+[INFO] [create-3]: process has finished cleanly [pid 116255]
+[lifecycle_manager-21] [INFO] [1795985218.237907808] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-19] [INFO] [1795985218.238067121] [waypoint_follower]: Configuring
+[waypoint_follower-19] [INFO] [1795985218.247325291] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-21] [INFO] [1795985218.247838626] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-20] [INFO] [1795985218.247992460] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-21] [INFO] [1795985218.250750602] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-14] [INFO] [1795985218.250875632] [controller_server]: Activating
+[controller_server-14] [INFO] [1795985218.250903834] [local_costmap.local_costmap]: Activating
+[controller_server-14] [INFO] [1795985218.250914083] [local_costmap.local_costmap]: Checking transform
+[controller_server-14] [INFO] [1795985218.250932848] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[parameter_bridge-4] [INFO] [1795985218.628300095] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (ignition.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795985218.629667986] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/cmd_vel_safe (geometry_msgs/msg/Twist) -> /cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795985218.631368609] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/odom (ignition.msgs.Odometry) -> /odom/gz_perfect (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795985218.632799135] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/joint_states (ignition.msgs.Model) -> /joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795985218.634184448] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ground_truth/odom (ignition.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795985218.635109643] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/scan (ignition.msgs.LaserScan) -> /scan_raw (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795985218.635995525] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/imu (ignition.msgs.IMU) -> /imu/data_raw (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795985218.636898589] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/magnetometer (ignition.msgs.Magnetometer) -> /imu/mag (sensor_msgs/msg/MagneticField)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795985218.637758694] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/depth (ignition.msgs.Image) -> /camera/depth/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795985218.638683338] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/depth/points (ignition.msgs.PointCloudPacked) -> /camera/depth/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795985218.639741087] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/camera_info (ignition.msgs.CameraInfo) -> /camera/depth/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795985218.640742382] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ultrasonic/us_front_left/scan/points (ignition.msgs.PointCloudPacked) -> /ultrasonic/us_front_left/scan/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795985218.641550160] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ultrasonic/us_front_right/scan/points (ignition.msgs.PointCloudPacked) -> /ultrasonic/us_front_right/scan/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795985218.642386471] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ultrasonic/us_rear_left/scan/points (ignition.msgs.PointCloudPacked) -> /ultrasonic/us_rear_left/scan/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795985218.643269077] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ultrasonic/us_rear_right/scan/points (ignition.msgs.PointCloudPacked) -> /ultrasonic/us_rear_right/scan/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[controller_server-14] [INFO] [1795985218.751021064] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-14] [INFO] [1795985219.251024773] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-14] [INFO] [1795985219.751217469] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-14] [INFO] [1795985220.251070518] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-14] [INFO] [1795985220.751022808] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-14] [INFO] [1795985221.250994252] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[ign gazebo-1] libEGL warning: egl: failed to create dri2 screen
+[ign gazebo-1] libEGL warning: egl: failed to create dri2 screen
+[controller_server-14] [INFO] [1795985221.750987575] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[metrics_logger-24] [INFO] [1795985221.756289173] [metrics_logger]: spawn pose from first ground truth: x=1.000 y=-0.000 yaw=0.000
+[parameter_bridge-4] [INFO] [1795985221.785217237] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[safety_gate-10] [INFO] [1795985221.785688294] [safety_gate]: [t=0.05s] safety None -> IDLE: no fresh /cmd_vel
+[amcl-12] [INFO] [1795985221.869025152] [amcl]: createLaserObject
+[controller_server-14] [INFO] [1795985222.251230797] [local_costmap.local_costmap]: start
+[controller_server-14] [INFO] [1795985222.503090093] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1795985222.610644283] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-21] [INFO] [1795985222.610694416] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-15] [INFO] [1795985222.611051043] [smoother_server]: Activating
+[smoother_server-15] [INFO] [1795985222.611092870] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1795985222.716207915] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-21] [INFO] [1795985222.716247248] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-16] [INFO] [1795985222.716498270] [planner_server]: Activating
+[planner_server-16] [INFO] [1795985222.716546740] [global_costmap.global_costmap]: Activating
+[planner_server-16] [INFO] [1795985222.716563130] [global_costmap.global_costmap]: Checking transform
+[planner_server-16] [INFO] [1795985222.716634451] [global_costmap.global_costmap]: Timed out waiting for transform from base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.960000 but the earliest data is at time 1.100000, when looking up transform from frame [base_footprint] to frame [map]
+[planner_server-16] [INFO] [1795985223.216713007] [global_costmap.global_costmap]: start
+[imu_covariance-7] [INFO] [1795985223.757732819] [imu_covariance]: gyro bias (rad/s): x 0.00066 y 0.00075 z -0.00043
+[planner_server-16] [INFO] [1795985224.267770172] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-16] [INFO] [1795985224.269654754] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1795985224.374662771] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-21] [INFO] [1795985224.374733933] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-17] [INFO] [1795985224.374980367] [behavior_server]: Activating
+[behavior_server-17] [INFO] [1795985224.375010041] [behavior_server]: Activating spin
+[behavior_server-17] [INFO] [1795985224.375025560] [behavior_server]: Activating backup
+[behavior_server-17] [INFO] [1795985224.375036761] [behavior_server]: Activating drive_on_heading
+[behavior_server-17] [INFO] [1795985224.375047600] [behavior_server]: Activating assisted_teleop
+[behavior_server-17] [INFO] [1795985224.375057799] [behavior_server]: Activating wait
+[behavior_server-17] [INFO] [1795985224.375071064] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1795985224.479440574] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-21] [INFO] [1795985224.479478674] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-18] [INFO] [1795985224.479714349] [bt_navigator]: Activating
+[bt_navigator-18] [INFO] [1795985224.553425098] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1795985224.660561927] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-21] [INFO] [1795985224.660602732] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-19] [INFO] [1795985224.660953528] [waypoint_follower]: Activating
+[waypoint_follower-19] [INFO] [1795985224.660998662] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1795985224.768187908] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-21] [INFO] [1795985224.768227882] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-20] [INFO] [1795985224.768466882] [velocity_smoother]: Activating
+[velocity_smoother-20] [INFO] [1795985224.768519018] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[coverage_planner-22] [INFO] [1795985224.774753676] [coverage_planner]: Nav2 active: measuring the corridor
+[lifecycle_manager-21] [INFO] [1795985224.873685637] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-21] [INFO] [1795985224.873737022] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-21] [INFO] [1795985224.873745948] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[coverage_planner-22] [INFO] [1795985226.772712135] [coverage_planner]: EVENT {"mission": "coverage", "event": "mission_start", "t": 5.0}
+[coverage_planner-22] [INFO] [1795985226.773390545] [coverage_planner]: EVENT {"measured_width": 1.999, "left": 1.0, "right": 0.999, "front": 6.74, "lane_length": 5.79, "n_lanes": 4, "shift": 0.433, "offsets_from_left": [0.35, 0.783, 1.216, 1.649], "actual_overlap": 0.134, "robot_width": 0.5, "overlap": 0.1, "clearance": 0.1, "corridor_origin": [1.0, 1.0], "corridor_yaw": 0.0005, "lanes_world": [[[1.0, 0.65], [6.79, 0.653]], [[6.79, 0.22], [1.0, 0.217]], [[1.0, -0.216], [6.79, -0.213]], [[6.791, -0.646], [1.0, -0.649]]], "event": "coverage_plan", "t": 5.0}
+[bt_navigator-18] [INFO] [1795985226.774379999] [bt_navigator]: Begin navigating from current location (1.00, -0.00) to (1.00, 0.65)
+[controller_server-14] [INFO] [1795985226.795043813] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [WARN] [1795985226.795102311] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[coverage_tracker-23] [INFO] [1795985226.810934944] [coverage_tracker]: grid 159 x 39, free 6112, reachable 4142 (map yes)
+[safety_gate-10] [INFO] [1795985226.862483186] [safety_gate]: [t=5.10s] safety IDLE -> OK: clear
+[controller_server-14] [INFO] [1795985227.845379197] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985228.148763294] [safety_gate]: [t=6.35s] safety OK -> SLOW: front obstacle 0.45 m, speed x0.78
+[controller_server-14] [INFO] [1795985228.895364540] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985229.359801946] [safety_gate]: [t=7.55s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985229.459797544] [safety_gate]: [t=7.65s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.02
+[safety_gate-10] [WARN] [1795985229.759785511] [safety_gate]: [t=7.95s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985229.895372960] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985230.159884749] [safety_gate]: [t=8.35s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.01
+[safety_gate-10] [WARN] [1795985230.662188674] [safety_gate]: [t=8.85s] safety SLOW -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985230.761394717] [safety_gate]: [t=8.95s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.01
+[controller_server-14] [INFO] [1795985230.945377766] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985231.370978960] [safety_gate]: [t=9.55s] safety SLOW -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985231.471108664] [safety_gate]: [t=9.65s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.01
+[safety_gate-10] [WARN] [1795985231.676426373] [safety_gate]: [t=9.85s] safety SLOW -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985231.877153503] [safety_gate]: [t=10.05s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.03
+[controller_server-14] [INFO] [1795985231.945372901] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985232.083228727] [safety_gate]: [t=10.25s] safety SLOW -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985232.185504255] [safety_gate]: [t=10.35s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.02
+[safety_gate-10] [WARN] [1795985232.285366846] [safety_gate]: [t=10.45s] safety SLOW -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985232.985389592] [safety_gate]: [t=11.15s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.02
+[controller_server-14] [INFO] [1795985232.995377735] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985233.189080250] [safety_gate]: [t=11.35s] safety SLOW -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985233.288965423] [safety_gate]: [t=11.45s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.01
+[safety_gate-10] [WARN] [1795985233.389047388] [safety_gate]: [t=11.55s] safety SLOW -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985233.589107607] [safety_gate]: [t=11.75s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.01
+[safety_gate-10] [WARN] [1795985233.789120540] [safety_gate]: [t=11.95s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985233.888872647] [safety_gate]: [t=12.05s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.02
+[safety_gate-10] [WARN] [1795985233.989118584] [safety_gate]: [t=12.15s] safety SLOW -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985234.045379197] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985234.192772905] [safety_gate]: [t=12.35s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.01
+[safety_gate-10] [WARN] [1795985234.693879913] [safety_gate]: [t=12.85s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985235.045460162] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985235.302777918] [safety_gate]: [t=13.45s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.02
+[safety_gate-10] [WARN] [1795985235.402972831] [safety_gate]: [t=13.55s] safety SLOW -> STOP_FRONT: front obstacle 0.23 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985235.605481850] [safety_gate]: [t=13.75s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.00
+[safety_gate-10] [WARN] [1795985235.706462259] [safety_gate]: [t=13.85s] safety SLOW -> STOP_FRONT: front obstacle 0.23 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985235.806533514] [safety_gate]: [t=13.95s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.01
+[safety_gate-10] [WARN] [1795985235.906535410] [safety_gate]: [t=14.05s] safety SLOW -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985236.095377507] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985236.706595211] [safety_gate]: [t=14.85s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.00
+[safety_gate-10] [WARN] [1795985236.806700137] [safety_gate]: [t=14.95s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [ERROR] [1795985236.895447697] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985236.895549274] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985236.914655818] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1795985236.915639972] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [WARN] [1795985237.068944248] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-14] [INFO] [1795985237.122072749] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985237.509829628] [safety_gate]: [t=15.65s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.01
+[safety_gate-10] [WARN] [1795985237.607658821] [safety_gate]: [t=15.75s] safety SLOW -> STOP_FRONT: front obstacle 0.22 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985238.169012085] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985238.317491590] [safety_gate]: [t=16.45s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.00
+[safety_gate-10] [WARN] [1795985238.417382100] [safety_gate]: [t=16.55s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985239.169014723] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985239.328867664] [safety_gate]: [t=17.45s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.01
+[safety_gate-10] [WARN] [1795985239.428842508] [safety_gate]: [t=17.55s] safety SLOW -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985239.528788330] [safety_gate]: [t=17.65s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.03
+[safety_gate-10] [WARN] [1795985239.629118318] [safety_gate]: [t=17.75s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985239.729953258] [safety_gate]: [t=17.85s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.02
+[safety_gate-10] [WARN] [1795985239.829974398] [safety_gate]: [t=17.95s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985240.219011762] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985241.219007877] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985242.269008580] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985242.647760528] [safety_gate]: [t=20.75s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.01
+[safety_gate-10] [WARN] [1795985242.747620450] [safety_gate]: [t=20.85s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985243.319008246] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985244.319015035] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985245.369014078] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985245.763647000] [safety_gate]: [t=23.85s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.03
+[safety_gate-10] [WARN] [1795985245.863662326] [safety_gate]: [t=23.95s] safety SLOW -> STOP_FRONT: front obstacle 0.23 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985246.363622820] [safety_gate]: [t=24.45s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.02
+[controller_server-14] [INFO] [1795985246.369008823] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985246.563660474] [safety_gate]: [t=24.65s] safety SLOW -> STOP_FRONT: front obstacle 0.23 m < stop 0.25 m
+[controller_server-14] [ERROR] [1795985247.169057179] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985247.169149379] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985247.185103975] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-16] [INFO] [1795985247.185317047] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-14] [INFO] [1795985247.244790606] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [WARN] [1795985247.563783640] [safety_gate]: [t=25.65s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.00
+[safety_gate-10] [WARN] [1795985247.664495478] [safety_gate]: [t=25.75s] safety SLOW -> STOP_FRONT: front obstacle 0.23 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985248.295051866] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985249.345056697] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985249.478976519] [safety_gate]: [t=27.55s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.00
+[safety_gate-10] [WARN] [1795985249.679097884] [safety_gate]: [t=27.75s] safety SLOW -> STOP_FRONT: front obstacle 0.23 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985250.345055229] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985251.395058938] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985252.395056447] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985253.445052921] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985253.596333396] [safety_gate]: [t=31.65s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.00
+[safety_gate-10] [WARN] [1795985253.697794551] [safety_gate]: [t=31.75s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985254.445050580] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985255.005424711] [safety_gate]: [t=33.05s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.03
+[safety_gate-10] [WARN] [1795985255.105473433] [safety_gate]: [t=33.15s] safety SLOW -> STOP_FRONT: front obstacle 0.23 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985255.495056250] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985256.013447087] [safety_gate]: [t=34.05s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.01
+[safety_gate-10] [WARN] [1795985256.115272031] [safety_gate]: [t=34.15s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985256.545242387] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985257.345096103] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985257.345209041] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985257.364622749] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1795985257.364991108] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [WARN] [1795985257.468741739] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-14] [INFO] [1795985257.575331131] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985258.568807184] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985259.618806100] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985260.668813496] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985261.245997509] [safety_gate]: [t=39.25s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.02
+[safety_gate-10] [WARN] [1795985261.346112239] [safety_gate]: [t=39.35s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985261.668809355] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985262.556986676] [safety_gate]: [t=40.55s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.03
+[safety_gate-10] [WARN] [1795985262.656920313] [safety_gate]: [t=40.65s] safety SLOW -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985262.718805760] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985263.258357724] [safety_gate]: [t=41.25s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.01
+[safety_gate-10] [WARN] [1795985263.359756630] [safety_gate]: [t=41.35s] safety SLOW -> STOP_FRONT: front obstacle 0.23 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985263.718808512] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985264.768805438] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985265.768806106] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985266.818810554] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985267.568866864] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985267.568965656] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985267.585117974] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1795985267.585276817] [behavior_server]: Turning 1.57 for spin behavior.
+[safety_gate-10] [INFO] [1795985267.886962472] [safety_gate]: [t=45.85s] safety STOP_FRONT -> OK: clear
+[behavior_server-17] [WARN] [1795985268.885489981] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1795985268.885531227] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1795985268.885545994] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985268.915106175] [behavior_server]: Running wait
+[safety_gate-10] [INFO] [1795985269.400530380] [safety_gate]: [t=47.35s] safety OK -> IDLE: no fresh /cmd_vel
+[behavior_server-17] [INFO] [1795985274.015278111] [behavior_server]: wait completed successfully
+[controller_server-14] [INFO] [1795985274.064852163] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [WARN] [1795985274.165060991] [safety_gate]: [t=52.10s] safety IDLE -> SLOW: front obstacle 0.29 m, speed x0.16
+[safety_gate-10] [WARN] [1795985274.619729362] [safety_gate]: [t=52.55s] safety SLOW -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985274.724235296] [safety_gate]: [t=52.65s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.03
+[safety_gate-10] [WARN] [1795985274.824111702] [safety_gate]: [t=52.75s] safety SLOW -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985275.115090451] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985276.165090535] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985277.165096087] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985278.215091542] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985279.215084542] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985280.265046596] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985281.315090325] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985282.315186771] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985283.365090813] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985284.115187639] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985284.115292372] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985284.135026588] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1795985284.135378567] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [WARN] [1795985284.268363934] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-14] [INFO] [1795985284.374702209] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985285.418474675] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985286.418426697] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985287.468429451] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985288.518426410] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985289.518431235] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985290.568432321] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985291.568429413] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985292.618431913] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985293.668438655] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985294.368473440] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985294.368558627] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985294.384877481] [behavior_server]: Running backup
+[behavior_server-17] [INFO] [1795985294.384986481] [behavior_server]: DriveOnHeading: no acceleration or deceleration limits set
+[safety_gate-10] [INFO] [1795985294.681307927] [safety_gate]: [t=72.50s] safety STOP_FRONT -> OK: clear
+[behavior_server-17] [WARN] [1795985295.685101735] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1795985295.685134946] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1795985295.685145426] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985295.714665358] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-16] [INFO] [1795985295.714982322] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[safety_gate-10] [INFO] [1795985296.191479984] [safety_gate]: [t=74.00s] safety OK -> IDLE: no fresh /cmd_vel
+[planner_server-16] [WARN] [1795985296.235607657] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.9231 Hz
+[controller_server-14] [INFO] [1795985296.255078377] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [WARN] [1795985296.291439402] [safety_gate]: [t=74.10s] safety IDLE -> SLOW: front obstacle 0.25 m, speed x0.02
+[safety_gate-10] [WARN] [1795985296.341317209] [safety_gate]: [t=74.15s] safety SLOW -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985296.441462550] [safety_gate]: [t=74.25s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.02
+[controller_server-14] [INFO] [1795985297.305370699] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985297.444393400] [safety_gate]: [t=75.25s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985297.845681645] [safety_gate]: [t=75.65s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.01
+[safety_gate-10] [WARN] [1795985298.049554465] [safety_gate]: [t=75.85s] safety SLOW -> STOP_FRONT: front obstacle 0.23 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985298.149376079] [safety_gate]: [t=75.95s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.00
+[safety_gate-10] [WARN] [1795985298.249606406] [safety_gate]: [t=76.05s] safety SLOW -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985298.355361851] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985298.659836021] [safety_gate]: [t=76.45s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.04
+[safety_gate-10] [WARN] [1795985298.761118286] [safety_gate]: [t=76.55s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985299.355363628] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985299.362493352] [safety_gate]: [t=77.15s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.00
+[safety_gate-10] [WARN] [1795985299.462146465] [safety_gate]: [t=77.25s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985300.264487323] [safety_gate]: [t=78.05s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.00
+[controller_server-14] [INFO] [1795985300.405380248] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985300.464429730] [safety_gate]: [t=78.25s] safety SLOW -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985300.966176716] [safety_gate]: [t=78.75s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.01
+[safety_gate-10] [WARN] [1795985301.069083092] [safety_gate]: [t=78.85s] safety SLOW -> STOP_FRONT: front obstacle 0.23 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985301.405359524] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985301.777070134] [safety_gate]: [t=79.55s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.02
+[safety_gate-10] [WARN] [1795985301.879089495] [safety_gate]: [t=79.65s] safety SLOW -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985302.455405329] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985303.505363258] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985304.184523939] [safety_gate]: [t=81.95s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.02
+[safety_gate-10] [WARN] [1795985304.285272007] [safety_gate]: [t=82.05s] safety SLOW -> STOP_FRONT: front obstacle 0.23 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985304.505362287] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985305.555360531] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985306.355406340] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985306.355514499] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985306.374627268] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1795985306.375253362] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [WARN] [1795985306.468170593] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-14] [INFO] [1795985306.575461824] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985307.625461862] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985308.625458880] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985309.675461094] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985309.923570696] [safety_gate]: [t=87.65s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.01
+[safety_gate-10] [WARN] [1795985310.023259039] [safety_gate]: [t=87.75s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985310.123493068] [safety_gate]: [t=87.85s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.00
+[safety_gate-10] [WARN] [1795985310.223321700] [safety_gate]: [t=87.95s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985310.326120753] [safety_gate]: [t=88.05s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.00
+[safety_gate-10] [WARN] [1795985310.423280118] [safety_gate]: [t=88.15s] safety SLOW -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985310.675460799] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985311.725464926] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985312.775460364] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985312.843627188] [safety_gate]: [t=90.55s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.01
+[safety_gate-10] [WARN] [1795985312.943806355] [safety_gate]: [t=90.65s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985313.775462250] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985314.825462468] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985315.825459978] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985316.525509946] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985316.525647188] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985316.544862606] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1795985316.544972478] [behavior_server]: Turning 1.57 for spin behavior.
+[safety_gate-10] [INFO] [1795985316.555732871] [safety_gate]: [t=94.25s] safety STOP_FRONT -> OK: clear
+[safety_gate-10] [WARN] [1795985316.605522912] [safety_gate]: [t=94.30s] safety OK -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[safety_gate-10] [INFO] [1795985316.655646777] [safety_gate]: [t=94.35s] safety STOP_FRONT -> OK: clear
+[safety_gate-10] [WARN] [1795985316.705398277] [safety_gate]: [t=94.40s] safety OK -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[safety_gate-10] [INFO] [1795985316.755414765] [safety_gate]: [t=94.45s] safety STOP_FRONT -> OK: clear
+[safety_gate-10] [WARN] [1795985316.805741564] [safety_gate]: [t=94.50s] safety OK -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[safety_gate-10] [INFO] [1795985316.855342867] [safety_gate]: [t=94.55s] safety STOP_FRONT -> OK: clear
+[behavior_server-17] [WARN] [1795985317.945156724] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1795985317.945199363] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1795985317.945207327] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985317.974702853] [behavior_server]: Running wait
+[safety_gate-10] [INFO] [1795985318.471113993] [safety_gate]: [t=96.15s] safety OK -> IDLE: no fresh /cmd_vel
+[behavior_server-17] [INFO] [1795985323.075148357] [behavior_server]: wait completed successfully
+[controller_server-14] [INFO] [1795985323.124952282] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [WARN] [1795985323.192833207] [safety_gate]: [t=100.85s] safety IDLE -> SLOW: front obstacle 0.35 m, speed x0.39
+[safety_gate-10] [WARN] [1795985323.796068040] [safety_gate]: [t=101.45s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985324.175218571] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985325.225214928] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985326.225217887] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985327.275221499] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985328.325215960] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985329.325219128] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985330.375217158] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985331.375219195] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985332.425220453] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985333.225258032] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985333.225344341] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985333.244617343] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1795985333.245504718] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1795985333.445711075] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985334.445712791] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985335.495712944] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985336.545712582] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985337.545712833] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985338.595715649] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985339.595711335] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985340.645714965] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985341.645717055] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985342.695712091] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985343.345764750] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985343.345865035] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985343.364749841] [behavior_server]: Running backup
+[safety_gate-10] [INFO] [1795985343.408119160] [safety_gate]: [t=120.95s] safety STOP_FRONT -> OK: clear
+[safety_gate-10] [WARN] [1795985343.458200853] [safety_gate]: [t=121.00s] safety OK -> STOP_FRONT: front obstacle 0.21 m < stop 0.25 m
+[safety_gate-10] [INFO] [1795985343.513062440] [safety_gate]: [t=121.05s] safety STOP_FRONT -> OK: clear
+[safety_gate-10] [WARN] [1795985343.558138493] [safety_gate]: [t=121.10s] safety OK -> STOP_FRONT: front obstacle 0.22 m < stop 0.25 m
+[safety_gate-10] [INFO] [1795985343.607923769] [safety_gate]: [t=121.15s] safety STOP_FRONT -> OK: clear
+[behavior_server-17] [WARN] [1795985344.865019056] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1795985344.865072905] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1795985344.865085478] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985344.894652923] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-16] [INFO] [1795985344.895355156] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1795985345.225928997] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 3.0769 Hz
+[controller_server-14] [INFO] [1795985345.244822389] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [WARN] [1795985345.275444186] [safety_gate]: [t=122.80s] safety OK -> SLOW: front obstacle 0.25 m, speed x0.02
+[safety_gate-10] [WARN] [1795985346.026373668] [safety_gate]: [t=123.55s] safety SLOW -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985346.295181773] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985346.526126161] [safety_gate]: [t=124.05s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.04
+[safety_gate-10] [WARN] [1795985346.626529968] [safety_gate]: [t=124.15s] safety SLOW -> STOP_FRONT: front obstacle 0.23 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985346.726110129] [safety_gate]: [t=124.25s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.02
+[safety_gate-10] [WARN] [1795985347.126457825] [safety_gate]: [t=124.65s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985347.326082397] [safety_gate]: [t=124.85s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.01
+[controller_server-14] [INFO] [1795985347.345131831] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985347.426881823] [safety_gate]: [t=124.95s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985347.529446207] [safety_gate]: [t=125.05s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.03
+[safety_gate-10] [WARN] [1795985347.629276637] [safety_gate]: [t=125.15s] safety SLOW -> STOP_FRONT: front obstacle 0.22 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985347.932227551] [safety_gate]: [t=125.45s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.03
+[safety_gate-10] [WARN] [1795985348.032254457] [safety_gate]: [t=125.55s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985348.337895365] [safety_gate]: [t=125.85s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.04
+[controller_server-14] [INFO] [1795985348.345129092] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985348.437742780] [safety_gate]: [t=125.95s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[safety_gate-10] [WARN] [1795985348.941226048] [safety_gate]: [t=126.45s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.03
+[safety_gate-10] [WARN] [1795985349.041129427] [safety_gate]: [t=126.55s] safety SLOW -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985349.395132606] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985350.259633565] [safety_gate]: [t=127.75s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.03
+[safety_gate-10] [WARN] [1795985350.363274960] [safety_gate]: [t=127.85s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985350.395130370] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985351.067540914] [safety_gate]: [t=128.55s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.02
+[safety_gate-10] [WARN] [1795985351.270744907] [safety_gate]: [t=128.75s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985351.445127779] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985351.676444277] [safety_gate]: [t=129.15s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.00
+[safety_gate-10] [WARN] [1795985351.776272830] [safety_gate]: [t=129.25s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985352.495562084] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985352.877781779] [safety_gate]: [t=130.35s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.00
+[safety_gate-10] [WARN] [1795985352.977733097] [safety_gate]: [t=130.45s] safety SLOW -> STOP_FRONT: front obstacle 0.21 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985353.495130647] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985354.183447445] [safety_gate]: [t=131.65s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.02
+[safety_gate-10] [WARN] [1795985354.388640983] [safety_gate]: [t=131.85s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985354.545131607] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985355.345184166] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985355.345291287] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985355.364605929] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1795985355.364968619] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [WARN] [1795985355.397378749] [safety_gate]: [t=132.85s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.02
+[safety_gate-10] [WARN] [1795985355.497009369] [safety_gate]: [t=132.95s] safety SLOW -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[controller_server-14] [WARN] [1795985355.497841458] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-14] [INFO] [1795985355.550687051] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985356.099638742] [safety_gate]: [t=133.55s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.03
+[safety_gate-10] [WARN] [1795985356.199317035] [safety_gate]: [t=133.65s] safety SLOW -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985356.597912809] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985357.507590160] [safety_gate]: [t=134.95s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.00
+[safety_gate-10] [WARN] [1795985357.607935247] [safety_gate]: [t=135.05s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985357.647908966] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985358.619039564] [safety_gate]: [t=136.05s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.02
+[controller_server-14] [INFO] [1795985358.647927670] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985358.818971677] [safety_gate]: [t=136.25s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985359.697909809] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985360.020558010] [safety_gate]: [t=137.45s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.03
+[safety_gate-10] [WARN] [1795985360.121114406] [safety_gate]: [t=137.55s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985360.697907549] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985361.747956252] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985362.137136486] [safety_gate]: [t=139.55s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.01
+[safety_gate-10] [WARN] [1795985362.237273244] [safety_gate]: [t=139.65s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985362.797907460] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985363.797908032] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985364.847912209] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985365.597947788] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985365.598029761] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985365.614898381] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1795985365.614981646] [behavior_server]: Turning 1.57 for spin behavior.
+[safety_gate-10] [INFO] [1795985365.657521164] [safety_gate]: [t=143.05s] safety STOP_FRONT -> OK: clear
+[safety_gate-10] [WARN] [1795985365.709404134] [safety_gate]: [t=143.10s] safety OK -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[safety_gate-10] [INFO] [1795985365.757810121] [safety_gate]: [t=143.15s] safety STOP_FRONT -> OK: clear
+[safety_gate-10] [WARN] [1795985365.808141665] [safety_gate]: [t=143.20s] safety OK -> STOP_FRONT: front obstacle 0.25 m < stop 0.25 m
+[safety_gate-10] [INFO] [1795985365.857582751] [safety_gate]: [t=143.25s] safety STOP_FRONT -> OK: clear
+[behavior_server-17] [WARN] [1795985366.915216220] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1795985366.915257257] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1795985366.915270481] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985366.944738942] [behavior_server]: Running wait
+[safety_gate-10] [INFO] [1795985367.461382815] [safety_gate]: [t=144.85s] safety OK -> IDLE: no fresh /cmd_vel
+[behavior_server-17] [INFO] [1795985372.044893377] [behavior_server]: wait completed successfully
+[controller_server-14] [INFO] [1795985372.094743139] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [WARN] [1795985372.148257484] [safety_gate]: [t=149.50s] safety IDLE -> SLOW: front obstacle 0.27 m, speed x0.08
+[safety_gate-10] [WARN] [1795985372.795034574] [safety_gate]: [t=150.15s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985373.145036274] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985373.294946098] [safety_gate]: [t=150.65s] safety STOP_FRONT -> SLOW: front obstacle 0.25 m, speed x0.00
+[safety_gate-10] [WARN] [1795985373.395584595] [safety_gate]: [t=150.75s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985374.195036280] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985375.195038866] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985376.245033655] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985377.245034115] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985378.295036361] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985379.345033598] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985380.345040221] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985381.395035458] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985382.195086628] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985382.195185263] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985382.214628607] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1795985382.215507934] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [WARN] [1795985382.268670912] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-14] [INFO] [1795985382.415736347] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985383.465796769] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985384.465731947] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985385.515752459] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985386.515746236] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985387.565791971] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985388.615730686] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985389.615733245] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985390.665735886] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985391.665734459] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985392.365781140] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985392.365876118] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1795985392.394512630] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1795985392.394835394] [bt_navigator]: Goal failed
+[coverage_planner-22] [INFO] [1795985392.395962453] [coverage_planner]: EVENT {"lane": 0, "event": "lane_start_failed", "t": 169.616}
+[coverage_planner-22] [INFO] [1795985392.399963222] [coverage_planner]: EVENT {"lane": 0, "from_s": 0.0, "length": 5.79, "event": "lane_follow", "t": 169.616}
+[controller_server-14] [INFO] [1795985392.407692540] [controller_server]: Received a goal, begin computing control effort.
+[coverage_planner-22] [INFO] [1795985392.681524337] [coverage_planner]: EVENT {"lane": 0, "at_s": 0.69, "robot_s": 0.17, "event": "obstacle_on_lane", "t": 169.9}
+[controller_server-14] [INFO] [1795985392.707977862] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-14] [INFO] [1795985392.708023387] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[coverage_planner-22] [INFO] [1795985392.709094903] [coverage_planner]: EVENT {"lane": 0, "target_s": 1.39, "target": [2.39, 0.65], "event": "detour", "t": 169.928}
+[bt_navigator-18] [INFO] [1795985392.709662105] [bt_navigator]: Begin navigating from current location (1.17, 0.22) to (2.39, 0.65)
+[controller_server-14] [INFO] [1795985392.730128764] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1795985393.780376441] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985393.834780812] [safety_gate]: [t=171.05s] safety STOP_FRONT -> SLOW: front obstacle 0.27 m, speed x0.07
+[safety_gate-10] [INFO] [1795985394.541457411] [safety_gate]: [t=171.75s] safety SLOW -> OK: clear
+[controller_server-14] [INFO] [1795985394.830375696] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985395.830371324] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985396.880373070] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985397.930401659] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985398.067322918] [safety_gate]: [t=175.25s] safety OK -> SLOW: front obstacle 0.45 m, speed x0.82
+[safety_gate-10] [WARN] [1795985398.871217140] [safety_gate]: [t=176.05s] safety SLOW -> STOP_FRONT: front obstacle 0.23 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985398.930376395] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985399.980377791] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985400.980374021] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985402.030371937] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985403.030377238] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985404.080372517] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985405.080376039] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985406.130372289] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985406.580413656] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985406.580484549] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985406.600342304] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1795985406.601173349] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [WARN] [1795985406.664450795] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-14] [INFO] [1795985407.151385034] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985408.151387315] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985409.201391786] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985410.251394917] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985411.251386781] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985412.301466066] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985413.351390625] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985414.351407328] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985415.401622352] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985416.401395616] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985416.751425568] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985416.751502792] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985416.769998209] [behavior_server]: Running backup
+[behavior_server-17] [WARN] [1795985416.770126839] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1795985416.770138742] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1795985416.770144603] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985416.799898880] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-16] [INFO] [1795985416.800482942] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[safety_gate-10] [INFO] [1795985416.814514709] [safety_gate]: [t=193.90s] safety STOP_FRONT -> OK: clear
+[safety_gate-10] [WARN] [1795985416.864427725] [safety_gate]: [t=193.95s] safety OK -> STOP_FRONT: front obstacle 0.16 m < stop 0.25 m
+[safety_gate-10] [INFO] [1795985416.966423343] [safety_gate]: [t=194.05s] safety STOP_FRONT -> OK: clear
+[planner_server-16] [WARN] [1795985417.221083479] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 2.3981 Hz
+[controller_server-14] [INFO] [1795985417.240112272] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [WARN] [1795985417.270621130] [safety_gate]: [t=194.35s] safety OK -> STOP_FRONT: front obstacle 0.17 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985418.290392565] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985419.340328609] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985420.340330263] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985421.390331802] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985422.390852414] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985423.440329985] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985424.490331803] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985425.490328361] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985426.540326966] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985427.340367824] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985427.340449316] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985427.359946877] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1795985427.360615297] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [WARN] [1795985427.474120803] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-14] [INFO] [1795985427.527765239] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985428.574186399] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985429.624185556] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985430.624186048] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985431.674185761] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985432.674188658] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985433.724185410] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985434.724190651] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985435.774189452] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985436.824253983] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985437.574231542] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985437.574315850] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985437.590026531] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1795985437.590112281] [behavior_server]: Turning 1.57 for spin behavior.
+[safety_gate-10] [INFO] [1795985437.593234328] [safety_gate]: [t=214.55s] safety STOP_FRONT -> OK: clear
+[safety_gate-10] [WARN] [1795985437.643458814] [safety_gate]: [t=214.60s] safety OK -> STOP_FRONT: front obstacle 0.18 m < stop 0.25 m
+[safety_gate-10] [INFO] [1795985437.693054193] [safety_gate]: [t=214.65s] safety STOP_FRONT -> OK: clear
+[safety_gate-10] [WARN] [1795985437.743403132] [safety_gate]: [t=214.70s] safety OK -> STOP_FRONT: front obstacle 0.17 m < stop 0.25 m
+[safety_gate-10] [INFO] [1795985437.797032012] [safety_gate]: [t=214.75s] safety STOP_FRONT -> OK: clear
+[behavior_server-17] [WARN] [1795985438.390282749] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1795985438.390325419] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1795985438.390337291] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985438.420081697] [behavior_server]: Running wait
+[safety_gate-10] [INFO] [1795985439.098690625] [safety_gate]: [t=216.05s] safety OK -> IDLE: no fresh /cmd_vel
+[behavior_server-17] [INFO] [1795985443.520246389] [behavior_server]: wait completed successfully
+[controller_server-14] [INFO] [1795985443.570165138] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [WARN] [1795985443.620632093] [safety_gate]: [t=220.55s] safety IDLE -> STOP_FRONT: front obstacle 0.15 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985444.620398732] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985445.670464749] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985446.670396088] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985447.720395930] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985448.720396210] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985449.770398805] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985450.820405286] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985451.820399749] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985452.870396841] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985453.670481324] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985453.670589987] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985453.689922956] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1795985453.690674721] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1795985453.880842419] [controller_server]: Passing new path to controller.
+[controller_server-14] [WARN] [1795985453.884018615] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-14] [INFO] [1795985454.934084514] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985455.934082531] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985456.984084180] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985458.034082700] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985459.034084150] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985460.084425841] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985461.084090136] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985462.134051717] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985463.184083028] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985463.984126988] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985463.984207970] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985464.000078941] [behavior_server]: Running backup
+[behavior_server-17] [WARN] [1795985464.000240954] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1795985464.000258226] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1795985464.000267744] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985464.029902980] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-16] [INFO] [1795985464.030145153] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1795985464.240796522] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 4.8309 Hz
+[safety_gate-10] [INFO] [1795985464.250448986] [safety_gate]: [t=241.05s] safety STOP_FRONT -> OK: clear
+[controller_server-14] [INFO] [1795985464.260120464] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [WARN] [1795985464.356245190] [safety_gate]: [t=241.15s] safety OK -> STOP_FRONT: front obstacle 0.15 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985465.311381501] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985466.360325678] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985467.360327386] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985468.410328550] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985469.412129304] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985470.460322764] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985471.510370368] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985472.510325484] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985473.560322837] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985474.360373109] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985474.360482012] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985474.379921491] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1795985474.380300900] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [WARN] [1795985474.473678210] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-14] [INFO] [1795985474.580544224] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985475.630543573] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985476.630540552] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985477.680541858] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985478.680539026] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985479.730529526] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985480.780551556] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985481.780541092] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985482.830541686] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985483.830545287] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985484.530584485] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985484.530673422] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985484.550128180] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1795985484.550212658] [behavior_server]: Turning 1.57 for spin behavior.
+[safety_gate-10] [INFO] [1795985484.780367619] [safety_gate]: [t=261.45s] safety STOP_FRONT -> OK: clear
+[behavior_server-17] [WARN] [1795985485.650407883] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1795985485.650448238] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1795985485.650460932] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985485.680065082] [behavior_server]: Running wait
+[safety_gate-10] [INFO] [1795985486.181955248] [safety_gate]: [t=262.85s] safety OK -> IDLE: no fresh /cmd_vel
+[behavior_server-17] [INFO] [1795985490.780212905] [behavior_server]: wait completed successfully
+[controller_server-14] [INFO] [1795985490.830113454] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [WARN] [1795985490.906709326] [safety_gate]: [t=267.55s] safety IDLE -> STOP_FRONT: front obstacle 0.15 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985491.880322481] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985492.930324954] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985493.930324396] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985494.980331175] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985495.980321842] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985497.030324518] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985498.080325584] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985499.080322349] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985500.130322160] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985500.930371940] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985500.930467909] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985500.950058458] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1795985500.950591653] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [WARN] [1795985501.073656490] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-14] [INFO] [1795985501.179588565] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985502.173751999] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985503.223749277] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985504.223720735] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985505.273720056] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985506.323725471] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985507.323723317] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985508.373719234] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985509.373723106] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985510.423724603] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985511.173772792] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985511.173877287] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985511.190096546] [behavior_server]: Running backup
+[behavior_server-17] [WARN] [1795985511.190248499] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1795985511.190266373] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1795985511.190276171] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985511.219925232] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-16] [INFO] [1795985511.220164378] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[safety_gate-10] [INFO] [1795985511.435131378] [safety_gate]: [t=287.95s] safety STOP_FRONT -> OK: clear
+[planner_server-16] [WARN] [1795985512.223331784] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.0030 Hz
+[controller_server-14] [INFO] [1795985512.240343751] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [WARN] [1795985512.286731297] [safety_gate]: [t=288.80s] safety OK -> STOP_FRONT: front obstacle 0.16 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985513.290620265] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985514.340624074] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985515.340621254] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985516.390623230] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985517.390618622] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985518.440620249] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985519.490622471] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985520.490619859] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985521.540619979] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985522.290662171] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985522.290761406] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985522.309889875] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1795985522.310244206] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [WARN] [1795985522.483492272] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-14] [INFO] [1795985522.589662558] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985523.583559947] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985524.633557911] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985525.633555208] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985526.683562221] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985527.733555814] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985528.733556241] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985529.783560748] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985530.783554580] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985531.833558669] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985532.583611926] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985532.583692806] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985532.600023148] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1795985532.600106624] [behavior_server]: Turning 1.57 for spin behavior.
+[safety_gate-10] [INFO] [1795985532.841489664] [safety_gate]: [t=309.25s] safety STOP_FRONT -> OK: clear
+[behavior_server-17] [WARN] [1795985533.800284154] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1795985533.800329679] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1795985533.800344406] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985533.830113945] [behavior_server]: Running wait
+[safety_gate-10] [INFO] [1795985534.356632503] [safety_gate]: [t=310.75s] safety OK -> IDLE: no fresh /cmd_vel
+[behavior_server-17] [INFO] [1795985538.930544323] [behavior_server]: wait completed successfully
+[controller_server-14] [INFO] [1795985538.980098086] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [WARN] [1795985539.030385786] [safety_gate]: [t=315.40s] safety IDLE -> STOP_FRONT: front obstacle 0.13 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985540.030394376] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985541.080393408] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985542.080395945] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985543.130397356] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985544.130394083] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985545.180390220] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985546.230393136] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985547.230401102] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985548.280391251] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985549.080440722] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985549.080550767] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985549.099899155] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1795985549.100477143] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [INFO] [1795985549.270675686] [controller_server]: Passing new path to controller.
+[controller_server-14] [WARN] [1795985549.273793570] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[safety_gate-10] [INFO] [1795985549.285441048] [safety_gate]: [t=325.60s] safety STOP_FRONT -> OK: clear
+[safety_gate-10] [WARN] [1795985549.335708841] [safety_gate]: [t=325.65s] safety OK -> STOP_FRONT: front obstacle 0.11 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985550.323841433] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985551.373857975] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985552.373839783] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985553.423841424] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985554.423845714] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985555.473845820] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985556.523851825] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985557.523884890] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985558.573841349] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985559.373885742] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985559.373989686] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1795985559.399786899] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1795985559.399920828] [bt_navigator]: Goal failed
+[coverage_planner-22] [INFO] [1795985559.401073678] [coverage_planner]: EVENT {"lane": 0, "target_s": 1.89, "target": [2.89, 0.65], "event": "detour", "t": 335.632}
+[bt_navigator-18] [INFO] [1795985559.401568159] [bt_navigator]: Begin navigating from current location (2.12, 0.43) to (2.89, 0.65)
+[controller_server-14] [INFO] [1795985559.422080500] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [WARN] [1795985560.123164762] [safety_gate]: [t=336.35s] safety STOP_FRONT -> SLOW: front obstacle 0.26 m, speed x0.02
+[controller_server-14] [INFO] [1795985560.472288403] [controller_server]: Passing new path to controller.
+[safety_gate-10] [INFO] [1795985560.734910113] [safety_gate]: [t=336.95s] safety SLOW -> OK: clear
+[controller_server-14] [INFO] [1795985561.522287334] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985562.344321109] [safety_gate]: [t=338.55s] safety OK -> SLOW: front obstacle 0.44 m, speed x0.76
+[controller_server-14] [INFO] [1795985562.522291625] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1795985562.848781205] [safety_gate]: [t=339.05s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985563.572286477] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985564.572281444] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985565.622312162] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985566.672285772] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985567.672286141] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985568.722317469] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985569.522339993] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985569.522919162] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985569.541864144] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1795985569.542286731] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [WARN] [1795985569.676076783] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-14] [INFO] [1795985569.729167499] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985570.776142018] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985571.826141064] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985572.826147663] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985573.876148772] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985574.876141570] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985575.926147108] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985576.976147166] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985577.976147262] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985579.026146479] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985579.776206139] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985579.776321384] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985579.791923018] [behavior_server]: Running backup
+[behavior_server-17] [WARN] [1795985579.792069561] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1795985579.792086132] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1795985579.792093566] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[safety_gate-10] [INFO] [1795985579.793395382] [safety_gate]: [t=355.90s] safety STOP_FRONT -> OK: clear
+[controller_server-14] [INFO] [1795985579.821790387] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-16] [INFO] [1795985579.822113048] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[safety_gate-10] [WARN] [1795985579.844105111] [safety_gate]: [t=355.95s] safety OK -> STOP_FRONT: front obstacle 0.11 m < stop 0.25 m
+[safety_gate-10] [INFO] [1795985579.995307832] [safety_gate]: [t=356.10s] safety STOP_FRONT -> OK: clear
+[planner_server-16] [WARN] [1795985580.242791547] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 2.4331 Hz
+[controller_server-14] [INFO] [1795985580.261905406] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [WARN] [1795985580.348395269] [safety_gate]: [t=356.45s] safety OK -> STOP_FRONT: front obstacle 0.09 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985581.312136586] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985582.312133879] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985583.362136856] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985584.412135925] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985585.412153032] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985586.462134631] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985587.462135334] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985588.512139908] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985589.512186052] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985590.362175473] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985590.362269919] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985590.381787113] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1795985590.382185845] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [WARN] [1795985590.465004358] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-14] [INFO] [1795985590.532371461] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985591.582373696] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985592.632377303] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985593.632374548] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985594.632374533] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985595.682372155] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985596.682372568] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985597.732379491] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985598.732373078] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985599.782377652] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985600.532409093] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985600.532490564] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985600.552597349] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1795985600.552702906] [behavior_server]: Turning 1.57 for spin behavior.
+[safety_gate-10] [INFO] [1795985600.726420373] [safety_gate]: [t=376.70s] safety STOP_FRONT -> OK: clear
+[behavior_server-17] [WARN] [1795985601.752910772] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1795985601.752955565] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1795985601.752964001] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985601.781893960] [behavior_server]: Running wait
+[safety_gate-10] [INFO] [1795985602.279355384] [safety_gate]: [t=378.25s] safety OK -> IDLE: no fresh /cmd_vel
+[behavior_server-17] [INFO] [1795985606.882034264] [behavior_server]: wait completed successfully
+[controller_server-14] [INFO] [1795985606.932039172] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [WARN] [1795985607.006459555] [safety_gate]: [t=382.95s] safety IDLE -> STOP_FRONT: front obstacle 0.10 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985607.982280867] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985609.032281252] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985610.032277821] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985611.082273774] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985612.082280250] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985613.132276380] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985614.182277641] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985615.182564513] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985616.232320785] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985617.032315475] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985617.032398339] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985617.051819615] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1795985617.062112352] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [INFO] [1795985617.214893600] [safety_gate]: [t=393.10s] safety STOP_FRONT -> OK: clear
+[controller_server-14] [INFO] [1795985617.272335909] [controller_server]: Passing new path to controller.
+[controller_server-14] [WARN] [1795985617.275644670] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[safety_gate-10] [WARN] [1795985617.317035348] [safety_gate]: [t=393.20s] safety OK -> STOP_FRONT: front obstacle 0.11 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985618.275711848] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985619.325711162] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985620.325708160] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985621.375707150] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985622.375717644] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985623.425711743] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985624.425757253] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985625.475739147] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985626.525714933] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985627.375764078] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985627.375867230] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985627.391967556] [behavior_server]: Running backup
+[behavior_server-17] [WARN] [1795985627.392088361] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1795985627.392103109] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1795985627.392110783] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985627.421810018] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-16] [INFO] [1795985627.422459648] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[safety_gate-10] [INFO] [1795985627.586644186] [safety_gate]: [t=403.40s] safety STOP_FRONT -> OK: clear
+[planner_server-16] [WARN] [1795985628.223037641] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.2484 Hz
+[controller_server-14] [INFO] [1795985628.242088170] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [WARN] [1795985628.282784640] [safety_gate]: [t=404.10s] safety OK -> STOP_FRONT: front obstacle 0.10 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985629.292329864] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985630.342313561] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985631.342297786] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985632.392300056] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985633.392295314] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985634.442297393] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985635.492302843] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985636.492303409] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985637.542297787] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985638.292338087] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985638.292443523] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1795985638.311816115] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1795985638.312232760] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [INFO] [1795985638.485145246] [safety_gate]: [t=414.25s] safety STOP_FRONT -> OK: clear
+[controller_server-14] [WARN] [1795985638.485565318] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[safety_gate-10] [WARN] [1795985638.535301732] [safety_gate]: [t=414.30s] safety OK -> STOP_FRONT: front obstacle 0.12 m < stop 0.25 m
+[controller_server-14] [INFO] [1795985638.592134876] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985639.585633238] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985640.635631838] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985641.635633097] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985642.685634543] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985643.735630523] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985644.735632955] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985645.785631621] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985646.785635258] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1795985647.835631711] [controller_server]: Passing new path to controller.
+[controller_server-14] [ERROR] [1795985648.585676397] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1795985648.585785821] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985648.601975663] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1795985648.602077472] [behavior_server]: Turning 1.57 for spin behavior.
+[safety_gate-10] [INFO] [1795985648.791942824] [safety_gate]: [t=424.50s] safety STOP_FRONT -> OK: clear
+[behavior_server-17] [WARN] [1795985650.102273093] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1795985650.102331091] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1795985650.102342221] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1795985650.132033310] [behavior_server]: Running wait
+[safety_gate-10] [INFO] [1795985650.679151304] [safety_gate]: [t=426.35s] safety OK -> IDLE: no fresh /cmd_vel

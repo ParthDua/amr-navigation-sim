@@ -104,7 +104,11 @@
   <xacro:property name="C" value="${P['camera']}"/>
   <gazebo reference="camera_link">
     <sensor name="depth_camera" type="depth_camera">
-      <ignition_frame_id>camera_optical_frame</ignition_frame_id>
+      <!-- camera_link, NOT camera_optical_frame: Fortress publishes the depth POINT CLOUD with
+           x forward, z up (checked 30 Nov: x 0.21..4.72 m, floor at z = -0.20). Labelled as the
+           optical frame (z forward), TF turned every point by 90 deg and the floor ahead became
+           phantom obstacles beside the robot. Only the point cloud is used (voxel layer). -->
+      <ignition_frame_id>camera_link</ignition_frame_id>
       <topic>camera/depth</topic>
       <update_rate>${C['rate']}</update_rate>
       <always_on>true</always_on>

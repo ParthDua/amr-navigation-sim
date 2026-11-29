@@ -50,3 +50,19 @@
   0 collisions, closest 0.136 m. EKF 0.069 m vs wheel 5.257 m over 44.6 m.
 - After the run: dead_end_side_max 1.0 -> 0.9 m (B1's right side 1.02 m was only 2 cm above
   the old threshold; 0.9 is midway between the dead end's 0.79 and the rooms' 1.02).
+
+## 30 Nov — Task C: four runs to a complete mission
+- run1: corridor measured 1.999 m (true 2.0), 4 lanes. Lane change by NavigateToPose turned the
+  robot to face the wall (0.48 m front overhang) -> stuck. Superseded.
+- run2: lane change = spin / back up / spin. Every behaviour aborted "Collision Ahead": a costmap
+  probe found a phantom lethal block 0.3-0.6 m right of the robot. Cause: Fortress depth point
+  cloud is x-forward but was labelled camera_optical_frame (z-forward) -> points rotated 90 deg.
+  Fix: depth sensor frame camera_link. Superseded.
+- run3: spins/backups work; refusal at the outer lane (clearance 0.10 too tight for turning in
+  place) and "face away from the lane" faced the wall when moving inwards. Fix: clearance 0.15,
+  always face the middle (forward towards the middle, back up towards a wall). Superseded.
+- run4: DONE in 145.7 s, 4 lanes, 3 detours around the obstacle. Coverage (all motion): floor
+  65.58 %, reachable 86.21 %; overlap 57.8 / 59.0 % (counts lane-end turns as extra passes ->
+  added a lanes-only view for later runs). 0 collisions, closest 0.046 m. EKF 0.091 m vs wheel
+  0.689 m over 27.1 m. Several lane-change spins were still refused ("Collision Ahead");
+  the lane follower recovered each time. To investigate.
