@@ -1,0 +1,34 @@
+# Evaluation parameters. Units: metres, seconds, radians, Hz.
+# use_sim_time, output_dir and run_name are set by launch/metrics.launch.py, not here.
+# Write decimals with a decimal point (10.0, not 10): the nodes declare them as doubles.
+# Meaning of every metric: docs/design/07_evaluation.md
+
+metrics_logger:
+  ros__parameters:
+    rate: 10.0                  # Hz; rows in trajectory.csv
+    stale_timeout: 1.0          # s; a value older than this is written as an empty cell
+    # The odom frame starts at the spawn pose. Either take it from the first ground-truth
+    # sample (true), or give it here (false). The first sample is only right if the logger
+    # starts before the robot moves.
+    spawn_from_first_gt: true
+    spawn_x: 0.0
+    spawn_y: 0.0
+    spawn_yaw: 0.0
+    near_miss_threshold: 0.10   # m; LiDAR clearance to the footprint below this = near-miss
+    collision_threshold: 0.02   # m; below this = collision (2 cm allows for LiDAR noise)
+    footprint: [-0.12, 0.48, -0.25, 0.25]   # x_min, x_max, y_min, y_max in base_footprint
+    lidar_offset: [0.25, 0.0]               # lidar_link position in base_footprint
+    ultrasonic_topics: ["/ultrasonic/us_front_left/range", "/ultrasonic/us_front_right/range",
+                        "/ultrasonic/us_rear_left/range", "/ultrasonic/us_rear_right/range"]
+
+square_drive:
+  ros__parameters:
+    side: 2.0          # m
+    speed: 0.3         # m/s
+    turn_rate: 0.5     # rad/s
+    laps: 2
+    rate: 20.0         # Hz
+    start_delay: 1.0   # s after sim time starts
+    stop_hold: 1.0     # s of zero commands at the end
+    cmd_topic: "/cmd_vel"
+    events_topic: "/mission/events"
