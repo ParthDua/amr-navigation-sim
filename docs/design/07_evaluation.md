@@ -13,7 +13,7 @@ Package: `src/amr_evaluation`. Files:
 | `amr_evaluation/analyze_mission.py` | Script: waypoint errors, mission time, near-misses, collisions, safety stops -> `mission_summary.md`, `mission.png`. |
 | `amr_evaluation/plotting.py` | Imports matplotlib if it exists; otherwise plots are skipped with a message. |
 | `config/metrics.yaml` | All parameters of `metrics_logger` and `square_drive`. |
-| `launch/metrics.launch.py` | Starts `metrics_logger`. Args: `run_name`, `output_dir`, `use_sim_time`, `params_file`. Task launch files include it. |
+| `launch/metrics.launch.py` | Starts `metrics_logger`. Args: `run_name`, `output_dir`, `use_sim_time`, `metrics_params`. Task launch files include it. |
 | `test/test_geometry.py`, `test/test_metrics.py`, `test/test_square_pattern.py` | 59 pytest cases. |
 
 ## 1. Concept: measure, don't guess
@@ -365,7 +365,7 @@ stop it from an interactive terminal with Ctrl-C.
 6. **Analysis scripts**: argparse, read, compute, print and write markdown, optional
    matplotlib (Agg backend) plot.
 7. **`config/metrics.yaml`**, **`launch/metrics.launch.py`** (args run_name, output_dir,
-   use_sim_time, params_file), **setup.py** console_scripts, **package.xml** exec_depends
+   use_sim_time, metrics_params), **setup.py** console_scripts, **package.xml** exec_depends
    (rclpy, geometry_msgs, nav_msgs, sensor_msgs, std_msgs, launch, launch_ros,
    ament_index_python, python3-matplotlib).
 8. Build, pytest, then the smoke test of section 8 with fake publishers.

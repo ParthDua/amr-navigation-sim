@@ -38,11 +38,11 @@ def generate_launch_description():
                               description='Parent folder for runs (relative = launch dir)'),
         DeclareLaunchArgument('use_sim_time', default_value='true',
                               description='Use the Gazebo /clock'),
-        DeclareLaunchArgument('params_file', default_value=default_params,
+        DeclareLaunchArgument('metrics_params', default_value=default_params,
                               description='YAML with metrics_logger parameters'),
         Node(package='amr_evaluation', executable='metrics_logger', name='metrics_logger',
              output='screen',
-             parameters=[LaunchConfiguration('params_file'),
+             parameters=[LaunchConfiguration('metrics_params'),
                          {'use_sim_time': use_sim_time, 'run_name': run_name,
                           'output_dir': output_dir}]),
     ])

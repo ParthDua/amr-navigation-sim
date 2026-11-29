@@ -13,3 +13,24 @@
 | 30 Nov | Build first, review later; subagents for sim-free code | Time; Parth's instruction |
 | 30 Nov | cmd_vel chain: /cmd_vel -> safety_gate -> /cmd_vel_safe -> Gazebo | Gate independent of the planner and of teleop |
 | 30 Nov | LiDAR dropout injected by scan_relay (/scan_raw -> /scan) | Reproducible fault without killing the bridge |
+
+## 30 Nov — Mapping uses a fixed-size global costmap
+- During SLAM mapping the global costmap is a fixed 30 x 20 m window with only live sensor layers
+  (params/nav2_mapping_overrides.yaml, merged on top of nav2.yaml by mapping.launch.py).
+- Why: with a static layer, the global costmap only covers the map built so far, so goals in rooms
+  not yet seen were rejected ("goal off the global costmap"). Normal task runs still use the
+  static layer on the saved map.
+- Rejected: many intermediate "visibility" goals (fragile, needed per-world tuning).
+
+## 30 Nov — Unique launch-argument names per package
+- safety.launch.py takes `safety_params`, metrics.launch.py `metrics_params`, nav.launch.py
+  `nav2_params` (it passes this on to Nav2's own `params_file`).
+- Why: in ROS 2 Humble, launch configurations set by an included launch file are global, not
+  scoped. A `params_file` argument meant for Nav2 replaced the safety YAML, and safety_gate and
+  scan_relay died on start (seen in a mapping run: no /scan, so no map frame).
+
+## 30 Nov — Speckle filter on saved maps
+- scripts/save_map.py sets an occupied pixel to free when all 8 neighbours are free (6, 6 and 5
+  pixels in rooms, branches, coverage). Automatic and in the script, not a hand edit.
+- Why: single spurious LiDAR hits in open floor become 0.45 m inflated keep-out blobs in the
+  static costmap, which would push coverage lanes and paths around nothing.

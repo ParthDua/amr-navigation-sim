@@ -1,0 +1,14 @@
+# Overrides merged on top of nav2.yaml by mapping.launch.py (mapping runs only).
+# Why: with slam_toolbox the global costmap's static layer is only as big as the map built so
+# far, so explore goals in rooms not yet seen are "off the global costmap" and planning fails.
+# For mapping, the global costmap is a fixed 30 x 20 m window (SLAM frame, origin = spawn) built
+# only from live sensors; unknown space is plannable (planner allow_unknown: true).
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      plugins: ["obstacle_layer", "range_layer", "inflation_layer"]
+      rolling_window: false
+      width: 30
+      height: 20
+      origin_x: -8.0
+      origin_y: -10.0

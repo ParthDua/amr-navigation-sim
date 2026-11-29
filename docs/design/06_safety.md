@@ -8,7 +8,7 @@ Package: `src/amr_safety`. Files:
 | `amr_safety/safety_gate.py` | ROS node: collects inputs, calls `decide()` at 20 Hz, publishes the safe command. |
 | `amr_safety/scan_relay.py` | ROS node: copies `/scan_raw` to `/scan`; the LiDAR-dropout fault switch. |
 | `config/safety.yaml` | Every threshold. Nothing numeric is hard-coded in the nodes. |
-| `launch/safety.launch.py` | Starts both nodes. Args: `use_sim_time` (default true), `params_file`. |
+| `launch/safety.launch.py` | Starts both nodes. Args: `use_sim_time` (default true), `safety_params`. |
 | `test/test_safety_logic.py` | 55 pytest cases for the rules. |
 
 ## 1. Concept: why a separate gate?
@@ -169,7 +169,7 @@ ros2 service call /fault/lidar_dropout std_srvs/srv/SetBool "{data: true}"
 ros2 service call /fault/lidar_dropout std_srvs/srv/SetBool "{data: false}"
 
 # scheduled (reproducible demo): 20 s after the first scan, for 5 s
-ros2 launch amr_safety safety.launch.py params_file:=/path/with/dropout_start_sec_20.yaml
+ros2 launch amr_safety safety.launch.py safety_params:=/path/with/dropout_start_sec_20.yaml
 #   or edit config/safety.yaml: dropout_start_sec: 20.0, dropout_duration_sec: 5.0
 ```
 
@@ -303,7 +303,7 @@ slow from 0.5 m and stop at about 0.25 m. Then rotate and reverse away.
    `manual or scheduled_window(now - first_scan)`. Drop the message if active. A SetBool
    service sets `manual` (false also cancels the schedule). Log on change.
 5. **YAML** with both nodes' `ros__parameters`, decimals everywhere. **Launch** with
-   `use_sim_time` and `params_file` args, passing `{'use_sim_time': ParameterValue(...,
+   `use_sim_time` and `safety_params` args, passing `{'use_sim_time': ParameterValue(...,
    value_type=bool)}`.
 6. `setup.py` console_scripts `safety_gate`, `scan_relay`. `package.xml` exec_depends
    geometry_msgs, sensor_msgs, std_msgs, std_srvs, launch, launch_ros.

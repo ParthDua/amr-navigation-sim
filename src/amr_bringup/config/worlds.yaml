@@ -1,0 +1,43 @@
+# One entry per task world. All coordinates are Gazebo WORLD coordinates (= map frame after
+# scripts/save_map.py), taken from docs/design/02_worlds.md.
+# spawn: [x, y, yaw]. explore_goals: route for slam mapping, [x, y, yaw] each.
+# A goal must lie inside the map built SO FAR (the planner cannot plan outside the map bounds),
+# so each route visits a corridor/junction point from which the next area is visible first.
+rooms:
+  sdf: rooms.sdf
+  map: rooms.yaml
+  spawn: [1.0, 1.0, 0.0]
+  explore_goals:
+    - [2.25, 1.0, 1.5708]    # corridor in front of door A (room A becomes visible)
+    - [2.25, 4.0, 1.5708]    # room A
+    - [4.0, 1.4, 0.0]        # corridor, past the static box (north gap)
+    - [6.75, 1.0, 1.5708]    # in front of door B
+    - [6.75, 4.0, 0.0]       # room B
+    - [9.0, 1.2, 0.0]        # corridor, middle
+    - [11.25, 1.0, 1.5708]   # in front of door C
+    - [11.25, 4.0, 3.1416]   # room C
+    - [12.8, 1.0, 3.1416]    # corridor east end
+    - [1.0, 1.0, 0.0]        # home
+branches:
+  sdf: branches.sdf
+  map: branches.yaml
+  spawn: [1.0, 0.0, 0.0]
+  explore_goals:
+    - [3.0, 0.0, 1.5708]     # B1 junction
+    - [3.0, 3.9, 1.5708]     # B1 end room
+    - [6.0, 0.0, -1.5708]    # B2 junction
+    - [6.0, -3.4, -1.5708]   # B2 dead end
+    - [9.0, 0.3, 1.5708]     # B3 entrance (blocked further in)
+    - [12.0, 0.0, -1.5708]   # B4 junction
+    - [12.0, -3.9, -1.5708]  # B4 end room
+    - [13.3, 0.0, 3.1416]    # main corridor east end
+    - [1.0, 0.0, 0.0]        # home
+coverage:
+  sdf: coverage.sdf
+  map: coverage.yaml
+  spawn: [1.0, 0.0, 0.0]
+  explore_goals:
+    - [7.0, 0.5, 0.0]
+    - [7.0, -0.5, 3.1416]
+    - [1.0, -0.5, 3.1416]
+    - [1.0, 0.0, 0.0]

@@ -1,0 +1,9 @@
+# Saved by scripts/save_map.py from slam_toolbox; origin shifted by the spawn pose
+# [1.0, 0.0] so that map frame = Gazebo world frame.
+free_thresh: 0.25
+image: coverage.pgm
+mode: trinary
+negate: 0
+occupied_thresh: 0.65
+origin: [-0.050000000000000044, -1.06, 0]
+resolution: 0.05
