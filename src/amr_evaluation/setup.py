@@ -19,5 +19,10 @@ setup(
     description='Metrics logger and analysis scripts',
     license='Proprietary',
     tests_require=['pytest'],
-    entry_points={'console_scripts': []},
+    entry_points={'console_scripts': [
+        'metrics_logger = amr_evaluation.metrics_logger:main',
+        'square_drive = amr_evaluation.square_drive:main',
+        'analyze_odometry = amr_evaluation.analyze_odometry:main',
+        'analyze_mission = amr_evaluation.analyze_mission:main',
+    ]},
 )
