@@ -1,0 +1,23 @@
+# Task B: branching corridor (branches.sdf). Map frame = Gazebo world frame (docs/design/02_worlds.md).
+# Branch lists are flat because ROS parameters cannot be lists of dicts:
+#   branch_junctions / branch_goals = x, y, yaw per branch, in branch_names order.
+# The goal yaw faces ALONG the branch, so the LiDAR's "front" looks at the branch end.
+branch_mission:
+  ros__parameters:
+    branch_names: [B1, B2, B3, B4]
+    branch_junctions: [3.0, 0.0, 3.1416,    # B1 north; yaw on return = face west (towards Home)
+                       6.0, 0.0, 3.1416,    # B2 south
+                       9.0, 0.0, 3.1416,    # B3 north
+                       12.0, 0.0, 3.1416]   # B4 south
+    branch_goals: [3.0, 3.9, 1.5708,        # B1 end room
+                   6.0, -3.4, -1.5708,      # B2 dead end (closed at y = -4.4)
+                   9.0, 3.4, 1.5708,        # B3: blocked by a box at y = 1.4 -> unreachable
+                   12.0, -3.9, -1.5708]     # B4 end room
+    # Reporting only (compared with what the robot finds; the tree logic never reads it):
+    branch_expected: [open_end, dead_end, blocked, open_end]
+    branch_timeout: 60.0       # s for the branch-goal navigation before it counts as failed
+    dead_end_front_max: 1.3    # m: wall ahead closer than this ...
+    dead_end_side_max: 0.9     # m: ... and walls on both sides closer than this = dead end
+                               # (run1: B2 dead end sides 0.75/0.79 m, B1 room 1.02/1.14 m)
+    home: [1.0, 0.0, 0.0]
+    tick_ms: 200

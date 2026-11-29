@@ -42,3 +42,11 @@
   0.064 m. Two close passes (0.014 m, 0.039 m) when the moving box crossed behind the robot near
   room C: the box drives blind and Nav2 does not predict obstacle motion. Two real STOP_FRONT
   safety stops during Nav2 recoveries next to a wall while trying D.
+
+## 30 Nov — Task B first run
+- task_b_run1: DONE in 212.0 s, tree SUCCESS. B1 open_end (front 0.82, sides 1.14/1.02),
+  B2 dead_end (0.84, 0.75/0.79), B3 skipped (Nav2 failed to the goal behind the blocker, well
+  before the 60 s timeout), B4 open_end (0.80, 1.09/1.09). All match branch_expected.
+  0 collisions, closest 0.136 m. EKF 0.069 m vs wheel 5.257 m over 44.6 m.
+- After the run: dead_end_side_max 1.0 -> 0.9 m (B1's right side 1.02 m was only 2 cm above
+  the old threshold; 0.9 is midway between the dead end's 0.79 and the rooms' 1.02).

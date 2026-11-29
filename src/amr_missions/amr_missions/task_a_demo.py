@@ -18,7 +18,7 @@ class TaskADemo(Node):
     def __init__(self):
         super().__init__('task_a_demo')
         for n, d in [('add_at', 20.0), ('reorder_at', 25.0), ('blocked_name', 'D'),
-                     ('blocked_xy', [6.75, -1.0]), ('reorder', ['B', 'D', 'C', 'Home'])]:
+                     ('blocked_xy', [6.75, -1.0]), ('reorder', ['D', 'C', 'Home'])]:
             self.declare_parameter(n, d)
         g = lambda n: self.get_parameter(n).value  # noqa: E731
         self.add_at, self.reorder_at = g('add_at'), g('reorder_at')
