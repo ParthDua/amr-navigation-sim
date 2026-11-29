@@ -350,7 +350,12 @@ behavior_server:
     robot_base_frame: base_footprint
     transform_tolerance: 0.1
     use_sim_time: true
-    simulate_ahead_time: 2.0
+    # Lookahead of the behaviours' collision check. 2.0 s (the default) refused the last spin of
+    # every Task C lane change: a probe showed no lethal cell under the footprint, but the check
+    # simulates ~1.4 rad past the CURRENT yaw near the end of a 90 deg turn, i.e. beyond the
+    # target yaw, where the 0.48 m front overhang would be in the wall. 0.3 s at 1 rad/s looks
+    # <= 0.3 rad ahead (BackUp/DriveOnHeading at 0.15 m/s: 4.5 cm; the safety gate still stops).
+    simulate_ahead_time: 0.3
     max_rotational_vel: 1.0
     min_rotational_vel: 0.4
     rotational_acc_lim: 2.0

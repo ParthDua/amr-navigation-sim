@@ -4,7 +4,7 @@ Why a special manoeuvre: the robot body reaches 0.48 m AHEAD of the axle but onl
 BEHIND it, and the outer lanes are only (clearance + robot_width / 2) from the wall. A
 differential-drive robot cannot move sideways, so to shift onto another lane it must turn
 perpendicular to the lanes and drive. Facing a nearby wall is never possible (the 0.48 m front
-overhang would hit it), so during a lane change the robot always FACES THE CORRIDOR MIDDLE:
+overhang would hit it), so during a lane change the robot always FACES THE CORRIDOR MIDDLE, as seen from the TARGET lane:
 
     1. spin to face the corridor middle (perpendicular to the lanes),
     2. moving towards the middle: drive FORWARD by the lateral distance;
@@ -38,9 +38,14 @@ def transition_steps(robot_xy, lane_start_xy, lane_heading, middle_xy,
     d = (lane_start_xy[0] - robot_xy[0]) * nx + (lane_start_xy[1] - robot_xy[1]) * ny
     if abs(d) < min_shift:
         return [('spin', wrap(lane_heading))]
-    # Which side is the middle on (relative to the robot, along the normal)?
-    m = (middle_xy[0] - robot_xy[0]) * nx + (middle_xy[1] - robot_xy[1]) * ny
-    if abs(m) < 1e-6:            # robot on the centre line: face away from the lane, back up
+    # Which side is the middle on, seen from the TARGET lane (along the normal)? Using the
+    # target, not the robot: a robot on the centre line moving to an outer lane must face back
+    # to the middle and reverse; deciding from the robot's own side made it face the wall when
+    # it stood 1 mm off the measured centre (task_c_run5).
+    m = (middle_xy[0] - lane_start_xy[0]) * nx + (middle_xy[1] - lane_start_xy[1]) * ny
+    if abs(m) < 1e-6:            # target lane on the centre line (odd lane count): robot's side
+        m = (middle_xy[0] - robot_xy[0]) * nx + (middle_xy[1] - robot_xy[1]) * ny
+    if abs(m) < 1e-6:            # both on the centre line: face away from the lane, back up
         m = -d
     face_sign = 1.0 if m > 0 else -1.0
     face = math.atan2(face_sign * ny, face_sign * nx)

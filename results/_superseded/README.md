@@ -25,3 +25,15 @@
   rule "face away from the next lane" made the robot face the WALL when moving from an outer
   lane inwards. Fixes: clearance 0.15 m; always face the corridor middle, drive forward towards
   the middle and back up towards a wall.
+- task_c_run4 (30 Nov): first complete Task C run (4 lanes, 3 detours, 145.7 s; reachable
+  coverage 86.2%). Several lane-change spins were still refused ("Collision Ahead"). A probe
+  (spin, backup 0.57 m, spin at lane 0) captured the local costmap at the refusal: no lethal cell
+  under the footprint. The behaviours' collision check simulates simulate_ahead_time (2.0 s) of
+  motion; near the end of a 90 deg turn that is ~1.4 rad past the current yaw, i.e. beyond the
+  target, where the front overhang would be in the wall. Fix: simulate_ahead_time 0.3 s (same
+  probe then succeeded). Tracker stats were the pre-fix version (no lanes-only view).
+- task_c_run5 (30 Nov): mission DONE (183.7 s) but lane 0 went wrong: the robot started 1 mm
+  off the measured centre line, so "face the middle as seen from the robot" made it face the
+  wall and try to drive forward 0.57 m into it (refused by Nav2). The next lane change then
+  started from a pose already touching lethal cells. Fix: decide the facing side from the
+  TARGET lane (coverage_path.py; new tests).

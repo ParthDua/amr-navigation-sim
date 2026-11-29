@@ -67,3 +67,19 @@ def test_along_lane_offset_is_ignored():
 def test_tiny_shift_only_turns():
     assert transition_steps((1.0, 0.0), (1.0, 0.02), math.pi, MID) == \
         [('spin', pytest.approx(math.pi))]
+
+
+def test_robot_just_off_centre_still_backs_into_outer_lane():
+    # task_c_run5: robot 1 mm left of the measured middle, lane at y = +0.6. It must face the
+    # middle side of the target lane (-y) and reverse, not face the wall and drive forward.
+    steps = transition_steps((1.0, 0.001), (1.0, 0.6), 0.0, MID)
+    assert [k for k, _ in steps] == ['spin', 'backup', 'spin']
+    assert steps[0][1] == pytest.approx(-math.pi / 2)
+    assert end_pose(steps, (1.0, 0.001), 0.0)[1] == pytest.approx(0.6)
+
+
+def test_target_on_centre_line_uses_robot_side():
+    # Odd lane count: the middle lane is on the centre line. From y = 0.4 face -y, drive forward.
+    steps = transition_steps((1.0, 0.4), (1.0, 0.0), math.pi, MID)
+    assert [k for k, _ in steps] == ['spin', 'forward', 'spin']
+    assert end_pose(steps, (1.0, 0.4), 0.0)[1] == pytest.approx(0.0)
