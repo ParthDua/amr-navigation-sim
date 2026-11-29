@@ -19,5 +19,9 @@ setup(
     description='ultrasonic_to_range, noisy wheel odometry, ground-truth helper',
     license='Proprietary',
     tests_require=['pytest'],
-    entry_points={'console_scripts': []},
+    entry_points={'console_scripts': [
+        'wheel_odometry = amr_drivers.wheel_odometry:main',
+        'ultrasonic_to_range = amr_drivers.ultrasonic_to_range:main',
+        'imu_covariance = amr_drivers.imu_covariance:main',
+    ]},
 )

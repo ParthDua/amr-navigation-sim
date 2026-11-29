@@ -12,3 +12,6 @@
 ## Mon 30 Nov
 - Switched to build-first mode. Background subagents started for coverage maths, safety package
   and the three worlds.
+- Phase 1: wheel_odometry (radius error +-0.5 %, slip 1 cm/sqrt(m), seed 42), ultrasonic_to_range,
+  EKF (wheel vx, vy, vyaw + gyro vyaw). Found: bridge IMU covariance = 0 -> added imu_covariance.
+  Found: maths tests importing node files need rclpy -> pure maths moved to *_math.py modules.

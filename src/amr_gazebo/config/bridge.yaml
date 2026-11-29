@@ -8,23 +8,20 @@
   direction: GZ_TO_ROS
 
 # --- Drive ---
-- ros_topic_name: /cmd_vel
+# Gazebo drives from /cmd_vel_safe: the output of amr_safety/safety_gate, never raw /cmd_vel.
+- ros_topic_name: /cmd_vel_safe
   gz_topic_name: /cmd_vel
   ros_type_name: geometry_msgs/msg/Twist
   gz_type_name: ignition.msgs.Twist
   direction: ROS_TO_GZ
 
-# TEMPORARY (tonight only): perfect odometry and odom->base_footprint TF from the
-# DiffDrive plugin. Replaced on Saturday by our noisy wheel_odometry + EKF.
-- ros_topic_name: /odom
+# The DiffDrive plugin's odometry is PERFECT, so it is bridged only for reference under a name
+# nothing uses, and its TF (gz /tf) is NOT bridged. Odometry for the robot comes from
+# amr_drivers/wheel_odometry (noisy) fused by the EKF, which publishes odom->base_footprint.
+- ros_topic_name: /odom/gz_perfect
   gz_topic_name: /odom
   ros_type_name: nav_msgs/msg/Odometry
   gz_type_name: ignition.msgs.Odometry
-  direction: GZ_TO_ROS
-- ros_topic_name: /tf
-  gz_topic_name: /tf
-  ros_type_name: tf2_msgs/msg/TFMessage
-  gz_type_name: ignition.msgs.Pose_V
   direction: GZ_TO_ROS
 
 - ros_topic_name: /joint_states
@@ -41,7 +38,8 @@
   direction: GZ_TO_ROS
 
 # --- Sensors ---
-- ros_topic_name: /scan
+# LiDAR goes to /scan_raw; amr_safety/scan_relay republishes it as /scan (and can inject a dropout).
+- ros_topic_name: /scan_raw
   gz_topic_name: /scan
   ros_type_name: sensor_msgs/msg/LaserScan
   gz_type_name: ignition.msgs.LaserScan

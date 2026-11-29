@@ -1,0 +1,35 @@
+# Must match amr_description/config/robot.yaml (wheel radius/separation, ultrasonic cone/range).
+wheel_odometry:
+  ros__parameters:
+    left_joint: left_wheel_joint
+    right_joint: right_wheel_joint
+    wheel_radius: 0.08          # robot.yaml wheel.radius
+    wheel_separation: 0.46      # robot.yaml wheel.separation
+    # Systematic error: the radius the odometry believes is off by +-0.5 %, differently per wheel
+    # (worn / mis-measured wheels). This makes the heading drift slowly, as real odometry does.
+    left_radius_error: 0.005
+    right_radius_error: -0.005
+    # Random slip: stddev 1 cm per sqrt(metre) rolled, per wheel.
+    slip_stddev_per_sqrt_m: 0.01
+    seed: 42                    # fixed: runs are reproducible
+    publish_rate: 50.0
+    odom_frame: odom
+    base_frame: base_footprint
+    # Covariances reported to the EKF (variance = stddev^2).
+    twist_linear_variance: 0.0025   # (0.05 m/s)^2
+    twist_angular_variance: 0.01    # (0.1 rad/s)^2
+    pose_variance: 0.05
+
+ultrasonic_to_range:
+  ros__parameters:
+    sensors: [us_front_left, us_front_right, us_rear_left, us_rear_right]
+    input_topic_format: /ultrasonic/{name}/scan/points
+    output_topic_format: /ultrasonic/{name}/range
+    field_of_view: 0.52   # robot.yaml ultrasonic.cone
+    min_range: 0.02
+    max_range: 4.0
+
+imu_covariance:
+  ros__parameters:
+    gyro_stddev: 0.0024    # robot.yaml imu.gyro_stddev (rad/s)
+    accel_stddev: 0.0147   # robot.yaml imu.accel_stddev (m/s^2)
