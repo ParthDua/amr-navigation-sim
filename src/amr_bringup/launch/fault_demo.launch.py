@@ -8,6 +8,7 @@ by fault_driver, a "blind" constant forward command, so only the safety gate can
                      then automatic recovery to OK when scans return.
 
 ros2 launch amr_bringup fault_demo.launch.py fault:=ultrasonic headless:=true
+ros2 launch amr_bringup fault_demo.launch.py fault:=lidar rviz:=true      (for the video)
 """
 import os
 
@@ -45,6 +46,12 @@ def setup(context):
                           'start_delay': float(sc['start_delay']),
                           'duration': float(sc['duration'])}]),
     ]
+    if context.launch_configurations['rviz'].lower() == 'true':
+        # No map frame here (no AMCL): show everything in odom.
+        actions.append(Node(package='rviz2', executable='rviz2', output='log', arguments=[
+            '-d', os.path.join(get_package_share_directory('amr_description'), 'rviz',
+                               'amr.rviz'), '-f', 'odom'],
+            parameters=[{'use_sim_time': True}]))
     metrics_launch = os.path.join(get_package_share_directory('amr_evaluation'), 'launch',
                                   'metrics.launch.py')
     if os.path.exists(metrics_launch):
@@ -59,5 +66,6 @@ def generate_launch_description():
                               description='ultrasonic | lidar'),
         DeclareLaunchArgument('headless', default_value='false'),
         DeclareLaunchArgument('run_name', default_value=''),
+        DeclareLaunchArgument('rviz', default_value='false'),
         OpaqueFunction(function=setup),
     ])

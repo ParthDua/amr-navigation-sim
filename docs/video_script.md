@@ -74,21 +74,17 @@ ros2 launch amr_bringup task_c_coverage.launch.py run_name:=video_task_c
   - The lane change: spin to face the corridor middle, drive or back up, then spin to the lane
     heading. Why: the 0.48 m front overhang cannot face a nearby wall.
   - The detour around the box: go to the corridor middle past it, rejoin the lane, and continue.
-- End of the run: open the coverage image (`results/video_task_c/coverage.pgm`, or a PNG made
-  from it).
+- End of the run: `python3 scripts/coverage_png.py results/video_task_c` and open
+  `results/video_task_c/coverage.png` (green = covered, dark green = covered 2+ times).
 - Say: "Coverage <from report> % of the reachable floor, overlap <from report> %."
 
 ## 3:15-4:15 Fault: ultrasonic e-stop and LiDAR dropout (60 s)
 The fault demo has no Nav2. `fault_driver` drives straight ahead blind, so only the safety gate
-can stop the robot. There is no rviz argument: watch the Gazebo GUI and the terminal. Optional
-RViz with fixed frame `odom`:
-```bash
-rviz2 -d install/amr_description/share/amr_description/rviz/amr.rviz -f odom
-```
+can stop the robot. Add `rviz:=true` to open RViz (fixed frame `odom`; there is no map here).
 
 Ultrasonic e-stop on the low box:
 ```bash
-ros2 launch amr_bringup fault_demo.launch.py fault:=ultrasonic headless:=false run_name:=video_fault_us
+ros2 launch amr_bringup fault_demo.launch.py fault:=ultrasonic headless:=false rviz:=true run_name:=video_fault_us
 ```
 - Show: the 0.12 m box is below the LiDAR plane, so the LiDAR does not see it. The front
   ultrasonics do.
@@ -97,7 +93,7 @@ ros2 launch amr_bringup fault_demo.launch.py fault:=ultrasonic headless:=false r
 
 LiDAR dropout:
 ```bash
-ros2 launch amr_bringup fault_demo.launch.py fault:=lidar headless:=false run_name:=video_fault_lidar
+ros2 launch amr_bringup fault_demo.launch.py fault:=lidar headless:=false rviz:=true run_name:=video_fault_lidar
 ```
 - Terminal:
   - scan_relay logs `FAULT START: LiDAR dropout` 12 s after the first scan.
