@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<!-- Task C world: closed corridor, free space x 0..8, y -1.0..+1.0 (exactly 2.0 m wide).
+     Spawn (1.0, 0.0, yaw 0). Lanes run along x from x_start = 1.0 to x_end = 7.0.
+     One 0.4 x 0.4 x 0.5 m obstacle at (4.0, 0.25). See docs/design/02_worlds.md -->
+<sdf version="1.8">
+  <world name="coverage">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- World systems: physics, GUI commands (spawn/move), scene for the GUI,
+         rendering sensors (LiDAR, camera), IMU and magnetometer. -->
+    <plugin filename="libignition-gazebo-physics-system.so" name="ignition::gazebo::systems::Physics"/>
+    <plugin filename="libignition-gazebo-user-commands-system.so" name="ignition::gazebo::systems::UserCommands"/>
+    <plugin filename="libignition-gazebo-scene-broadcaster-system.so" name="ignition::gazebo::systems::SceneBroadcaster"/>
+    <plugin filename="libignition-gazebo-sensors-system.so" name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="libignition-gazebo-imu-system.so" name="ignition::gazebo::systems::Imu"/>
+    <plugin filename="libignition-gazebo-magnetometer-system.so" name="ignition::gazebo::systems::Magnetometer"/>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry>
+          <material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Walls: 0.1 m thick, 1 m tall, just outside the free space. -->
+    <model name="coverage_walls">
+      <static>true</static>
+      <link name="walls">
+        <!-- north: x -0.1..8.1, y 1..1.1  (inner face y = +1.0) -->
+        <collision name="north_c"><pose>4 1.05 0.5 0 0 0</pose><geometry><box><size>8.2 0.1 1</size></box></geometry></collision>
+        <visual name="north_v"><pose>4 1.05 0.5 0 0 0</pose><geometry><box><size>8.2 0.1 1</size></box></geometry>
+          <material><ambient>0.6 0.55 0.5 1</ambient><diffuse>0.6 0.55 0.5 1</diffuse></material></visual>
+        <!-- south: x -0.1..8.1, y -1.1..-1  (inner face y = -1.0) -->
+        <collision name="south_c"><pose>4 -1.05 0.5 0 0 0</pose><geometry><box><size>8.2 0.1 1</size></box></geometry></collision>
+        <visual name="south_v"><pose>4 -1.05 0.5 0 0 0</pose><geometry><box><size>8.2 0.1 1</size></box></geometry>
+          <material><ambient>0.6 0.55 0.5 1</ambient><diffuse>0.6 0.55 0.5 1</diffuse></material></visual>
+        <!-- west: x -0.1..0, y -1.1..1.1  (inner face x = 0) -->
+        <collision name="west_c"><pose>-0.05 0 0.5 0 0 0</pose><geometry><box><size>0.1 2.2 1</size></box></geometry></collision>
+        <visual name="west_v"><pose>-0.05 0 0.5 0 0 0</pose><geometry><box><size>0.1 2.2 1</size></box></geometry>
+          <material><ambient>0.6 0.55 0.5 1</ambient><diffuse>0.6 0.55 0.5 1</diffuse></material></visual>
+        <!-- east: x 8..8.1, y -1.1..1.1  (inner face x = 8) -->
+        <collision name="east_c"><pose>8.05 0 0.5 0 0 0</pose><geometry><box><size>0.1 2.2 1</size></box></geometry></collision>
+        <visual name="east_v"><pose>8.05 0 0.5 0 0 0</pose><geometry><box><size>0.1 2.2 1</size></box></geometry>
+          <material><ambient>0.6 0.55 0.5 1</ambient><diffuse>0.6 0.55 0.5 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Obstacle on lane 3 (of 4, counted from y = -1), mid-corridor:
+         x 3.8..4.2, y 0.05..0.45, 0.5 m tall (LiDAR-visible). -->
+    <model name="coverage_obstacle">
+      <static>true</static>
+      <pose>4 0.25 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.4 0.4 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.4 0.4 0.5</size></box></geometry>
+          <material><ambient>0.8 0.1 0.1 1</ambient><diffuse>0.8 0.1 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>
