@@ -1,0 +1,5 @@
+---
+Waypoint[] remaining
+string active
+string state
+string[] results

@@ -33,3 +33,6 @@ imu_covariance:
   ros__parameters:
     gyro_stddev: 0.0024    # robot.yaml imu.gyro_stddev (rad/s)
     accel_stddev: 0.0147   # robot.yaml imu.accel_stddev (m/s^2)
+    # Gyro bias calibration at rest: average this many samples at start-up (2 s at 100 Hz) and
+    # subtract the mean. The robot must be still then (true: Nav2 takes longer to start).
+    bias_calibration_samples: 200

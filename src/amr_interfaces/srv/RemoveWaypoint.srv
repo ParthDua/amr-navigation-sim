@@ -1,0 +1,5 @@
+# Remove a waypoint (by name) from the remaining queue. Removing the active one cancels it.
+string name
+---
+bool success
+string message

@@ -1,5 +1,15 @@
 cmake_minimum_required(VERSION 3.8)
 project(amr_interfaces)
 find_package(ament_cmake REQUIRED)
-# rosidl_generate_interfaces(...) is added when the first .srv exists (Saturday).
+find_package(rosidl_default_generators REQUIRED)
+
+rosidl_generate_interfaces(${PROJECT_NAME}
+  "msg/Waypoint.msg"
+  "srv/AddWaypoint.srv"
+  "srv/RemoveWaypoint.srv"
+  "srv/ReorderWaypoints.srv"
+  "srv/ListWaypoints.srv"
+)
+
+ament_export_dependencies(rosidl_default_runtime)
 ament_package()

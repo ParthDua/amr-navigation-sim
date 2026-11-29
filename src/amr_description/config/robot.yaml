@@ -66,7 +66,7 @@ ultrasonic:           # HC-SR04-like: 2 cm to 4 m, modelled as a tiny 3D LiDAR
 
 camera:               # depth camera, RealSense-D435-like
   x: 0.46
-  height: 0.30
+  height: 0.22        # BELOW the LiDAR plane (0.25): a mast up to 0.30 m was seen by the LiDAR
   pitch: 0.25         # tilted down ~14 deg so it sees the floor ahead
   rate: 15
   width: 320

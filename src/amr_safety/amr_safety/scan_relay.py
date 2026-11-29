@@ -17,6 +17,7 @@ Times use the node clock (sim time in the real system).
 """
 
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.parameter import Parameter
 from rclpy.qos import QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
@@ -99,7 +100,7 @@ def main(args=None):
     node = ScanRelay()
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):   # Ctrl-C / launch SIGINT
         pass
     finally:
         node.destroy_node()

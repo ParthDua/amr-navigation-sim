@@ -57,7 +57,7 @@ Files:
 |---|---|---|---|
 | 2D LiDAR | 0.25 m (scan plane) | x = 0.25 | The scan plane passes **over** a 0.12 m box: the LiDAR can't see it |
 | 4 ultrasonics | 0.08 m | front x = 0.48, rear x = −0.12, y = ±0.15; rear ones yawed by π | The beam at 8 cm hits the 0.12 m box |
-| Depth camera | 0.30 m, pitched down 0.25 rad (~14°) | x = 0.46 | Sees the floor and low obstacles ahead (for the planned voxel layer or cliff check) |
+| Depth camera | 0.22 m (below the LiDAR plane; was 0.30 m, see "What went wrong"), pitched down 0.25 rad (~14°) | x = 0.46 | Sees the floor and low obstacles ahead (for the planned voxel layer or cliff check) |
 | IMU (BNO055) | 0.12 m | x = 0, y = 0 (on the rotation centre) | No centripetal acceleration from turning in place |
 
 ---
@@ -177,6 +177,13 @@ The fixed transforms come from `robot_state_publisher` on `/tf_static`. The whee
 5. **Perfect odometry.** DiffDrive odometry is noise-free. It is bridged *temporarily*, only so teleop has an `odom` frame. It is marked temporary in the Xacro, in `bridge.yaml` and in the commit. Phase 1 replaces it.
 6. **Leftover headless Gazebo.** After a scripted test, `ign gazebo -s` kept running and using RAM. After each run, check with `pgrep -fa "ign gazebo"` and `kill` it. It can remain as a harmless `<defunct>` entry.
 7. Harmless log line: `libEGL warning: egl: failed to create dri2 screen`. Rendering falls back and the sensors still work.
+8. **The LiDAR saw the camera mast (found 30 Nov in the first Task A run).**
+   - *Problem:* the camera sat at 0.30 m on a 2 cm mast from the chassis top (0.19 m). The mast
+     crossed the LiDAR plane (0.25 m) 0.18-0.21 m ahead of the LiDAR, so every scan had points
+     inside the robot footprint (the metrics logger's clearance was 0.000 m in every row) and a
+     ~5 degree blind spot straight ahead.
+   - *Fix:* camera height 0.22 m (mast 0.19-0.22 m, below the LiDAR plane). Lesson: check sensor
+     self-occlusion by looking at the scan with the robot in free space.
 
 ---
 

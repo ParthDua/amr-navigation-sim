@@ -1,0 +1,6 @@
+# Add a waypoint to the remaining queue. index < 0 (or past the end) = append before Home.
+Waypoint waypoint
+int32 index
+---
+bool success
+string message

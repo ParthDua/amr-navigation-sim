@@ -27,3 +27,18 @@
   runs. The symptoms looked like a Nav2 bug (TF "extrapolation into the past", goals never
   finishing). Fix: kill the in-container PIDs too (`ps -eo pid,cmd | grep build_maps`), and
   build_maps.sh now takes a flock so a second copy refuses to start.
+
+## 30 Nov — Task A first runs
+- Mapping rerun (single copy): rooms 10/10, branches 9/9, coverage 4/4 explore goals.
+- task_a_run1: mission DONE in 209 s (A, B, C, Home reached; D unreachable, 3 attempts, skipped).
+  Findings: (1) clearance 0.000 m in every row = LiDAR self-hit on the camera mast -> camera
+  0.22 m; (2) demo reorder rejected (B already active) -> reorder [D, C, Home]; (3) mean waypoint
+  error included the skipped D -> analysis now averages reached waypoints only; (4) shutdown
+  tracebacks = rclpy ExternalShutdownException not caught -> caught in all nodes; (5) EKF yaw
+  error grew 0.077 deg/s even at rest = gyro bias, not estimated by robot_localization -> gyro
+  bias calibration at rest (first 200 samples) in imu_covariance.
+- task_a_run2 (mast + reorder fixes, no gyro calibration yet): DONE in 203 s, reached-waypoint
+  error mean 0.072 m (max 0.083 m), EKF final 0.172 m vs wheel 2.055 m over 35.1 m, AMCL final
+  0.064 m. Two close passes (0.014 m, 0.039 m) when the moving box crossed behind the robot near
+  room C: the box drives blind and Nav2 does not predict obstacle motion. Two real STOP_FRONT
+  safety stops during Nav2 recoveries next to a wall while trying D.

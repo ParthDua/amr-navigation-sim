@@ -19,5 +19,13 @@ setup(
     description='waypoint_manager, branch_mission (py_trees), coverage planner and tracker',
     license='Proprietary',
     tests_require=['pytest'],
-    entry_points={'console_scripts': []},
+    entry_points={'console_scripts': [
+        'explore = amr_missions.explore:main',
+        'waypoint_manager = amr_missions.waypoint_manager:main',
+        'moving_obstacle = amr_missions.moving_obstacle:main',
+        'task_a_demo = amr_missions.task_a_demo:main',
+        'branch_mission = amr_missions.branch_mission:main',
+        'coverage_planner = amr_missions.coverage_planner:main',
+        'coverage_tracker = amr_missions.coverage_tracker:main',
+    ]},
 )

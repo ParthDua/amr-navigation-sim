@@ -20,6 +20,7 @@ import json
 import math
 
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from geometry_msgs.msg import Twist
 from rclpy.node import Node
 from rclpy.parameter import Parameter
@@ -167,7 +168,7 @@ def main(args=None):
     node = SafetyGate()
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):   # Ctrl-C / launch SIGINT
         pass
     finally:
         try:

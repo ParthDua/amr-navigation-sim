@@ -1,0 +1,5 @@
+# New order of the REMAINING waypoints: must be a permutation of their names.
+string[] order
+---
+bool success
+string message

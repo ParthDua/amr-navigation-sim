@@ -6,6 +6,7 @@ so we report the closest ray. Nothing in range -> max_range (what the Nav2 range
 for "clear").
 """
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import PointCloud2, Range
@@ -53,7 +54,7 @@ def main():
     node = UltrasonicToRange()
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):   # Ctrl-C / launch SIGINT
         pass
     finally:
         node.destroy_node()

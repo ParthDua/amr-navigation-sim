@@ -113,10 +113,18 @@ def report(name, m):
             yaw = None if w['yaw_err'] is None else math.degrees(w['yaw_err'])
             lines.append(f"| {i} | {w['name']} | {w['outcome']} | {fmt(w['t'], 1)} | ({goal}) "
                          f"| {fmt(w['pos_err'])} | {fmt(yaw, 1)} |")
-        errs = [w['pos_err'] for w in m['waypoints'] if w['pos_err'] is not None]
+        # Only reached waypoints: a skipped goal's "error" is just where the robot gave up.
+        reached = [w for w in m['waypoints'] if w['outcome'] in ('reached', 'succeeded')]
+        errs = [w['pos_err'] for w in reached if w['pos_err'] is not None]
+        yerrs = [abs(math.degrees(w['yaw_err'])) for w in reached if w['yaw_err'] is not None]
         if errs:
-            lines += ['', f'Mean position error {fmt(sum(errs) / len(errs))} m, '
-                          f'max {fmt(max(errs))} m over {len(errs)} waypoints.']
+            lines += ['', f'Reached waypoints: mean position error {fmt(sum(errs) / len(errs))} m, '
+                          f'max {fmt(max(errs))} m over {len(errs)} waypoints'
+                          + (f'; mean heading error {fmt(sum(yerrs) / len(yerrs), 1)} deg.'
+                             if yerrs else '.')]
+        others = [f"{w['name']} ({w['outcome']})" for w in m['waypoints'] if w not in reached]
+        if others:
+            lines.append(f"Not reached (excluded from the mean): {', '.join(others)}.")
         lines.append('')
     lines += [f"Episodes use a hysteresis of {m['hysteresis']:.2f} m: an episode ends only "
               'when the clearance is back above threshold + hysteresis. A collision episode '

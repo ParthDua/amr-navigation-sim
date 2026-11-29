@@ -1,0 +1,27 @@
+# Task A: multi-waypoint navigation in rooms.sdf. Coordinates = map frame = Gazebo world frame
+# (docs/design/02_worlds.md). Waypoints live in waypoints_rooms.yaml.
+waypoint_manager:
+  ros__parameters:
+    blocked_policy: retry   # retry | skip | abort
+    max_retries: 2          # extra attempts for 'retry' before the waypoint is skipped
+    goal_timeout: 90.0      # s; a goal taking longer is cancelled and counts as failed
+    retry_wait: 2.0         # s between attempts
+    return_home: true
+    home_name: Home
+    autostart: true
+    frame_id: map
+
+moving_obstacle:
+  ros__parameters:
+    speed: 0.3          # m/s
+    half_period: 6.0    # s each way -> 1.8 m of travel, x 10.35 <-> 12.15
+    axis: x
+    start_delay: 0.0
+
+task_a_demo:
+  ros__parameters:
+    add_at: 20.0                  # s after start: add the unreachable waypoint D
+    reorder_at: 25.0              # s after start: reorder remaining -> D before C
+    blocked_name: D
+    blocked_xy: [6.75, -1.0]      # behind the corridor's south wall: no path exists
+    reorder: [D, C, Home]          # remaining queue only (B is active by then): D before C

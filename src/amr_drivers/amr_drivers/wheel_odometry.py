@@ -9,6 +9,7 @@ import math
 import random
 
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from geometry_msgs.msg import Quaternion
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
@@ -113,7 +114,7 @@ def main():
     node = WheelOdometry()
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):   # Ctrl-C / launch SIGINT
         pass
     finally:
         node.destroy_node()
