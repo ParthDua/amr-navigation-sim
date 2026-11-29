@@ -19,5 +19,8 @@ setup(
     description='safety_gate: ultrasonic e-stop and LiDAR-dropout stop on cmd_vel',
     license='Proprietary',
     tests_require=['pytest'],
-    entry_points={'console_scripts': []},
+    entry_points={'console_scripts': [
+        'safety_gate = amr_safety.safety_gate:main',
+        'scan_relay = amr_safety.scan_relay:main',
+    ]},
 )
