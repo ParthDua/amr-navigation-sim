@@ -1,0 +1,24 @@
+# Safety layer parameters. Units: metres, seconds, Hz.
+# use_sim_time is set by the launch file, not here.
+# Write numbers with a decimal point (20.0, not 20): the nodes declare them as doubles.
+# Why these numbers: see docs/design/06_safety.md (stopping-distance check).
+
+safety_gate:
+  ros__parameters:
+    rate: 20.0              # Hz; how often /cmd_vel_safe is published (2x the 10 Hz sensors)
+    stop_distance: 0.25     # m; gap below which motion TOWARDS the obstacle is blocked.
+                            # Braking from 0.5 m/s at 1.0 m/s^2 needs 0.125 m, plus ~0.1 m
+                            # travelled during sensor + gate latency.
+    slow_distance: 0.50     # m; speed towards the obstacle scales linearly to 0 from here
+    scan_timeout: 0.5       # s; = 5 missed LiDAR scans at 10 Hz -> STOP_LIDAR_DROPOUT
+    range_timeout: 0.5      # s; = 5 missed ultrasonic readings at 10 Hz -> STOP_NO_SENSOR_DATA
+    cmd_timeout: 0.5        # s; no /cmd_vel for this long -> publish zero (IDLE)
+    front_range_topics: ["/ultrasonic/us_front_left/range", "/ultrasonic/us_front_right/range"]
+    rear_range_topics: ["/ultrasonic/us_rear_left/range", "/ultrasonic/us_rear_right/range"]
+
+scan_relay:
+  ros__parameters:
+    # Scheduled LiDAR dropout for a reproducible demo, counted from the first /scan_raw.
+    # -1 = disabled. Example: start 20.0, duration 5.0 -> scans dropped from 20 s to 25 s.
+    dropout_start_sec: -1.0
+    dropout_duration_sec: -1.0
