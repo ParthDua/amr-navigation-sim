@@ -190,6 +190,19 @@ t = 425.10 s, gate stop at 425.50 s (0.40 s later, since the last scan was alrea
 ~0.1 s old). Fault end at 429.10 s, gate back to OK at 429.10 s. 40 scans dropped in
 4 s, which matches 10 Hz.
 
+## 5b. Fault demos (measured, 30 Nov)
+`ros2 launch amr_bringup fault_demo.launch.py fault:=ultrasonic|lidar` (scenario numbers in
+`amr_bringup/config/faults.yaml`). No Nav2: `fault_driver` sends a constant forward command and
+ignores every sensor, so the gate is the only thing that can stop the robot.
+
+| Fault | Logged sequence (sim time, `results/fault_*/launch.log`) | Result |
+|---|---|---|
+| Ultrasonic e-stop: 0.12 m high box below the LiDAR plane, robot at 0.3 m/s | 9.25 s OK -> SLOW (0.47 m), 11.95 s SLOW -> STOP_FRONT (0.24 m), held until the command ended at 33.1 s | Stopped with the front 0.264 m from the box (ground truth, `trajectory.csv`); min ultrasonic 0.228 m. The LiDAR never saw the box. |
+| LiDAR dropout: scan_relay drops /scan for 5 s while driving at 0.2 m/s | 12.00 s FAULT START, 12.45 s OK -> STOP_LIDAR_DROPOUT (/scan 0.55 s old), 17.00 s FAULT END (50 scans dropped), 17.05 s -> OK | Detected 0.45 s after the fault (scan_timeout 0.5 s at 10 Hz); recovered 0.05 s after scans returned, automatically. |
+
+Both runs: no collision, no node crash. The first ultrasonic run (before the release margin)
+reached the same stop point but with STOP/SLOW flicker; it was overwritten by the re-run.
+
 ## 6. How to test
 
 Unit tests (no ROS needed, any Python with pytest):
@@ -236,9 +249,11 @@ slow from 0.5 m and stop at about 0.25 m. Then rotate and reverse away.
   side, or lower than the 8 cm sensor height, are not seen (the LiDAR/costmap has to
   handle those).
 - **The gate does not use the LiDAR ranges**, only how old the scan is.
-- **No hysteresis.** With 1 cm noise, a wall at exactly 0.50 m can make the state flicker
-  between OK and SLOW and produce several log lines. The command is still smooth because
-  the scale is ~1 at that point.
+- **Hysteresis only on the stop.** A STOP_FRONT/STOP_REAR is released only when the gap is
+  back above stop_distance + release_margin (0.05 m). Added after the first ultrasonic fault
+  run: with ~1 cm noise at 0.25 m the state toggled STOP_FRONT/SLOW 14 times in 3 s. The
+  OK/SLOW boundary at 0.50 m still has no hysteresis (it may log several lines; the command
+  is smooth there because the scale is ~1).
 - **The robot can't get closer than ~0.25 m head-on.** A Nav2 goal closer than that to a
   wall will never be reached.
 - **Nav2 doesn't know about the gate.** It just sees the robot not moving. A long block

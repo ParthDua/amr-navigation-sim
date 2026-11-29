@@ -102,6 +102,9 @@ def main(args=None):
             rclpy.spin_once(node, timeout_sec=0.1)
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
+    except Exception:   # Humble: SIGINT can invalidate the context mid-spin (RCLError)
+        if rclpy.ok():
+            raise
     finally:
         try:
             node.publish(0.0, 0.0)   # never leave the robot running the last command

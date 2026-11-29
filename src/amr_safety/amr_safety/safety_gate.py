@@ -41,7 +41,7 @@ class SafetyGate(Node):
         # config/safety.yaml (no numbers hidden in the code). A missing value raises
         # ParameterUninitializedException at start-up. ---
         for name in ('rate', 'stop_distance', 'slow_distance', 'scan_timeout',
-                     'range_timeout', 'cmd_timeout'):
+                     'range_timeout', 'cmd_timeout', 'release_margin'):
             self.declare_parameter(name, Parameter.Type.DOUBLE)
         for name in ('front_range_topics', 'rear_range_topics'):
             self.declare_parameter(name, Parameter.Type.STRING_ARRAY)
@@ -53,6 +53,7 @@ class SafetyGate(Node):
             scan_timeout=gp('scan_timeout').value,
             range_timeout=gp('range_timeout').value,
             cmd_timeout=gp('cmd_timeout').value,
+            release_margin=gp('release_margin').value,
         )
         self.params.validate()   # crash early on nonsense config
         rate = gp('rate').value
@@ -135,7 +136,7 @@ class SafetyGate(Node):
 
         vx, wz, state, reason = decide(
             self.cmd_vx, self.cmd_wz, self.age(now, self.cmd_time),
-            front_min, rear_min, scan_age, front_age, rear_age, self.params)
+            front_min, rear_min, scan_age, front_age, rear_age, self.params, self.state)
 
         out = Twist()
         out.linear.x = float(vx)
@@ -170,6 +171,9 @@ def main(args=None):
         rclpy.spin(node)
     except (KeyboardInterrupt, ExternalShutdownException):   # Ctrl-C / launch SIGINT
         pass
+    except Exception:   # Humble: SIGINT can invalidate the context mid-spin (RCLError)
+        if rclpy.ok():
+            raise
     finally:
         try:
             node.publish_zero()   # leave the robot stopped, not running the last command

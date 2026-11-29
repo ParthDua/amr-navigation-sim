@@ -49,6 +49,7 @@ class SafetyParams:
     scan_timeout: float = 0.5     # s; LiDAR older than this = dropout
     range_timeout: float = 0.5    # s; ultrasonic older than this = no data
     cmd_timeout: float = 0.5      # s; /cmd_vel older than this = nobody driving
+    release_margin: float = 0.0   # m; once stopped, stay stopped until gap >= stop + this
 
     def validate(self):
         """Raise ValueError if the numbers make no sense together."""
@@ -56,6 +57,8 @@ class SafetyParams:
             raise ValueError('stop_distance must be > 0')
         if self.slow_distance <= self.stop_distance:
             raise ValueError('slow_distance must be greater than stop_distance')
+        if self.release_margin < 0.0:
+            raise ValueError('release_margin must be >= 0')
         for name in ('scan_timeout', 'range_timeout', 'cmd_timeout'):
             if getattr(self, name) <= 0.0:
                 raise ValueError(f'{name} must be > 0')
@@ -100,14 +103,24 @@ def _fmt(x: float) -> str:
 
 
 def _check_direction(cmd_vx: float, cmd_wz: float, gap: float, age: Optional[float],
-                     side: str, stop_state: str, params: SafetyParams) -> Decision:
-    """Apply the stale / stop / slow checks for one direction (side = 'front' or 'rear')."""
+                     side: str, stop_state: str, params: SafetyParams,
+                     prev_state: Optional[str] = None) -> Decision:
+    """Apply the stale / stop / slow checks for one direction (side = 'front' or 'rear').
+
+    Hysteresis: if the previous decision was this side's stop state, the stop is released only
+    when the gap is back above stop_distance + release_margin. Without it, sensor noise around
+    the threshold toggles STOP/SLOW every few cycles (seen in results/fault_ultrasonic).
+    """
     if is_stale(age, params.range_timeout):
         return Decision(0.0, cmd_wz, STOP_NO_SENSOR_DATA,
                         f'{side} ultrasonics stale or missing')
     if gap < params.stop_distance:
         return Decision(0.0, cmd_wz, stop_state,
                         f'{side} obstacle {_fmt(gap)} m < stop {_fmt(params.stop_distance)} m')
+    release = params.stop_distance + params.release_margin
+    if prev_state == stop_state and gap < release:
+        return Decision(0.0, cmd_wz, stop_state,
+                        f'{side} obstacle {_fmt(gap)} m < release {_fmt(release)} m')
     if gap < params.slow_distance:
         scale = slow_scale(gap, params)
         return Decision(cmd_vx * scale, cmd_wz, SLOW,
@@ -118,7 +131,8 @@ def _check_direction(cmd_vx: float, cmd_wz: float, gap: float, age: Optional[flo
 def decide(cmd_vx: float, cmd_wz: float, cmd_age: Optional[float],
            front_min: float, rear_min: float,
            scan_age: Optional[float], front_age: Optional[float],
-           rear_age: Optional[float], params: SafetyParams) -> Decision:
+           rear_age: Optional[float], params: SafetyParams,
+           prev_state: Optional[str] = None) -> Decision:
     """Turn the requested command into a safe one.
 
     cmd_vx, cmd_wz : requested forward (m/s) and turn (rad/s) speed from /cmd_vel
@@ -128,6 +142,7 @@ def decide(cmd_vx: float, cmd_wz: float, cmd_age: Optional[float],
     scan_age       : seconds since the last /scan arrived (None = never)
     front_age      : age of the OLDEST front ultrasonic reading (None = one never arrived)
     rear_age       : same for the rear
+    prev_state     : the previous decision's state (for the stop hysteresis; None = no memory)
     """
     # 1. LiDAR dropout: Nav2 and the costmap are blind, so nothing may move.
     if is_stale(scan_age, params.scan_timeout):
@@ -146,10 +161,10 @@ def decide(cmd_vx: float, cmd_wz: float, cmd_age: Optional[float],
     # 3./4. Check only the side we are driving towards.
     if cmd_vx > 0.0:
         return _check_direction(cmd_vx, cmd_wz, front_min, front_age,
-                                'front', STOP_FRONT, params)
+                                'front', STOP_FRONT, params, prev_state)
     if cmd_vx < 0.0:
         return _check_direction(cmd_vx, cmd_wz, rear_min, rear_age,
-                                'rear', STOP_REAR, params)
+                                'rear', STOP_REAR, params, prev_state)
 
     # 5. Pure rotation (vx == 0) or standing still: always allowed.
     return Decision(cmd_vx, cmd_wz, OK, 'clear')

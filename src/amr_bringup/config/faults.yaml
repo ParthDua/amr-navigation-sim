@@ -1,0 +1,24 @@
+# Fault demo scenarios for fault_demo.launch.py (Task 1 section 4). Units: m, rad, s, m/s.
+# The robot is driven by fault_driver (constant forward command, no planner), so whatever stops
+# it is the safety gate.
+ultrasonic:
+  # rooms.sdf, room B: robot faces the 0.30 x 0.30 x 0.12 m low box at (7.4, 3.0), which is
+  # below the LiDAR plane (0.25 m). Box face at x = 7.25; robot front (0.48 m ahead of the axle)
+  # starts at x = 6.48, i.e. 0.77 m away.
+  world: rooms.sdf
+  spawn: {x: 6.0, y: 3.0, yaw: 0.0}
+  speed: 0.3
+  start_delay: 8.0          # s after the first clock message (sensors and gate up)
+  duration: 25.0            # s of forward command
+  dropout_start: -1.0       # -1 = no LiDAR dropout
+  dropout_duration: -1.0
+lidar:
+  # coverage.sdf corridor; y = -0.6 passes the obstacle (y 0.05..0.45) without meeting it.
+  # scan_relay drops /scan 12 s after the first scan, for 5 s.
+  world: coverage.sdf
+  spawn: {x: 1.0, y: -0.6, yaw: 0.0}
+  speed: 0.2
+  start_delay: 8.0
+  duration: 25.0
+  dropout_start: 12.0
+  dropout_duration: 5.0

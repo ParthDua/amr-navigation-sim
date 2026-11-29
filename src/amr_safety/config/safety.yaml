@@ -10,6 +10,8 @@ safety_gate:
                             # Braking from 0.5 m/s at 1.0 m/s^2 needs 0.125 m, plus ~0.1 m
                             # travelled during sensor + gate latency.
     slow_distance: 0.50     # m; speed towards the obstacle scales linearly to 0 from here
+    release_margin: 0.05    # m; a STOP is released only at gap >= stop_distance + this
+                            # (ultrasonic noise ~1 cm toggled STOP/SLOW without it)
     scan_timeout: 0.5       # s; = 5 missed LiDAR scans at 10 Hz -> STOP_LIDAR_DROPOUT
     range_timeout: 0.5      # s; = 5 missed ultrasonic readings at 10 Hz -> STOP_NO_SENSOR_DATA
     cmd_timeout: 0.5        # s; no /cmd_vel for this long -> publish zero (IDLE)

@@ -1,0 +1,8 @@
+t,source,json
+0.020,logger,"{""event"": ""spawn_from_first_gt"", ""spawn"": [6.0, 3.0, 0.0]}"
+0.050,safety,"{""state"":""IDLE"",""reason"":""no fresh /cmd_vel"",""front_min"":0.759,""rear_min"":1.327,""scan_age"":0.047}"
+8.101,safety,"{""state"":""OK"",""reason"":""clear"",""front_min"":0.76,""rear_min"":1.322,""scan_age"":0.098}"
+9.250,safety,"{""state"":""SLOW"",""reason"":""front obstacle 0.47 m, speed x0.90"",""front_min"":0.475,""rear_min"":1.611,""scan_age"":0.047}"
+11.950,safety,"{""state"":""STOP_FRONT"",""reason"":""front obstacle 0.24 m < stop 0.25 m"",""front_min"":0.243,""rear_min"":1.825,""scan_age"":0.047}"
+33.101,safety,"{""state"":""OK"",""reason"":""clear"",""front_min"":0.237,""rear_min"":1.842,""scan_age"":0.091}"
+37.659,logger,"{""event"": ""logger_stop""}"

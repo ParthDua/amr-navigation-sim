@@ -1,0 +1,76 @@
+[INFO] [launch]: All log files can be found below /home/parth/.ros/log/2026-11-30-03-01-02-880545-humble.HAL-13000-134887
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [ign gazebo-1]: process started with pid [134895]
+[INFO] [robot_state_publisher-2]: process started with pid [134898]
+[INFO] [create-3]: process started with pid [134900]
+[INFO] [parameter_bridge-4]: process started with pid [134902]
+[INFO] [wheel_odometry-5]: process started with pid [134904]
+[INFO] [ultrasonic_to_range-6]: process started with pid [134906]
+[INFO] [imu_covariance-7]: process started with pid [134908]
+[INFO] [ekf_node-8]: process started with pid [134910]
+[INFO] [safety_gate-9]: process started with pid [134912]
+[INFO] [scan_relay-10]: process started with pid [134914]
+[INFO] [fault_driver-11]: process started with pid [134916]
+[INFO] [metrics_logger-12]: process started with pid [134918]
+[robot_state_publisher-2] [INFO] [1795987863.370511644] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1795987863.370632600] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1795987863.370640214] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-2] [INFO] [1795987863.370644352] [robot_state_publisher]: got segment camera_optical_frame
+[robot_state_publisher-2] [INFO] [1795987863.370648429] [robot_state_publisher]: got segment caster_link
+[robot_state_publisher-2] [INFO] [1795987863.370652256] [robot_state_publisher]: got segment imu_link
+[robot_state_publisher-2] [INFO] [1795987863.370656043] [robot_state_publisher]: got segment left_wheel
+[robot_state_publisher-2] [INFO] [1795987863.370659640] [robot_state_publisher]: got segment lidar_link
+[robot_state_publisher-2] [INFO] [1795987863.370663347] [robot_state_publisher]: got segment right_wheel
+[robot_state_publisher-2] [INFO] [1795987863.370666884] [robot_state_publisher]: got segment us_front_left_link
+[robot_state_publisher-2] [INFO] [1795987863.370670661] [robot_state_publisher]: got segment us_front_right_link
+[robot_state_publisher-2] [INFO] [1795987863.370674267] [robot_state_publisher]: got segment us_rear_left_link
+[robot_state_publisher-2] [INFO] [1795987863.370678044] [robot_state_publisher]: got segment us_rear_right_link
+[create-3] [INFO] [1795987863.372503174] [ros_gz_sim]: Requesting list of world names.
+[scan_relay-10] [INFO] [1795987863.627238037] [scan_relay]: scan_relay up, no scheduled dropout
+[safety_gate-9] [INFO] [1795987863.680728062] [safety_gate]: safety_gate up: stop 0.25 m, slow 0.5 m, scan timeout 0.5 s, 20.0 Hz
+[metrics_logger-12] [INFO] [1795987863.701361177] [metrics_logger]: metrics_logger writing to /home/parth/projects/AMR_NavSim_T1/results/fault_ultrasonic at 10.0 Hz
+[create-3] [INFO] [1795987863.770929538] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-3] [INFO] [1795987863.782327090] [ros_gz_sim]: Requested creation of entity.
+[create-3] [INFO] [1795987863.782354241] [ros_gz_sim]: OK creation of entity.
+[INFO] [create-3]: process has finished cleanly [pid 134900]
+[parameter_bridge-4] [INFO] [1795987864.394399347] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (ignition.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795987864.395774515] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/cmd_vel_safe (geometry_msgs/msg/Twist) -> /cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795987864.397311887] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/odom (ignition.msgs.Odometry) -> /odom/gz_perfect (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795987864.398157958] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/joint_states (ignition.msgs.Model) -> /joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795987864.399014227] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ground_truth/odom (ignition.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795987864.399371925] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/scan (ignition.msgs.LaserScan) -> /scan_raw (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795987864.399858154] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/imu (ignition.msgs.IMU) -> /imu/data_raw (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795987864.400357607] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/magnetometer (ignition.msgs.Magnetometer) -> /imu/mag (sensor_msgs/msg/MagneticField)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795987864.400861187] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/depth (ignition.msgs.Image) -> /camera/depth/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795987864.401319193] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/depth/points (ignition.msgs.PointCloudPacked) -> /camera/depth/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795987864.401848903] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/camera_info (ignition.msgs.CameraInfo) -> /camera/depth/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795987864.402343406] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ultrasonic/us_front_left/scan/points (ignition.msgs.PointCloudPacked) -> /ultrasonic/us_front_left/scan/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795987864.402754123] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ultrasonic/us_front_right/scan/points (ignition.msgs.PointCloudPacked) -> /ultrasonic/us_front_right/scan/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795987864.403172525] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ultrasonic/us_rear_left/scan/points (ignition.msgs.PointCloudPacked) -> /ultrasonic/us_rear_left/scan/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795987864.403536886] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ultrasonic/us_rear_right/scan/points (ignition.msgs.PointCloudPacked) -> /ultrasonic/us_rear_right/scan/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[ign gazebo-1] libEGL warning: egl: failed to create dri2 screen
+[ign gazebo-1] libEGL warning: egl: failed to create dri2 screen
+[metrics_logger-12] [INFO] [1795987865.932913583] [metrics_logger]: spawn pose from first ground truth: x=6.000 y=3.000 yaw=0.000
+[parameter_bridge-4] [INFO] [1795987865.961788984] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[safety_gate-9] [INFO] [1795987865.962439549] [safety_gate]: [t=0.05s] safety None -> IDLE: no fresh /cmd_vel
+[fault_driver-11] [INFO] [1795987865.987104975] [fault_driver]: fault_driver: forward 0.3 m/s from t+8.0s for 25.0s, ignoring all sensors
+[imu_covariance-7] [INFO] [1795987867.926934472] [imu_covariance]: gyro bias (rad/s): x -0.00024 y -0.00080 z 0.00019
+[safety_gate-9] [INFO] [1795987874.039714608] [safety_gate]: [t=8.10s] safety IDLE -> OK: clear
+[safety_gate-9] [WARN] [1795987875.189444946] [safety_gate]: [t=9.25s] safety OK -> SLOW: front obstacle 0.47 m, speed x0.90
+[safety_gate-9] [WARN] [1795987877.897169191] [safety_gate]: [t=11.95s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[fault_driver-11] [INFO] [1795987899.065866905] [fault_driver]: fault_driver: command window over
+[safety_gate-9] [INFO] [1795987899.116126672] [safety_gate]: [t=33.10s] safety STOP_FRONT -> OK: clear
+[robot_state_publisher-2] [INFO] [1795987903.693626371] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-4] [INFO] [1795987903.693640998] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-8] [INFO] [1795987903.693756905] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[metrics_logger-12] metrics_logger: data saved in /home/parth/projects/AMR_NavSim_T1/results/fault_ultrasonic
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 134898]
+[INFO] [parameter_bridge-4]: process has finished cleanly [pid 134902]
+[INFO] [ekf_node-8]: process has finished cleanly [pid 134910]
+[INFO] [fault_driver-11]: process has finished cleanly [pid 134916]
+[INFO] [imu_covariance-7]: process has finished cleanly [pid 134908]
+[INFO] [wheel_odometry-5]: process has finished cleanly [pid 134904]
+[INFO] [safety_gate-9]: process has finished cleanly [pid 134912]
+[INFO] [ultrasonic_to_range-6]: process has finished cleanly [pid 134906]
+[INFO] [metrics_logger-12]: process has finished cleanly [pid 134918]
+[INFO] [ign gazebo-1]: process has finished cleanly [pid 134895]

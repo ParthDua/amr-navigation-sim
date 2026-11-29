@@ -238,3 +238,22 @@ def test_custom_params_used():
     p = SafetyParams(stop_distance=0.5, slow_distance=1.0)
     assert run(0.4, 0.0, front=0.4, params=p).state == sl.STOP_FRONT
     assert run(0.4, 0.0, front=0.75, params=p).vx == pytest.approx(0.2)
+
+
+def test_stop_hysteresis_holds_until_release_distance():
+    p = SafetyParams(release_margin=0.05)
+    args = dict(cmd_age=0.0, rear_min=float('inf'), scan_age=0.0, front_age=0.0,
+                rear_age=0.0, params=p)
+    # 0.26 m: just outside stop. Without memory -> SLOW; after a STOP_FRONT -> still stopped.
+    assert decide(0.3, 0.1, front_min=0.26, **args).state == 'SLOW'
+    d = decide(0.3, 0.1, front_min=0.26, prev_state='STOP_FRONT', **args)
+    assert (d.vx, d.wz, d.state) == (0.0, 0.1, 'STOP_FRONT')
+    # Released at stop + margin = 0.30 m.
+    assert decide(0.3, 0.1, front_min=0.31, prev_state='STOP_FRONT', **args).state == 'SLOW'
+    # Hysteresis is per side: a front stop does not hold a reverse command.
+    assert decide(-0.1, 0.0, front_min=0.26, prev_state='STOP_FRONT', **args).state == 'OK'
+
+
+def test_negative_release_margin_rejected():
+    with pytest.raises(ValueError):
+        SafetyParams(release_margin=-0.01).validate()

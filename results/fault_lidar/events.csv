@@ -1,0 +1,7 @@
+t,source,json
+0.020,logger,"{""event"": ""spawn_from_first_gt"", ""spawn"": [1.0, -0.6, 0.0]}"
+0.050,safety,"{""state"":""IDLE"",""reason"":""no fresh /cmd_vel"",""front_min"":0.937,""rear_min"":0.859,""scan_age"":0.047}"
+8.100,safety,"{""state"":""OK"",""reason"":""clear"",""front_min"":0.945,""rear_min"":0.865,""scan_age"":0.096}"
+12.450,safety,"{""state"":""STOP_LIDAR_DROPOUT"",""reason"":""/scan is 0.55 s old > 0.50 s"",""front_min"":0.949,""rear_min"":0.943,""scan_age"":0.547}"
+17.050,safety,"{""state"":""OK"",""reason"":""clear"",""front_min"":0.938,""rear_min"":0.938,""scan_age"":0.046}"
+36.147,logger,"{""event"": ""logger_stop""}"

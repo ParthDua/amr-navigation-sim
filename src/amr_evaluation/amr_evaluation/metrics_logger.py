@@ -266,6 +266,9 @@ def main(args=None):
         rclpy.spin(node)
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
+    except Exception:   # Humble: SIGINT can invalidate the context mid-spin (RCLError)
+        if rclpy.ok():
+            raise
     finally:
         node.close()
         print(f'metrics_logger: data saved in {node.run_dir}', flush=True)

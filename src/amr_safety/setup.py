@@ -22,5 +22,6 @@ setup(
     entry_points={'console_scripts': [
         'safety_gate = amr_safety.safety_gate:main',
         'scan_relay = amr_safety.scan_relay:main',
+        'fault_driver = amr_safety.fault_driver:main',
     ]},
 )

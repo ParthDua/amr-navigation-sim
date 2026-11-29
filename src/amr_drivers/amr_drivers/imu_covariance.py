@@ -54,6 +54,9 @@ def main():
         rclpy.spin(node)
     except (KeyboardInterrupt, ExternalShutdownException):   # Ctrl-C / launch SIGINT
         pass
+    except Exception:   # Humble: SIGINT can invalidate the context mid-spin (RCLError)
+        if rclpy.ok():
+            raise
     finally:
         node.destroy_node()
         rclpy.try_shutdown()
