@@ -152,10 +152,10 @@ bash scripts/build_maps.sh rooms branches coverage   # slam_toolbox + automatic 
 ## Results (one headless run each; details in docs/report.md)
 | Run | Result |
 |---|---|
-| Task A (`results/task_a_run3`, before the depth-frame fix; re-run pending) | 197.6 s; A, B, C, Home reached, D skipped after 3 tries; waypoint error mean 0.077 m, max 0.113 m; 0 collisions |
-| Task B (`results/task_b_run1`, before the depth-frame fix; re-run pending) | 212 s; B1 open, B2 dead end, B3 blocked -> skipped, B4 open (all as expected); 0 collisions |
+| Task A (`results/task_a_run4`) | 203.0 s; A, B, C, Home reached; D (added at run time, deliberately behind a wall) skipped after 3 tries; waypoint error mean 0.087 m, max 0.154 m; 0 collisions, closest 0.045 m |
+| Task B (`results/task_b_run2`) | 197.4 s; B1 open end, B2 dead end, B3 blocked -> skipped, B4 open end (all as expected); 0 collisions, closest 0.150 m |
 | Task C (`results/task_c_run6`) | 164.3 s; 4 lanes, 3 detours; reachable floor 90.0 % covered (lanes only 79.7 %, overlap 25.5 % vs 20 % planned); 0 collisions |
-| EKF vs wheel odometry (Task C, 27.8 m) | final error 0.094 m vs 1.742 m |
+| EKF vs wheel odometry, final position error | A: 0.244 m vs 2.028 m (36.2 m); B: 0.175 m vs 4.997 m (45.1 m); C: 0.094 m vs 1.742 m (27.8 m) |
 | Ultrasonic e-stop (`results/fault_ultrasonic`) | STOP_FRONT at 0.24 m; stopped 0.264 m from the low box the LiDAR cannot see |
 | LiDAR dropout (`results/fault_lidar`) | stop 0.45 s after the fault, automatic recovery 0.05 s after scans returned |
 
@@ -167,6 +167,8 @@ bash scripts/build_maps.sh rooms branches coverage   # slam_toolbox + automatic 
   next to the walls (clearance) are never planned; 90 % of the reachable floor is covered.
 - The ultrasonic cone only looks up (0..+15 deg): obstacles lower than 8 cm are missed.
 - Gazebo's IMU orientation is noise-free, so it is not fused (only the gyro rate is).
-- Gyro bias is calibrated once at start-up; the robot must stand still for ~2 s.
+- Gyro bias is calibrated once at start-up from 200 samples (2 s, robot still). The leftover
+  bias (~0.0024/sqrt(200) = 1.7e-4 rad/s) gives ~2 deg EKF heading drift in 3 min (Task A run4);
+  AMCL removes it in the map frame. More samples would reduce it.
 - The safety gate runs on the same machine as Nav2; a real robot would add a hardware e-stop.
 - Docker image written but not build-tested (image pull not done on the dev machine).

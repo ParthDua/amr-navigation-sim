@@ -193,7 +193,8 @@ The fixed transforms come from `robot_state_publisher` on `/tf_static`. The whee
    - *Fix:* the depth sensor's `ignition_frame_id` is `camera_link` (x forward). The optical frame
      stays in the TF tree for image consumers; only the point cloud is used (voxel layer).
    - Task A/B runs before this fix had the phantom in their local costmaps (it made several
-     recovery behaviours fail); they were re-run after the fix.
+     recovery behaviours fail); they were re-run after the fix (results/task_a_run4,
+     task_b_run2; older runs kept for comparison).
 
 ---
 
