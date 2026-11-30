@@ -113,3 +113,9 @@
   later because the "nose in the padded lane band" exception fired (2 cm inside the margin);
   the box hit the robot's side at 179.8 s. -> exception is now "would be hit standing still"
   (real radius, no margin) + HoldFilter release delay 0.5 s (+ the logged case as a test).
+- GUI check (11:12-11:22, screen unlocked; screenshots in the scratchpad, not committed): Task B
+  (mission_done), Task C (4 lane_done, 1 refused lane-change step as in the headless runs),
+  LiDAR fault (STOP 0.45 s after the dropout, OK 0.05 s after scans return) and ultrasonic
+  fault (SLOW 0.46 m, STOP_FRONT 0.25 m; RViz shows the front cones short while the LiDAR shows
+  nothing ahead) all look right in RViz. Observation: the global costmap shows scattered
+  single marked cells on free floor (most visible in Task C); missions are not affected.
