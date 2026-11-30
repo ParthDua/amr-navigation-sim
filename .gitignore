@@ -6,3 +6,8 @@ log/
 __pycache__/
 *.pyc
 .claude/worktrees/
+# Local AI-workflow and interview-prep notes (kept out of the public repo)
+CLAUDE.md
+docs/PROGRESS.md
+docs/review_plan.md
+docs/learning_log.md
