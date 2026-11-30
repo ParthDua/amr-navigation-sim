@@ -76,6 +76,22 @@ per edge; RViz "2D Goal Pose" reaches a goal in each room.
   one ROS domain gave TF extrapolation errors -> kill in-container PIDs; flock in build_maps.sh.
 - The moving box would be mapped as a wall -> it is a separate model spawned only by Task A.
 
+- **Speckles in the global costmap (found in the RViz check, 30 Nov; not changed).** The range
+  layer marks cells along the whole ultrasonic arc (30 deg cone, `inflate_cone: 1.0`) at the
+  measured distance. When a wall is seen at an angle, part of that arc lands on open floor. The
+  global costmap is not rolling, so these marks stay until a later cone happens to clear them.
+  A/B test, Task C (probe on `/global_costmap/costmap`: lethal cells more than 0.15 m from any
+  mapped obstacle):
+  - With the range layer: 28 cells at 20 s, growing to 214 by the end, in a band 0.2–0.4 m
+    from the side walls.
+  - Without it in the global costmap: 0 most of the time; a few transient marks cleared
+    within 10 s.
+
+  Mission effect: none measurable (lanes 4/4, reachable coverage 90.4 vs 90.7 %; the lane-end
+  "Collision Ahead" refusals happened in both). Fix if needed: keep the range layer only in the
+  rolling local costmap, where marks are fresh and the gate already acts on the ranges, or
+  narrow `inflate_cone`. The final runs keep the measured configuration.
+
 ## Rebuild from scratch
 1. Copy `nav2_params.yaml` from nav2_bringup; set frames to base_footprint, odom topic to
    `/odometry/filtered`, the footprint, speeds; add the range layer to both costmaps and the voxel
@@ -92,4 +108,5 @@ per edge; RViz "2D Goal Pose" reaches a goal in each room.
 - What happens if inflation_radius is larger than half the door width minus the footprint?
 - Why is the voxel layer only in the local costmap?
 - How does clear_on_max_reading change the range layer's behaviour?
+- Why do ultrasonic marks pile up in the global costmap but not in the local one?
 - Live change: raise `max_vel_x` to 0.5, or change `xy_goal_tolerance`, and re-run Task A.

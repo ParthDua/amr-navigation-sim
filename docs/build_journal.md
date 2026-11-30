@@ -119,3 +119,7 @@
   fault (SLOW 0.46 m, STOP_FRONT 0.25 m; RViz shows the front cones short while the LiDAR shows
   nothing ahead) all look right in RViz. Observation: the global costmap shows scattered
   single marked cells on free floor (most visible in Task C); missions are not affected.
+- Costmap speckles: A/B Task C run with/without the global range layer. With it, lethal cells on
+  open floor grow to 214 (band 0.2-0.4 m from the side walls); without, ~0. No mission effect
+  (4/4 lanes, 90.4 vs 90.7 % reachable coverage, lane-end refusals in both). Documented in 03 and
+  README; configuration unchanged.

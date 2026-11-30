@@ -186,6 +186,10 @@ bash scripts/build_maps.sh rooms branches coverage   # slam_toolbox + automatic 
   clearance); the lane follower recovers. Coverage of all free floor is ~70 % because the strips
   next to the walls (clearance) are never planned; 90 % of the reachable floor is covered.
 - The ultrasonic cone only looks up (0..+15 deg): obstacles lower than 8 cm are missed.
+- The range layer leaves scattered marks on open floor in the global costmap: wide ultrasonic arcs
+  that land beside walls seen at an angle (up to ~200 cells in Task C). No measurable effect on
+  the missions (A/B test in design doc 03); keeping the range layer only in the local costmap
+  would remove them.
 - Gazebo's IMU orientation is noise-free, so it is not fused (only the gyro rate is).
 - Gyro bias is calibrated once at start-up from 200 samples (2 s, robot still). The leftover
   bias (~0.0024/sqrt(200) = 1.7e-4 rad/s) gives ~2 deg EKF heading drift in 3 min (Task A run4);
