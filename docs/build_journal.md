@@ -66,3 +66,30 @@
   added a lanes-only view for later runs). 0 collisions, closest 0.046 m. EKF 0.091 m vs wheel
   0.689 m over 27.1 m. Several lane-change spins were still refused ("Collision Ahead");
   the lane follower recovered each time. To investigate.
+- Probe at lane 0 (spin -1.57, backup 0.57, spin +1.57) with the local costmap captured at the
+  refusal: no lethal cell under the footprint. Spin's collision check simulates
+  simulate_ahead_time (2.0 s) of rotation, which near the end of the turn is past the target
+  yaw -> front overhang in the wall. simulate_ahead_time 0.3 -> same probe succeeds.
+- run5: robot 1 mm off the measured centre line faced the wall for lane 0 (facing rule used the
+  robot's side). Fix: decide from the target lane. run6: DONE 164.3 s, all 4 lanes ok, reachable
+  coverage 90.03 % (lanes only 79.72 %, overlap 25.51 %). 3 spins + 1 drive still refused at lane
+  ends next to the outer wall (rear-corner swing vs 0.15 m clearance).
+- scripts/coverage_png.py renders coverage.pgm. Note: requested overlap is 0.10; 4 lanes at 0.40 m
+  give 0.20 of the width (docs said "asked 0.20" by mistake; corrected).
+
+## 30 Nov: Phase 6 faults, re-runs, deliverables
+- fault_demo.launch.py (+ faults.yaml, fault_driver). Ultrasonic run 1: STOP_FRONT/SLOW toggled
+  14 times in 3 s (noise at the threshold) -> release_margin 0.05 m in the gate (+ tests).
+  Final: STOP_FRONT at 0.24 m, front 0.264 m from the box. LiDAR: stop 0.45 s after the fault,
+  recovery 0.05 s after scans return.
+- Shutdown tracebacks (RCLError "context is not valid" after SIGINT): all node mains swallow
+  exceptions only once rclpy is no longer ok.
+- Re-runs after the depth-frame fix: task_a_run4 (203.0 s, mean 0.087 m), task_b_run2 (197.4 s,
+  all outcomes as expected). Task A EKF 0.244 m traced to ~2 deg heading drift from the residual
+  gyro bias of the 200-sample calibration (0.0024/sqrt(200) rad/s) on the final 7 m straight.
+- README, docs/report.md, 00_architecture, review_plan, video_script (the last three drafted by
+  forks, commands and numbers checked against the launch files and logs).
+- Fresh clone (scratchpad): colcon build 9 packages, 194 tests pass; Task A headless from the
+  clone: DONE 202.4 s, A/B/C/Home reached, D skipped (same as run4). The runner missed the end
+  because `distrobox enter -- bash run_headless.sh ... '"event": "mission_done"'` lost the inner
+  quotes; use the plain regex `mission_done` (README updated). Stopped by hand.

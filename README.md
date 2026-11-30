@@ -118,8 +118,10 @@ ros2 run amr_evaluation analyze_mission results/<run_name>     # waypoint error,
 ros2 run amr_evaluation analyze_odometry results/<run_name>    # wheel vs EKF vs AMCL error
 python3 scripts/coverage_png.py results/<run_name>             # Task C coverage image
 ```
-Unattended runs (used for every number in the report): `bash scripts/run_headless.sh <launch>
-<run_name> <done regex> <timeout s> [args]`.
+Unattended runs (used for every number in the report), e.g.
+`bash scripts/run_headless.sh task_a_waypoints.launch.py my_run mission_done 900`
+(launch file, run name, regex that ends the run, timeout in s, extra launch args). Keep the regex
+free of quotes: `distrobox enter ... --` strips them.
 
 Task A waypoint API while it runs (services from `amr_interfaces`):
 ```bash
