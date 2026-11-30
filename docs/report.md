@@ -99,6 +99,6 @@ drift. A separate 0.8 m square test (two laps) gave 0.016 m (EKF) against 0.098 
 
 ## Limitations
 One run per task (no statistics). Ultrasonics miss obstacles lower than 8 cm. The IMU orientation
-from Gazebo is noise-free, so only the gyro rate is fused. The Docker image was written but not
-build-tested. Everything runs in simulation; a real robot needs a hardware e-stop beside the
+from Gazebo is noise-free, so only the gyro rate is fused. The Docker image is tested headless only
+(build, tests, Task A). Everything runs in simulation; a real robot needs a hardware e-stop beside the
 software gate.

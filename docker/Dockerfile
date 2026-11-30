@@ -15,9 +15,8 @@
 #   docker run --rm -it --net=host -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix \
 #     amr_navsim ros2 launch amr_bringup task_a_waypoints.launch.py
 #
-# Status: written to match the packages used in the distrobox where the project was developed
-# (Ubuntu 22.04, ROS 2 Humble, ign-gazebo 6). See README "Known limitations" for whether this
-# image was build-tested.
+# Status (30 Nov): build tested; all 194 tests then in the repo pass in the image; Task A
+# headless reached DONE (Gazebo 6.18, CPU rendering). The GUI command above was not tested.
 FROM osrf/ros:humble-desktop
 
 ARG DEBIAN_FRONTEND=noninteractive

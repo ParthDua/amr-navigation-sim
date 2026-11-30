@@ -90,11 +90,16 @@ sudo apt install ros-humble-ros-gz ros-humble-navigation2 ros-humble-nav2-bringu
   ros-humble-slam-toolbox ros-humble-robot-localization ros-humble-py-trees-ros \
   ros-humble-xacro ros-humble-joint-state-publisher python3-colcon-common-extensions python3-pytest
 ```
-Or the Docker image (`docker/Dockerfile`, based on `osrf/ros:humble-desktop`; written but **not
-build-tested**, see Known limitations):
+Or Docker (`docker/Dockerfile`, based on `osrf/ros:humble-desktop`). Tested 30 Nov: the image
+builds, the full test suite passes inside it (194 tests at the time), and Task A runs headless
+to DONE (243.6 s; slower than native because the sensors render on the CPU without a GPU):
 ```bash
-docker build -f docker/Dockerfile -t amr_task1 .
+docker build -f docker/Dockerfile -t amr_navsim .
+docker run --rm amr_navsim bash -c "python3 -m pytest src/*/test -q"
+docker run --rm -v $PWD/results:/ws/results amr_navsim \
+  bash scripts/run_headless.sh task_a_waypoints.launch.py docker_task_a mission_done 900
 ```
+(Files in `results/` are then owned by root. GUI from Docker: see the header of the Dockerfile.)
 
 ### Build and test
 ```bash
@@ -176,4 +181,4 @@ bash scripts/build_maps.sh rooms branches coverage   # slam_toolbox + automatic 
   bias (~0.0024/sqrt(200) = 1.7e-4 rad/s) gives ~2 deg EKF heading drift in 3 min (Task A run4);
   AMCL removes it in the map frame. More samples would reduce it.
 - The safety gate runs on the same machine as Nav2; a real robot would add a hardware e-stop.
-- Docker image written but not build-tested (image pull not done on the dev machine).
+- Docker: only the headless path was tested (build, tests, Task A); GUI forwarding was not.
