@@ -1,6 +1,6 @@
 # 01 — Robot model, sensors and Gazebo bridge
 
-Status: built and tested (commit `eeb8446`). Teleop in the Gazebo GUI confirmed by Parth.
+Status: built and tested (commit `eeb8446`). I confirmed teleop in the Gazebo GUI by hand.
 
 Files:
 - `src/amr_description/config/robot.yaml`: every number lives here

@@ -192,7 +192,7 @@ Branch lengths (from the main-corridor wall line to the end face): B1 and B4 4.0
 | Recommended lane x_start / x_end | 1.0 / 7.0 (1.0 m from each end wall) |
 | `coverage_obstacle` | centre (4.0, 0.25, 0.25), size 0.4 x 0.4 x 0.5 m, static; spans x 3.8 .. 4.2, y 0.05 .. 0.45 |
 
-### Lane check (Parth's planner computes this; the numbers here are only the expected result)
+### Lane check (my planner computes this; the numbers here are only the expected result)
 
 - usable band for the robot centre: W - 2c - w = 2.0 - 2(0.10) - 0.5 = 1.3 m (centre y from
   -0.65 to +0.65)

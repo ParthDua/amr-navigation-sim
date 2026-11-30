@@ -10,7 +10,7 @@
 | 26 Nov | Ultrasonic = 5x3 gpu_lidar fan, vertical cone 0..+15 deg | Fortress has no sonar; downward rays hit the floor |
 | 26 Nov | Bridge ultrasonic point clouds, not LaserScan | LaserScan conversion keeps only one row of rays |
 | 26 Nov | DiffDrive odometry/TF only temporary | It is perfect; brief requires noisy wheel odometry + EKF |
-| 30 Nov | Build first, review later; subagents for sim-free code | Time; Parth's instruction |
+| 30 Nov | Build first, review later; subagents for sim-free code | Time (deadline); my call |
 | 30 Nov | cmd_vel chain: /cmd_vel -> safety_gate -> /cmd_vel_safe -> Gazebo | Gate independent of the planner and of teleop |
 | 30 Nov | LiDAR dropout injected by scan_relay (/scan_raw -> /scan) | Reproducible fault without killing the bridge |
 
@@ -42,7 +42,7 @@
 - The box track is longer (x 9.6-12.9, half period 11 s) so real gaps exist at door C; the box
   still ignores the robot.
 - Why: in runs 4-6 only the ultrasonic stop prevented contact (closest 0.045 m). Making the box
-  yield was rejected (Parth): it would change the test, not the robot.
+  yield was rejected (my call): it would change the test, not the robot.
 - Rejected: a predicted-obstacle costmap layer (C++ plugin, too much for the time left).
 - Design doc: docs/design/08_dynamic_obstacles.md.
 

@@ -13,6 +13,21 @@ Built with AI coding assistance (Claude Code); design decisions and custom algor
 Measured results and failure analysis: [docs/report.md](docs/report.md). Per-module design notes
 (concept, decisions, what went wrong, how to rebuild): [docs/design/](docs/design/).
 
+## What is in this repository
+| Deliverable | Where |
+|---|---|
+| ROS 2 Humble / Gazebo Fortress workspace, one launch file per task | `src/` (9 packages); `src/amr_bringup/launch/task_a_waypoints.launch.py`, `task_b_branches.launch.py`, `task_c_coverage.launch.py` (plus `mapping.launch.py` and `fault_demo.launch.py`) |
+| Architecture and design decisions | this README; [docs/design/](docs/design/) (one note per module); [docs/decisions.md](docs/decisions.md) (dated decision log); [docs/build_journal.md](docs/build_journal.md) |
+| Report with measured results (3 runs per task) | [docs/report.md](docs/report.md); tables in `results/summary_task_*.md`; raw runs in `results/<run>/` |
+| Dockerfile and unit tests | [docker/Dockerfile](docker/Dockerfile); 213 pytest tests in `src/*/test/` |
+| Demo video (3-5 min: tasks A, B, C and a fault) | see [Demo video](#demo-video) below |
+
+## Demo video
+Link: **to be added** (recorded from the launch files in this repository; the shot list is in
+[docs/video_script.md](docs/video_script.md)). It shows Task A (runtime add/reorder, the blocked
+waypoint being skipped, the robot waiting for the moving box), Task B (all four branch outcomes),
+Task C (lanes and the detour around the box) and the ultrasonic e-stop on a box below the LiDAR.
+
 ## Architecture
 
 ```mermaid

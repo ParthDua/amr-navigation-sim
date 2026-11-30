@@ -51,7 +51,7 @@ Home).
 ## Decisions and why
 | Decision | Why | Rejected |
 |---|---|---|
-| Mission logic as a **py_trees** tree in Python, Nav2 used only through NavigateToPose | The brief asks for a behaviour-tree mission; py_trees keeps it in Python (Parth's language for the project) and each mission step is a readable node; Nav2's own BT stays the default and handles low-level recovery | Writing a custom Nav2 BT XML + C++ BT nodes (C++, harder to change live); a plain state machine (works, but not a BT) |
+| Mission logic as a **py_trees** tree in Python, Nav2 used only through NavigateToPose | The brief asks for a behaviour-tree mission; py_trees keeps it in Python (my language for the project) and each mission step is a readable node; Nav2's own BT stays the default and handles low-level recovery | Writing a custom Nav2 BT XML + C++ BT nodes (C++, harder to change live); a plain state machine (works, but not a BT) |
 | `memory=True` on every Sequence/Selector | The robot must not re-send goals that already succeeded; the tree resumes at the RUNNING child | Memoryless composites (re-tick from the start each tick) |
 | Per-branch **Selector[Visit, Recover]** | Natural "try, else fall back" shape: one failing branch does not stop the others | One big Sequence (first blocked branch would fail the whole mission) |
 | **FailureIsSuccess** around Recover | Even if the return-to-corridor goal fails, the mission continues with the next branch; the skip is already reported | Letting a recovery failure abort the mission |

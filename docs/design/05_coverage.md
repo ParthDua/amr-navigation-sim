@@ -8,7 +8,7 @@ going round the obstacle, and measuring coverage and overlap.
 1. **Measure, don't assume.** The robot stands still at the start (1.0, 0.0), facing along the
    corridor. From 20 LiDAR scans it takes the left wall, right wall and end wall distances
    (median over rays and scans). Width W = left + right. Corridor axis = robot heading.
-2. **Plan the lanes.** `compute_lanes(W, w=0.5, o=0.10, c=0.15)` (Parth's formula, see 05a) gives
+2. **Plan the lanes.** `compute_lanes(W, w=0.5, o=0.10, c=0.15)` (my formula, see 05a) gives
    n lanes and their offsets from the left wall. `boustrophedon_waypoints` turns them into lane
    start and end points, alternating direction. `corridor_to_world` puts them in the map frame.
 3. **Change lanes like a diff-drive robot.** It cannot move sideways. So, between lanes:

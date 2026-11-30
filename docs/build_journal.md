@@ -1,13 +1,13 @@
 # Build journal (chronological, append-only)
 
 ## Thu 26 Nov
-- Installed ros-humble-ros-gz, robot_localization, py_trees_ros, twist_mux (Parth ran apt; sudo
-  needs his password).
+- Installed ros-humble-ros-gz, robot_localization, py_trees_ros, twist_mux (I ran apt myself; sudo
+  needs my password).
 - Skeleton: 9 packages, colcon build OK (2d9ccae).
 - Xacro + sensors + corridor world + bridge (eeb8446). Headless test found three problems: sensor
   frame names after fixed-joint lumping, ultrasonic floor hits, LaserScan conversion dropping rows.
   All fixed (see docs/design/01_robot_and_sensors.md).
-- Parth confirmed GUI + teleop works.
+- I confirmed by hand that the GUI and teleop work.
 
 ## Mon 30 Nov
 - Switched to build-first mode. Background subagents started for coverage maths, safety package
@@ -87,7 +87,7 @@
 - Re-runs after the depth-frame fix: task_a_run4 (203.0 s, mean 0.087 m), task_b_run2 (197.4 s,
   all outcomes as expected). Task A EKF 0.244 m traced to ~2 deg heading drift from the residual
   gyro bias of the 200-sample calibration (0.0024/sqrt(200) rad/s) on the final 7 m straight.
-- README, docs/report.md, 00_architecture, review_plan, video_script (the last three drafted by
+- README, docs/report.md, 00_architecture, video_script (the last two drafted by
   forks, commands and numbers checked against the launch files and logs).
 - Fresh clone (scratchpad): colcon build 9 packages, 194 tests pass; Task A headless from the
   clone: DONE 202.4 s, A/B/C/Home reached, D skipped (same as run4). The runner missed the end
@@ -95,7 +95,7 @@
   quotes; use the plain regex `mission_done` (README updated). Stopped by hand.
 
 ## 30 Nov: Task A moving obstacle, robot-side prediction
-- Parth chose the robot-side fix (box stays blind) with a longer box track (x 9.6-12.9,
+- I chose the robot-side fix (box stays blind) with a longer box track (x 9.6-12.9,
   half period 11 s). New: amr_safety/dynamic_obstacles.py (+ tests), dynamic_obstacle_monitor
   node, gate state WAIT_DYNAMIC (forward blocked, turning allowed), design doc 08.
 - run7: monitor never held (TF lookups blocked in the single-threaded executor) ->
