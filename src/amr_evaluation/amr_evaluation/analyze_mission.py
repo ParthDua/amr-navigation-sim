@@ -99,7 +99,7 @@ def report(name, m):
              f"| Min ultrasonic range | {fmt(m['min_ultrasonic'], 3, ' m')} |",
              f"| Safety stop episodes | {m['safety_stops']} |",
              f"| Time in safety stop | {fmt(m['stopped_time'], 1, ' s')} |",
-             f"| Waits for a moving obstacle (WAIT_DYNAMIC) | {m['dynamic_waits']} |",
+             f"| Waits for a moving obstacle (WAIT_DYNAMIC or WAIT_BACKOFF) | {m['dynamic_waits']} |",
              f"| Time waiting for a moving obstacle | {fmt(m['dynamic_wait_time'], 1, ' s')} |",
              '']
     if m['safety_stops_by_state']:

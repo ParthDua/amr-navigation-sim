@@ -19,14 +19,58 @@ Measured results and failure analysis: [docs/report.md](docs/report.md). Per-mod
 | ROS 2 Humble / Gazebo Fortress workspace, one launch file per task | `src/` (9 packages); `src/amr_bringup/launch/task_a_waypoints.launch.py`, `task_b_branches.launch.py`, `task_c_coverage.launch.py` (plus `mapping.launch.py` and `fault_demo.launch.py`) |
 | Architecture and design decisions | this README; [docs/design/](docs/design/) (one note per module); [docs/decisions.md](docs/decisions.md) (dated decision log); [docs/build_journal.md](docs/build_journal.md) |
 | Report with measured results (3 runs per task) | [docs/report.md](docs/report.md); tables in `results/summary_task_*.md`; raw runs in `results/<run>/` |
-| Dockerfile and unit tests | [docker/Dockerfile](docker/Dockerfile); 213 pytest tests in `src/*/test/` |
-| Demo video (3-5 min: tasks A, B, C and a fault) | see [Demo video](#demo-video) below |
+| Dockerfile and unit tests | [docker/Dockerfile](docker/Dockerfile); 222 pytest tests in `src/*/test/` |
+| Demo video (3-5 min: tasks A, B, C and a fault) | GIFs of every task and both faults in [Demos](#demos) below; the narrated video link will be added there |
 
-## Demo video
-Link: **to be added** (recorded from the launch files in this repository; the shot list is in
-[docs/video_script.md](docs/video_script.md)). It shows Task A (runtime add/reorder, the blocked
-waypoint being skipped, the robot waiting for the moving box), Task B (all four branch outcomes),
-Task C (lanes and the detour around the box) and the ultrasonic e-stop on a box below the LiDAR.
+## Demos
+Short GIFs, recorded from the launch files in this repository (RViz on a virtual display, sped
+up; how they are made: [scripts/gif/](scripts/gif/)). The text above the robot is the safety
+gate's state and the latest mission event (`status_overlay`, topic `/viz/status`). A 3-5 minute
+narrated video will follow (link: **to be added**; shot list in
+[docs/video_script.md](docs/video_script.md)).
+
+**Task A: waypoints A, B, D (blocked, skipped), C, Home, with the moving box (10x).**
+The robot waits (`WAIT_DYNAMIC`) when the box's predicted path crosses its own, and backs
+off (`WAIT_BACKOFF`) if the box would reach it even standing still.
+
+![Task A](docs/media/task_a_waypoints.gif)
+
+**Task A close-up at room C's door (3x):** the robot waits, and backs off when the box would reach it even standing still.
+
+![Task A dynamic wait](docs/media/task_a_dynamic_wait.gif)
+
+**Task B: branching corridor as a behaviour tree (10x).** B1 open, B2 dead end (reached, back to
+the junction), B3 blocked (skipped after the planner fails), B4 open, then Home.
+
+![Task B](docs/media/task_b_branches.gif)
+
+**Task C: coverage lanes computed from the measured corridor width (10x).** Green line = the
+current lane; the robot detours around the box and rejoins the lane.
+
+![Task C](docs/media/task_c_coverage.gif)
+
+**Task C: cleaned area filling in** (drawn from the recorded ground-truth pose of
+`task_c_run6`; the exact coverage % comes from `coverage_tracker`, see the report).
+
+![Coverage fill](docs/media/coverage_fill.gif)
+
+**Fault 1: ultrasonic e-stop.** A low box sits below the LiDAR plane; the front ultrasonic stops
+the robot (2x).
+
+![Ultrasonic e-stop](docs/media/fault_ultrasonic.gif)
+
+**Fault 2: LiDAR dropout.** `/scan` stops; the gate stops the robot until scans return (2x).
+
+![LiDAR dropout](docs/media/fault_lidar.gif)
+
+**EKF vs wheel odometry** (from the recorded `task_a_run20` trajectory): wheel odometry drifts
+from ground truth, the EKF (wheel + gyro) stays closer.
+
+![Odometry drift](docs/media/odometry_drift.gif)
+
+**Mapping:** slam_toolbox while the explore script drives the robot through the rooms (8x).
+
+![Mapping](docs/media/mapping_rooms.gif)
 
 ## Architecture
 
@@ -56,7 +100,7 @@ flowchart LR
   UR -- Range x4 --> SG
   SR -- /scan age --> SG
   SR -- /scan --> DM[dynamic_obstacle_monitor<br/>Task A: predicts the moving box]
-  DM -- /safety/dynamic_hold --> SG
+  DM -- /safety/dynamic_hold, dynamic_backoff --> SG
   SG -- /cmd_vel_safe --> GZ
   GZ -- ground truth --> ML[metrics_logger<br/>coverage_tracker]
   ML --> R[(results/run/)]
@@ -77,7 +121,7 @@ truth is recorded for evaluation only. Full graph, launch tree and requirement m
 | `amr_drivers` | `wheel_odometry` (noise + scale error), `ultrasonic_to_range`, `imu_covariance` |
 | `amr_navigation` | EKF, slam_toolbox, Nav2 params; saved maps |
 | `amr_missions` | `waypoint_manager`, `branch_mission` (py_trees), `coverage_math` / `coverage_path` / `coverage_planner` / `coverage_tracker`, mapping `explore` |
-| `amr_safety` | `safety_gate` (between /cmd_vel and /cmd_vel_safe), `scan_relay` (LiDAR dropout), `dynamic_obstacle_monitor` (tracks moving objects with the LiDAR and holds forward motion before their predicted path), `fault_driver` |
+| `amr_safety` | `safety_gate` (between /cmd_vel and /cmd_vel_safe), `scan_relay` (LiDAR dropout), `dynamic_obstacle_monitor` (tracks moving objects with the LiDAR, holds forward motion before their predicted path, or backs off if even standing still would be hit), `fault_driver` |
 | `amr_bringup` | One launch file per task, mapping, fault demo |
 | `amr_evaluation` | `metrics_logger`, `analyze_mission`, `analyze_odometry`, `square_drive` |
 
@@ -184,7 +228,7 @@ bash scripts/build_maps.sh rooms branches coverage   # slam_toolbox + automatic 
 ## Results (3 headless runs per task; mean ± std; tables in results/summary_task_*.md, details in docs/report.md)
 | Task | Result |
 |---|---|
-| A (`task_a_run12–14`) | every run DONE: A, B, C, Home reached; D (added at run time, deliberately behind a wall) skipped after 3 tries. 201.4 ± 1.1 s; waypoint error mean 0.080 ± 0.016 m; 0 collisions, 0 near-misses, closest 0.103 m; waited for the moving box 5, 2 and 0 times |
+| A (`task_a_run19–21`) | every run DONE: A, B, C, Home reached; D (added at run time, deliberately behind a wall) skipped after 3 tries. 226.8 ± 26.6 s; waypoint error mean 0.066 ± 0.012 m. **Moving box not solved yet: 1, 0 and 1 collision episodes** (the box reached a robot that was backing off; see the report). Waited or backed off 12, 2 and 11 times |
 | A before the prediction (`task_a_run4–6`, `summary_task_a_before_prediction.md`) | 0, 1 and 6 collision episodes; one run took 441 s with 41 gate stops |
 | B (`task_b_run2–4`) | every run: B1 open end, B2 dead end, B3 blocked -> skipped, B4 open end (all as expected). 198.9 ± 2.4 s; 0 collisions, closest 0.084 m |
 | C (`task_c_run6–8`) | every run 4/4 lanes, 151.8 ± 13.0 s; reachable floor 88.8 ± 1.4 % covered (lanes only 78.1 ± 2.7 %, overlap 25.3 % vs 17.6 % from the lane geometry); 0 collisions |
@@ -194,6 +238,11 @@ bash scripts/build_maps.sh rooms branches coverage   # slam_toolbox + automatic 
 
 ## Known limitations
 - Three measured runs per task: a small sample.
+- **Task A moving box: 2 collision episodes in 3 runs.** The box is blind and reverses without
+  warning; the robot predicts it with constant velocity and a disc model, and its slow back-off
+  (0.15 m/s) was not always enough. Next step (to do): back off earlier (full 0.30 m radius in
+  the standing-still check) and faster (0.25 m/s), then re-measure. Details and the rule's
+  history: docs/report.md and docs/design/08_dynamic_obstacles.md.
 - The moving box drives blind. The robot's prediction assumes the box keeps a constant velocity
   and that the robot drives straight; both are re-checked every scan. Nav2 itself still treats
   the box as static.

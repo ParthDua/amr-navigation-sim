@@ -54,6 +54,7 @@ Command path:
 |---|---|---|---|---|---|
 | 1 | `/scan` never received, or older than `scan_timeout` | `STOP_LIDAR_DROPOUT` | 0 | 0 | true |
 | 2 | `/cmd_vel` never received, or older than `cmd_timeout` (or NaN) | `IDLE` | 0 | 0 | false |
+| 2b | vx >= 0 and a fresh `/safety/dynamic_backoff` = true: the command is replaced by vx = -`backoff_speed`, wz = 0, then the rear checks 4a-c apply | `WAIT_BACKOFF` (or a rear STOP/SLOW) | -0.15 (scaled near a rear obstacle) | 0 | false |
 | 3a | vx > 0 and a front ultrasonic is missing/older than `range_timeout` | `STOP_NO_SENSOR_DATA` | 0 | kept | true |
 | 3b | vx > 0 and front gap < `stop_distance` | `STOP_FRONT` | 0 | kept | true |
 | 3c | vx > 0 and front gap < `slow_distance` | `SLOW` | vx x scale | kept | false |
@@ -79,6 +80,11 @@ Key ideas:
 - **WAIT_DYNAMIC** (Task A only): `dynamic_obstacle_monitor` predicts that driving on would
   meet the moving box (design doc 08). Forward motion waits and turning is allowed. The metrics
   count it separately from the STOP states: it is a planned wait, not an emergency stop.
+- **WAIT_BACKOFF** (Task A only): the monitor predicts the box would reach the robot even if it
+  stood still (for example, Nav2 stopped it with the nose at the edge of the box's path). The
+  gate then reverses slowly with no turning, and the rear ultrasonics guard the reverse. This is
+  the only state in which the gate commands motion that Nav2 did not ask for. It is counted with
+  the waits.
 - **IDLE is not a fault.** Nav2 stops publishing when a goal finishes. The gate then
   sends zeros so Gazebo doesn't keep running the last command.
 

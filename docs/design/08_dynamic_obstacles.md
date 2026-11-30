@@ -28,14 +28,26 @@ are in `config/safety.yaml`, section `dynamic_obstacle_monitor`. The gate reacts
 4. **Predict.** For each moving track, simulate 5 s in steps of 0.1 s. The robot drives straight
    ahead at 0.35 m/s, and the obstacle keeps its velocity (a disc of 0.30 + 0.15 m). If the
    robot's footprint ever touches the disc, there is a **conflict**.
-5. **Exception: stopping would not help.** The node also simulates the robot standing still,
-   with the obstacle's real radius and no margin. If the obstacle would hit the robot there as
-   well, the robot is inside its path. Stopping is then the worst choice, so there is no hold:
-   it keeps going and clears the lane. The ultrasonic stop still protects it.
+5. **Choose: wait, back off or drive on.** First question: would the obstacle hit the robot
+   even if it **stood still**? (A disc of `stand_radius` 0.20 m, no margin, over the same 5 s.)
+   - No: wait (hold) if there is a conflict, else nothing.
+   - Yes: waiting cannot help. This is checked even without a driving-on conflict, because
+     Nav2 may itself have stopped the robot in the path. Compare the smallest predicted
+     clearance of three choices and take the best (ties: stand still):
+     - stand still;
+     - **back off**: reverse at `backoff_speed` 0.15 m/s;
+     - **drive on** at 0.35 m/s, only if the robot is **in the obstacle's lane** (its centre
+       within `lane_half_width` 0.45 m of the obstacle's line of motion).
+
+   Drive on = no hold. Back off = hold plus `/safety/dynamic_backoff`. The gate then replaces
+   Nav2's forward or turning command with a slow reverse (state `WAIT_BACKOFF`). The rear
+   ultrasonics still guard that reverse.
 6. **Release delay.** A hold ends only after 0.5 s without any predicted conflict
    (`HoldFilter`). While the robot turns, its straight-line prediction changes every scan.
-   Without the delay, the hold toggled every 0.1–0.4 s (run 11).
-7. **Act.** The node publishes `/safety/dynamic_hold` (Bool) on every scan. A fresh True makes
+   Without the delay, the hold toggled every 0.1–0.4 s (run 11). The back-off has the same
+   delay (run 18: it toggled every 0.1–0.2 s without it).
+7. **Act.** The node publishes `/safety/dynamic_hold` and `/safety/dynamic_backoff` (Bool) on
+   every scan. Both go through a release delay (`HoldFilter`, 0.5 s). A fresh True makes
    the gate block forward motion (`WAIT_DYNAMIC`); turning is still allowed. A value older than
    0.5 s is ignored, so a dead monitor cannot freeze the robot. Hold changes are logged and sent
    to `/mission/events` (`dynamic_hold` / `dynamic_release`), so the metrics logger records them.
@@ -97,7 +109,66 @@ grep "debug:" results/<run>/launch.log | tail
    release delay. The logged case is a unit test
    (`test_nose_inside_the_margin_only_is_still_held`).
 
+5. **GIF recordings (30 Nov): two contacts after the box reversed.** In both Task A
+   recordings the box had just turned at the east end of its track, near the crossing. The hold
+   came on, then the standing-still check released it: its 0.30 m disc sat around the centroid,
+   which is on the box's **near face**, so it reached 0.2 m past the real box and touched the
+   robot's nose. Fix: `stand_radius` 0.20 m, plus a test from the logged poses.
+6. **task_a_run15: head-on contact at door C.** The robot waited in door C, heading south. The
+   box came west along the lane, and its predicted path just grazed the robot's nose, even
+   standing still. So the exception fired at t = 166.4 s and released the hold, and the robot
+   drove into the box (11 collision episodes; the box was pushed off its track, which caused
+   more holds). Driving on was clearly worse than stopping, but the rule only asked "is
+   standing still safe?". The disc model also calls both choices "contact" there, because a disc
+   is a poor shape for a box seen face-on. Fix: the exception needs the robot's *centre* to be
+   in the lane (`lane_half_width`) and driving on to keep more clearance than stopping. The
+   logged poses are a unit test (`test_box_about_to_graze_the_nose_holds_the_robot`).
+7. **task_a_run17: the box grazed a waiting robot's nose (4 contact episodes).** Run 16 with
+   the rule from 6 was clean (0 collisions, closest 0.171 m). In run 17, **Nav2 itself** had
+   stopped the robot below door C, heading north, its nose at the edge of the box's path. Two
+   things went wrong:
+   - The monitor only asked "would driving on hit?", and that prediction was clear: driving on
+     would have crossed before the box arrived. But Nav2 was not driving.
+   - Once held, the robot also turned in place (allowed in `WAIT_DYNAMIC`), which swings the
+     0.48 m nose and its corners.
+
+   Waiting there cannot help, and driving on was not happening. Only moving back helps. Fix: the
+   standing-still check runs even without a driving-on conflict, and the new **back-off**
+   choice reverses slowly with no turning (`WAIT_BACKOFF`). Tests:
+   `test_nose_parked_in_the_path_backs_off` (logged poses) and
+   `test_dynamic_backoff_reverses_and_respects_the_rear_sensors` (gate).
+
+8. **task_a_run18: back-off chatter.** The run was clean (0 collisions, closest 0.064 m), but
+   the back-off toggled 19 times, every 0.1–0.2 s near t = 186 s. Each scan of reversing moved
+   the robot a few cm, and the standing-still clearance crossed zero again. Fix: the back-off
+   uses the same 0.5 s release delay as the hold.
+
+   Runs 12–14 had been clean with the older rules only by timing. Runs 15–18 are superseded;
+   the final numbers are runs 19–21.
+
+## Status and next step (to do)
+Final runs 19–21: 1, 0 and 1 collision episodes. In both contacts the box reached a robot that
+was **backing off**:
+- **Run 19:** the box reversed 2 s after the robot started to cross.
+- **Run 21:** the box came end-on. Its leading-face centroid is on the box's centre line, so
+  the 0.20 m stand disc underestimated its reach by a few cm; the robot reversed 0.42 m and was
+  0.5 cm short.
+
+Next iteration:
+1. Use `obstacle_radius` (0.30 m) in the standing-still check. With the current decision
+   logic, a larger reach leads to an earlier back-off, not to driving on (that needs the robot
+   in the lane).
+2. Raise `backoff_speed` to 0.25 m/s, in both the monitor and the gate.
+3. Re-measure 3 runs.
+
+Longer term:
+- Model the box as an oriented rectangle from the LiDAR points.
+- Give Nav2 a predicted-obstacle costmap layer, so it does not park the robot at the lane edge.
+
 ## Honest limitations
+- **The obstacle is a disc** around the centroid of the points the LiDAR sees (its near face).
+  This is too big towards the robot and about right along the box's motion. The exception logic
+  above is built so that this error leads to holding, not to driving on.
 - **Constant velocity.** When the box reverses, the prediction is wrong for a few scans until the
   smoothed velocity turns round.
 - **Straight-line robot.** The prediction assumes the robot drives straight on. It is checked

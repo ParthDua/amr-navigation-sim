@@ -123,3 +123,46 @@
   open floor grow to 214 (band 0.2-0.4 m from the side walls); without, ~0. No mission effect
   (4/4 lanes, 90.4 vs 90.7 % reachable coverage, lane-end refusals in both). Documented in 03 and
   README; configuration unchanged.
+
+## 30 Nov: README GIFs and the reversal case
+- Xvfb installed in the distrobox (by me). scripts/gif/record.sh records RViz on :99 while the
+  launch runs headless; to_gif.sh converts. RViz needed software GL (llvmpipe); it ignores
+  hidden docks when a window state is saved, so the GIFs are cropped to the 3D view.
+- status_overlay: RViz crashed (Ogre "Vertex Buffer: Out of memory") on an empty text marker ->
+  delete the marker instead. tf2 spin thread raised RCLError at shutdown -> no spin thread
+  (lookups never wait).
+- Recorded: Task B (mission_done 210.6 s, B3 skipped as designed), Task C (4 lane_done),
+  mapping of the rooms (10/10 explore goals), both faults.
+- Both Task A recordings had 1 collision episode at t ≈ 146 s. The box had just reversed at the
+  east end of its track; the hold came on, then the "standing still" exception released it,
+  because a 0.30 m disc around the near-face centroid reached the robot's nose. -> stand_radius
+  0.20 m + unit test. Also seen once under the RViz CPU load: a short-lived spurious track near
+  room C's north wall (brief false holds, no effect on the mission).
+- task_a_run15 (stand_radius 0.20): bad. 43 holds, 346 s, 11 collision episodes. At t = 166.4 s
+  the robot was waiting in door C heading south. The box's predicted path grazed its nose even
+  standing still, so the exception released the hold and the robot drove into the box head-on.
+  The box was pushed off its track, which caused more holds. Not CPU load: the monitor's
+  processing time was 0.6 ms, there were no new TF failures, and the ffmpeg work had finished
+  30 s earlier. Fix: in_lane (robot centre within 0.45 m of the box's line of motion) + "driving
+  on keeps more clearance" + the logged poses as a test. Batch stopped; run 16 (old rule)
+  aborted and deleted. Run 15 moved to _superseded. New measured runs: 16-18.
+- task_a_run16 (in-lane rule): clean. 211.6 s, 0 collisions, closest 0.171 m, 1 STOP_FRONT
+  while already holding (box passed 0.23 m in front).
+- task_a_run17: 256.4 s, 4 collision episodes. Nav2 had stopped the robot below door C with its
+  nose at the edge of the box's path (cmd 0 from t = 154 s). The monitor's driving-on prediction
+  was clear, so nothing protected the standing robot, which also turned in place while held.
+  The box grazed it from t = 158.9 s. -> back-off choice (WAIT_BACKOFF in the gate) and the
+  standing-still check without a conflict. Batch stopped; run 18 (old rule) aborted and
+  deleted. Runs 16-17 moved to _superseded. Final measured runs: 18-20 (see below).
+- task_a_run18 (back-off): 245.5 s, 0 collisions, closest 0.064 m, 2 gate stops, but 19
+  back-off episodes: it toggled every 0.1-0.2 s at t = 185-189 s (a few cm of reverse brought
+  the standing-still clearance back over zero). I asked for the release delay on the back-off
+  too -> second HoldFilter (0.5 s). Batch stopped before run 19. Run 18 to _superseded.
+  Final measured runs: 19-21.
+- Final measured runs 19-21 (back-off + release delay): DONE every run; 255.4 / 202.8 /
+  222.2 s; collisions 1 / 0 / 1; closest 0.000 / 0.078 / 0.005 m. Run 19: the box reversed
+  2 s after the robot started to cross; the 0.15 m/s back-off was too slow for the 0.30 m/s
+  box. Run 21: the box came end-on, the leading-face centroid is on its centre line, the 0.20 m
+  stand disc underestimated its reach; 0.42 m of reverse, 0.5 cm short. I decided to report this
+  as is and submit, with the next iteration as a to-do (0.30 m radius in the stand check,
+  back-off 0.25 m/s). Runs 12-14 moved to _superseded (older rule, clean only by timing).

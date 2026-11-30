@@ -158,7 +158,8 @@ def is_stop_state(state):
 
 
 def is_wait_state(state):
-    return state == 'WAIT_DYNAMIC'
+    """WAIT_DYNAMIC (hold) and WAIT_BACKOFF (reversing out of a moving obstacle's way)."""
+    return isinstance(state, str) and state.startswith('WAIT_')
 
 
 def overlap(a0, a1, t0, t1):

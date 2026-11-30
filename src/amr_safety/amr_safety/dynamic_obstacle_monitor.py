@@ -2,6 +2,8 @@
 
 Inputs:  /scan (LaserScan), /map (OccupancyGrid, latched), TF map -> laser and map -> base.
 Outputs: /safety/dynamic_hold (std_msgs/Bool, every scan): True = do not drive forward now.
+         /safety/dynamic_backoff (std_msgs/Bool, every scan): True = reverse slowly now (the
+         obstacle would reach the robot even standing still; see dynamic_obstacles.py step 5).
          /mission/events (std_msgs/String, JSON 'dynamic_hold' / 'dynamic_release' with the
          reason; recorded by metrics_logger) and a log line when the hold changes.
 
@@ -31,7 +33,7 @@ from amr_safety.dynamic_obstacles import (DynParams, Grid, HoldFilter, Tracker, 
 
 FLOAT_PARAMS = ['free_radius', 'max_range', 'cluster_gap', 'assoc_distance', 'track_timeout',
                 'velocity_alpha', 'moving_speed', 'max_speed', 'min_travel', 'obstacle_radius',
-                'margin', 'sim_speed', 'horizon', 'sim_dt', 'release_delay', 'fp_x_min',
+                'margin', 'stand_radius', 'backoff_speed', 'lane_half_width', 'sim_speed', 'horizon', 'sim_dt', 'release_delay', 'fp_x_min',
                 'fp_x_max', 'fp_half_width']
 INT_PARAMS = ['min_cluster_points', 'min_track_updates']
 
@@ -70,12 +72,17 @@ class DynamicObstacleMonitor(Node):
         self.grid = None
         self.tracker = Tracker(self.p)
         self.hold_filter = HoldFilter(self.p.release_delay)
+        # Same delay for the back-off: without it the robot reversed a few cm, the standing-
+        # still clearance crossed zero, and back-off toggled every 0.1-0.2 s (task_a_run18).
+        self.backoff_filter = HoldFilter(self.p.release_delay)
         self.hold = None
         latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL,
                              reliability=ReliabilityPolicy.RELIABLE)
         self.create_subscription(OccupancyGrid, '/map', self.on_map, latched)
         self.create_subscription(LaserScan, '/scan', self.on_scan, qos_profile_sensor_data)
         self.hold_pub = self.create_publisher(Bool, '/safety/dynamic_hold', 10)
+        self.backoff_pub = self.create_publisher(Bool, '/safety/dynamic_backoff', 10)
+        self.back_off = False
         self.status_pub = self.create_publisher(String, '/mission/events', 10)
         self.get_logger().info(
             f'dynamic_obstacle_monitor up: horizon {self.p.horizon} s, sim speed '
@@ -145,9 +152,15 @@ class DynamicObstacleMonitor(Node):
                 f'{sum(q is not None for q in unexpl)} clusters {len(cents)} tracks '
                 + str([(round(t.x, 2), round(t.y, 2), round(t.vx, 2), round(t.vy, 2), t.updates)
                        for t in self.tracker.tracks]))
-        raw, reason = hold_decision(rx, ry, ryaw, moving, self.p)
+        raw, raw_back_off, reason = hold_decision(rx, ry, ryaw, moving, self.p)
         hold = self.hold_filter.update(raw, stamp.nanoseconds * 1e-9)
+        back_off = self.backoff_filter.update(raw_back_off, stamp.nanoseconds * 1e-9)
         self.hold_pub.publish(Bool(data=hold))
+        self.backoff_pub.publish(Bool(data=back_off))
+        if back_off != self.back_off:
+            self.back_off = back_off
+            self.get_logger().info(f'[t={stamp.nanoseconds * 1e-9:.2f}s] back off '
+                                   f'{"ON" if back_off else "OFF"}: {reason}')
         if hold != self.hold:
             self.hold = hold
             t = stamp.nanoseconds * 1e-9

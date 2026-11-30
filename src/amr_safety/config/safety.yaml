@@ -15,7 +15,9 @@ safety_gate:
     scan_timeout: 0.5       # s; = 5 missed LiDAR scans at 10 Hz -> STOP_LIDAR_DROPOUT
     range_timeout: 0.5      # s; = 5 missed ultrasonic readings at 10 Hz -> STOP_NO_SENSOR_DATA
     cmd_timeout: 0.5        # s; no /cmd_vel for this long -> publish zero (IDLE)
-    dynamic_hold_timeout: 0.5  # s; a /safety/dynamic_hold older than this is ignored
+    dynamic_hold_timeout: 0.5  # s; a /safety/dynamic_hold or _backoff older than this is ignored
+    backoff_speed: 0.15     # m/s; reverse speed on a dynamic back-off (WAIT_BACKOFF); keep equal
+                            # to dynamic_obstacle_monitor.backoff_speed (its prediction)
     front_range_topics: ["/ultrasonic/us_front_left/range", "/ultrasonic/us_front_right/range"]
     rear_range_topics: ["/ultrasonic/us_rear_left/range", "/ultrasonic/us_rear_right/range"]
 
@@ -48,11 +50,19 @@ dynamic_obstacle_monitor:
                              # in place; the 0.3 m/s box covers 0.2 m in < 1 s)
     obstacle_radius: 0.30    # m; disc around the centroid (0.4 m box: half-diagonal 0.28)
     margin: 0.15             # m; extra clearance in the prediction
+    stand_radius: 0.20       # m; obstacle reach in the 'would standing still be hit' check. The
+                             # centroid is on the face the LiDAR sees, so the box reaches only
+                             # half its length (0.2 m) along its motion, not 0.3 m towards us
+    backoff_speed: 0.15      # m/s; reverse speed assumed for "back off" (= safety_gate's)
+    lane_half_width: 0.45    # m; robot centre this close to the obstacle's line of motion =
+                             # robot is IN its lane; only then may "stopping cannot help" skip
+                             # the hold (0.3 box reach + 0.15; task_a_run15 robot was 0.7 m off)
     sim_speed: 0.35          # m/s; robot speed assumed (Nav2 max 0.4, slower when turning)
     horizon: 5.0             # s; covers the ~3 s the robot needs to cross a lane + margin
     sim_dt: 0.1              # s
     release_delay: 0.5       # s without a predicted conflict before the hold ends (a turning
-                             # robot's straight-line prediction changes every scan)
+                             # robot's straight-line prediction changes every scan); also used
+                             # for the back-off (it toggled every 0.1-0.2 s without it)
     fp_x_min: -0.14          # robot footprint incl. 0.02 m padding (nav2.yaml footprint)
     fp_x_max: 0.50
     fp_half_width: 0.27

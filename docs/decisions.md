@@ -51,3 +51,47 @@
   check is a precomputed mask.
 - Why: the fallback misplaced the walls by up to ~1 m while driving (run 9: hold flicker all
   run), and the per-point cell check starved the TF listener thread (probe: buffer 1-7 s behind).
+
+## 30 Nov — Standing-still check uses stand_radius 0.20 m, not the box's 0.30 m radius
+- The "would be hit standing still" exception (no hold when stopping would not help) now models
+  the obstacle with `stand_radius` 0.20 m instead of `obstacle_radius` 0.30 m.
+- Why: the track's centroid is the mean of the points the LiDAR sees, which lie on the box's
+  near face, not at its centre. A 0.30 m disc around that point reached the robot's nose when the
+  box had just reversed next to the crossing, so the exception released the hold and the robot
+  drove into the box's path (both Task A GIF recordings, contact at t ≈ 146 s). 0.20 m is the
+  distance from the near face to the far edge that matters for a box approaching face-on.
+- The logged pose is a unit test (`test_box_just_reversed_near_the_crossing_holds_the_robot`).
+
+## 30 Nov — "Stopping cannot help" only when the robot is in the lane and going is better
+- No hold only if: robot centre within `lane_half_width` 0.45 m of the obstacle's line of motion,
+  AND standing still would be hit, AND driving on keeps more clearance (min gap over 5 s).
+- Why: task_a_run15. The robot waited at the lane edge; the box's predicted path grazed its nose
+  even standing still, the old rule released the hold, and the robot drove into the box
+  head-on. Driving on is worse there; the old rule never compared the two choices.
+- Rejected: "driving on must be contact-free". With the conservative disc model, the in-lane
+  robot of run 11 would then be held in the lane, which is the failure that rule was for.
+
+## 30 Nov — Back off when even standing still would be hit
+- New choice in the monitor: if the obstacle would reach the robot standing still, compare
+  stand / reverse at 0.15 m/s / drive on (in-lane only) by predicted minimum clearance; best
+  wins. Reverse -> /safety/dynamic_backoff -> gate state WAIT_BACKOFF (vx -0.15, wz 0, rear
+  ultrasonics apply). The standing-still check also runs when driving on shows no conflict.
+- Why: task_a_run17. Nav2 had stopped the robot with its nose at the edge of the box's path;
+  the driving-on prediction was clear (so no action), the robot turned in place, and the box
+  grazed it 4 times. Waiting cannot help there; only moving back does.
+- Rejected: making the gate drive FORWARD on its own (it would push into the lane without
+  Nav2's plan); stopping rotation during every hold (Nav2 needs to turn to line up).
+
+## 30 Nov — README GIFs recorded on a hidden display; status text in RViz
+- GIFs are recorded from the normal launch files with RViz on Xvfb inside the distrobox and
+  ffmpeg on the host (scripts/gif/). Two GIFs are drawn from recorded run data (matplotlib).
+- Why: the narrated video comes later; GIFs show every task and both faults in the README now,
+  and nothing from my desktop can end up in them.
+- New node `status_overlay` (amr_evaluation): gate state + latest mission event as text above the
+  robot, so a GIF shows *why* the robot stops.
+
+## 30 Nov — Release delay on the back-off as well
+- The back-off ends only 0.5 s after the last scan that asked for it (same HoldFilter and
+  release_delay as the hold).
+- Why: task_a_run18 back-off toggled every 0.1-0.2 s at the boundary of the standing-still check.
+  The extra 0.5 s means about 7 cm more reverse at 0.15 m/s; the rear ultrasonics guard it.

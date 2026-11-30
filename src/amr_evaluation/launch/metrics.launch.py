@@ -1,4 +1,4 @@
-"""Start the metrics_logger. Task launch files include this one.
+"""Start the metrics_logger and the RViz status_overlay. Task launch files include this one.
 
     ros2 launch amr_evaluation metrics.launch.py run_name:=task_a_run1
     ros2 launch amr_evaluation metrics.launch.py output_dir:=/abs/path/results
@@ -45,4 +45,8 @@ def generate_launch_description():
              parameters=[LaunchConfiguration('metrics_params'),
                          {'use_sim_time': use_sim_time, 'run_name': run_name,
                           'output_dir': output_dir}]),
+        # Text overlay for RViz (gate state + latest mission event); demos only.
+        Node(package='amr_evaluation', executable='status_overlay', name='status_overlay',
+             output='screen',
+             parameters=[LaunchConfiguration('metrics_params'), {'use_sim_time': use_sim_time}]),
     ])

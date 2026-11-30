@@ -2,7 +2,7 @@ import math
 
 from amr_safety.dynamic_obstacles import (DynParams, Grid, HoldFilter, Track, Tracker, clusters,
                                           conflict, footprint_hits_disc, hold_decision,
-                                          unexplained_points)
+                                          in_lane, min_clearance, unexplained_points)
 
 P = DynParams()
 
@@ -94,12 +94,12 @@ def box(x, vx):
 
 
 def test_box_approaching_the_crossing_holds_the_robot():
-    hold, reason = hold_decision(*ROBOT, [box(10.0, 0.3)], P)
+    hold, _, reason = hold_decision(*ROBOT, [box(10.0, 0.3)], P)
     assert hold and 'contact' in reason
 
 
 def test_box_moving_away_after_passing_releases_the_robot():
-    hold, _ = hold_decision(*ROBOT, [box(12.3, 0.3)], P)
+    hold, _, _ = hold_decision(*ROBOT, [box(12.3, 0.3)], P)
     assert not hold
 
 
@@ -110,9 +110,26 @@ def test_box_far_away_coming_slowly_is_no_conflict():
 
 def test_robot_that_would_be_hit_standing_still_is_not_held():
     x, y, yaw = 11.25, 2.85, math.pi / 2           # nose well inside the box's path
-    assert conflict(x, y, yaw, box(10.5, 0.3), P, speed=0.0, radius=P.obstacle_radius)
-    hold, _ = hold_decision(x, y, yaw, [box(10.5, 0.3)], P)
+    assert conflict(x, y, yaw, box(10.5, 0.3), P, speed=0.0, radius=P.stand_radius)
+    assert (min_clearance(x, y, yaw, box(10.5, 0.3), P, P.sim_speed, P.stand_radius)
+            > min_clearance(x, y, yaw, box(10.5, 0.3), P, 0.0, P.stand_radius))
+    hold, _, _ = hold_decision(x, y, yaw, [box(10.5, 0.3)], P)
     assert not hold
+
+
+def test_box_about_to_graze_the_nose_holds_the_robot():
+    # task_a_run15, t = 166.4 s: robot in door C heading south (map pose about (11.03, 3.71)),
+    # box coming west along the lane. Standing still it would just touch the nose, so the old
+    # rule ("hit standing still -> no hold") released the hold; driving on hits sooner and
+    # deeper, and the robot drove into the box. Hold whenever stopping keeps more room.
+    # The robot centre is 0.7 m from the box's line of motion: it is not in the lane.
+    for yaw in (-2.0, -1.9, -1.8, -1.6):
+        for bx in (12.04, 11.92, 11.8):
+            tr = Track(bx, 2.99, 0.0, vx=-0.31, vy=0.03, updates=10)
+            assert conflict(11.03, 3.71, yaw, tr, P, speed=0.0, radius=P.stand_radius)
+            assert not in_lane(11.03, 3.71, tr, P)
+            hold, _, _ = hold_decision(11.03, 3.71, yaw, [tr], P)
+            assert hold
 
 
 def test_nose_inside_the_margin_only_is_still_held():
@@ -120,8 +137,21 @@ def test_nose_inside_the_margin_only_is_still_held():
     # padded band (radius + margin) but clear of the box itself. Standing still is safe, so hold.
     x, y, yaw = 11.21, 3.94, -1.94
     tr = Track(9.49, 2.94, 0.0, vx=0.25, vy=-0.07, updates=10)    # as logged at t = 176.5 s
-    assert conflict(x, y, yaw, tr, P, speed=0.0, radius=P.obstacle_radius) is None
-    hold, _ = hold_decision(x, y, yaw, [tr], P)
+    assert conflict(x, y, yaw, tr, P, speed=0.0, radius=P.stand_radius) is None
+    hold, _, _ = hold_decision(x, y, yaw, [tr], P)
+    assert hold
+
+
+def test_box_just_reversed_near_the_crossing_holds_the_robot():
+    # GIF recording run, t = 144.1 s: the box had just turned at the east end (estimated
+    # (12.1, 2.9), -0.2 m/s), the robot (11.12, 2.12) heading north to door C. With a 0.30 m
+    # disc around the near-face centroid the "standing still" check reached the robot's nose,
+    # the hold was released and the box hit the robot's side 2 s later.
+    x, y, yaw = 11.12, 2.12, 1.37
+    tr = Track(12.1, 2.9, 0.0, vx=-0.2, vy=0.0, updates=10)
+    assert conflict(x, y, yaw, tr, P) is not None
+    assert conflict(x, y, yaw, tr, P, speed=0.0, radius=P.stand_radius) is None
+    hold, _, _ = hold_decision(x, y, yaw, [tr], P)
     assert hold
 
 
@@ -135,5 +165,24 @@ def test_hold_filter_releases_only_after_the_delay():
 
 
 def test_robot_heading_away_from_the_lane_is_not_held():
-    hold, _ = hold_decision(11.25, 2.0, -math.pi / 2, [box(10.5, 0.3)], P)
+    hold, _, _ = hold_decision(11.25, 2.0, -math.pi / 2, [box(10.5, 0.3)], P)
     assert not hold
+
+
+def test_nose_parked_in_the_path_backs_off():
+    # task_a_run17, t = 154.6-158.9 s: Nav2 itself had stopped the robot below door C heading
+    # north, its nose at the edge of the box's path; the box hit it 4 times (the robot also
+    # turned in place while waiting). Track as logged at t = 154.6 s. Driving on would be
+    # clear, but Nav2 was not driving; standing still is hit, reversing is not: back off.
+    x, y, yaw = 10.99, 2.30, 1.68
+    tr = Track(9.46, 2.95, 0.0, vx=0.27, vy=-0.02, updates=10)
+    assert min_clearance(x, y, yaw, tr, P, 0.0, P.stand_radius) < 0.0
+    assert not in_lane(x, y, tr, P)
+    hold, back_off, reason = hold_decision(x, y, yaw, [tr], P)
+    assert hold and back_off and 'backing off' in reason
+
+
+def test_in_lane_robot_still_drives_on_rather_than_backing_off():
+    x, y, yaw = 11.25, 3.0, math.pi / 2           # centre on the box's line, heading across
+    hold, back_off, _ = hold_decision(x, y, yaw, [box(10.5, 0.3)], P)
+    assert not hold and not back_off

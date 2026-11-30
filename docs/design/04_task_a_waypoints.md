@@ -98,11 +98,13 @@ remaining waypoints (see `/waypoints/list`), else it is rejected with a message.
 
 ## Results
 
-**Final (3 runs with the moving-box prediction, `results/summary_task_a.md`):** task_a_run12–14.
-Every run DONE (A, B, C, Home reached; D skipped). 201.4 ± 1.1 s; reached-waypoint error mean
-0.080 ± 0.016 m (max 0.144 m). 0 collisions, 0 near-misses, 0 gate stops; closest approach
-0.103–0.170 m. The robot waited for the box (WAIT_DYNAMIC) 5, 2 and 0 times (3.96, 4.50 and 0 s).
-EKF final error 0.112 m on average, against 1.57 m for the wheel odometry.
+**Final (3 runs with the final moving-box rules, `results/summary_task_a.md`):** task_a_run19–21.
+Every run DONE (A, B, C, Home reached; D skipped). 226.8 ± 26.6 s; reached-waypoint error mean
+0.066 ± 0.012 m (max 0.136 m). **1, 0 and 1 collision episodes** with the moving box: in both, the
+box reached a robot that was backing off (details: design doc 08, and the report). The robot
+waited or backed off 12, 2 and 11 times (17.4 s on average). EKF final error 0.141 m on
+average, against 3.65 m for the wheel odometry. Runs 12–14 (0 collisions) used an older rule
+that was clean only by timing; they are in `results/_superseded/` with the reason.
 
 **Before the prediction** (blind box on the first track, task_a_run4–6,
 `results/summary_task_a_before_prediction.md`): 0, 1 and 6 collision episodes. Run 6 took

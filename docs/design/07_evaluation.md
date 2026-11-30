@@ -369,3 +369,27 @@ stop it from an interactive terminal with Ctrl-C.
    (rclpy, geometry_msgs, nav_msgs, sensor_msgs, std_msgs, launch, launch_ros,
    ament_index_python, python3-matplotlib).
 8. Build, pytest, then the smoke test of section 8 with fake publishers.
+
+## 12. Status overlay and README GIFs
+
+**`status_overlay`** (started by `metrics.launch.py`, so it runs in every task launch) puts
+two lines of text above the robot in RViz, on `/viz/status` (MarkerArray, TEXT_VIEW_FACING):
+the safety gate's state in its colour (green OK, orange WAIT_DYNAMIC / slow, red stops) and the
+latest mission event for `event_seconds` (8 s). The wording is in `status_text.py` (no ROS,
+tested in `test/test_status_text.py`); parameters in `config/metrics.yaml`, section
+`status_overlay`. Decisions:
+- It places the text with a TF lookup of the robot in the first of `frames` that exists (`map`,
+  else `odom`), with no waiting, so it never blocks and needs no spin thread. (The tf2_ros spin
+  thread raised an RCLError at shutdown in Humble.)
+- An empty event line is sent as a DELETE of marker 1, not as blank text: RViz crashed with an
+  Ogre "Vertex Buffer: Out of memory" on an empty TEXT_VIEW_FACING marker.
+- Frequent events (`dynamic_release`, `goal_sent`, logger start/stop) are hidden, so the line
+  shows what a viewer needs (waypoint reached/skipped, branch result, lane, hold reason).
+- Known cosmetic issue: RViz renders spaces in text markers very wide.
+
+**GIFs** (`scripts/gif/`, see its README): a launch is recorded headless on a hidden Xvfb
+display inside the distrobox (`record.sh`), so nothing from the desktop is captured. ffmpeg on
+the host grabs that display; `to_gif.sh` trims, speeds up, crops and captions. Two GIFs
+(`odometry_drift`, `coverage_fill`) are drawn with matplotlib from recorded runs
+(`data_gifs.py`), so they show measured data, not a re-simulation. RViz ignores "hide docks"
+when a saved window state exists, so the GIFs are cropped to the 3D view instead.

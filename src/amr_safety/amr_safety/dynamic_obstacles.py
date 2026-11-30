@@ -17,14 +17,28 @@ of something that is moving across it. This module adds a simple prediction:
        straight ahead at sim_speed, the obstacle keeps its velocity (a disc of radius
        obstacle_radius + margin). If the robot footprint ever touches the disc -> CONFLICT,
        the robot should not drive forward now.
-    5. EXCEPTION: if the obstacle would hit the robot even if it STOOD STILL where it is
-       (checked with the obstacle's real radius, without the margin), stopping cannot help:
-       no hold, keep going and clear the lane. The safety gate's ultrasonics still stop it
-       for anything right ahead. (The first version used "any footprint corner inside the
-       padded lane band"; with the 0.15 m margin that fired 2 cm into the band, the robot
-       drove on and the box hit its side: task_a_run11.)
+    5. CHOOSE: would the obstacle hit the robot even if it STOOD STILL (stand_radius, no
+       margin)? If not -> HOLD on a conflict, else nothing. If it would (checked with or
+       without a driving-on conflict: Nav2 may have stopped the robot), stopping cannot help;
+       compare the smallest predicted clearance (min_clearance over the horizon) of:
+         stand still | back off (reverse at backoff_speed) | drive on (sim_speed; only if
+         the robot is IN the obstacle's lane: centre within lane_half_width of its line of
+         motion)
+       and take the best (ties -> stand): drive on = no hold, clear the lane; back off =
+       BACK_OFF (the gate reverses; the rear ultrasonics still guard it); stand = HOLD.
+       stand_radius (0.20) is smaller than obstacle_radius (0.30) because the centroid lies on
+       the face the LiDAR sees: the box hardly reaches further towards the robot than that,
+       only sideways along its motion (half its length, 0.2 m).
+       History (design doc 08, "What went wrong"): "any footprint corner in the padded lane
+       band -> drive on" fired 2 cm into the margin and the box hit the robot's side
+       (task_a_run11); a 0.30 m standing-still disc reached past the real box (GIF runs);
+       "hit standing still -> drive on" drove head-on into a box about to graze the nose
+       (task_a_run15); holding let the box graze the nose of a robot that Nav2 had parked
+       7 cm into its path (task_a_run17). Only backing off helps there.
     6. RELEASE DELAY: a hold ends only after `release_delay` s without a predicted conflict
        (HoldFilter), so a turning robot's changing prediction does not toggle it every scan.
+       The back-off has its own HoldFilter with the same delay: it ends 0.5 s after the last
+       scan that asked for it (about 7 cm more reverse), instead of toggling at the boundary.
 
 Assumptions (honest limits): constant obstacle velocity over the horizon (a reversing obstacle
 is predicted late), robot drives straight (a turning robot is checked again every scan), one
@@ -54,6 +68,10 @@ class DynParams:
     min_travel: float = 0.20         # net distance from where the track was first seen
     obstacle_radius: float = 0.30    # disc that covers the obstacle (0.4 m box: 0.28)
     margin: float = 0.15             # extra clearance in the prediction
+    stand_radius: float = 0.20       # reach of the obstacle in the 'standing still' check
+    backoff_speed: float = 0.15      # reverse speed assumed for the 'back off' choice
+    lane_half_width: float = 0.45    # robot centre this close to the obstacle's line of motion
+                                     # = the robot is IN its lane (exception 5)
     sim_speed: float = 0.35          # robot speed assumed in the prediction
     horizon: float = 5.0             # seconds simulated
     sim_dt: float = 0.1
@@ -206,14 +224,19 @@ def _footprint_corners(x, y, yaw, p: DynParams):
             for fx in (p.fp_x_min, p.fp_x_max) for fy in (-p.fp_half_width, p.fp_half_width)]
 
 
-def footprint_hits_disc(x, y, yaw, cx, cy, r, p: DynParams) -> bool:
-    """Does the robot footprint at (x, y, yaw) touch the disc (cx, cy, r)?"""
+def footprint_distance(x, y, yaw, cx, cy, p: DynParams) -> float:
+    """Distance from the point (cx, cy) to the robot footprint at (x, y, yaw); 0 inside."""
     dx, dy = cx - x, cy - y
-    lx = math.cos(yaw) * dx + math.sin(yaw) * dy        # disc centre in the robot frame
+    lx = math.cos(yaw) * dx + math.sin(yaw) * dy        # point in the robot frame
     ly = -math.sin(yaw) * dx + math.cos(yaw) * dy
     qx = max(p.fp_x_min - lx, 0.0, lx - p.fp_x_max)
     qy = max(abs(ly) - p.fp_half_width, 0.0)
-    return math.hypot(qx, qy) < r
+    return math.hypot(qx, qy)
+
+
+def footprint_hits_disc(x, y, yaw, cx, cy, r, p: DynParams) -> bool:
+    """Does the robot footprint at (x, y, yaw) touch the disc (cx, cy, r)?"""
+    return footprint_distance(x, y, yaw, cx, cy, p) < r
 
 
 def conflict(x, y, yaw, tr: Track, p: DynParams, speed: Optional[float] = None,
@@ -235,17 +258,58 @@ def conflict(x, y, yaw, tr: Track, p: DynParams, speed: Optional[float] = None,
     return None
 
 
+def min_clearance(x, y, yaw, tr: Track, p: DynParams, speed: float, radius: float) -> float:
+    """Smallest gap (m) between the footprint and the obstacle disc over the horizon; < 0 = contact.
+
+    Same motion model as conflict(): robot straight at `speed`, obstacle at constant velocity.
+    """
+    n = int(round(p.horizon / p.sim_dt))
+    best = math.inf
+    for k in range(n + 1):
+        t = k * p.sim_dt
+        rx = x + speed * t * math.cos(yaw)
+        ry = y + speed * t * math.sin(yaw)
+        d = footprint_distance(rx, ry, yaw, tr.x + tr.vx * t, tr.y + tr.vy * t, p) - radius
+        best = min(best, d)
+    return best
+
+
+def in_lane(x, y, tr: Track, p: DynParams) -> bool:
+    """Is the robot centre within lane_half_width of the obstacle's line of motion?"""
+    v = tr.speed()
+    if v <= 0.0:
+        return False
+    return abs((x - tr.x) * -tr.vy / v + (y - tr.y) * tr.vx / v) < p.lane_half_width
+
+
 def hold_decision(x, y, yaw, moving: List[Track], p: DynParams):
-    """(hold, reason) for the robot at (x, y, yaw) given the moving tracks."""
+    """(hold, back_off, reason) for the robot at (x, y, yaw) given the moving tracks.
+
+    hold: do not drive forward now. back_off: also reverse slowly (see step 5).
+    """
     for tr in moving:
         t = conflict(x, y, yaw, tr, p)
-        if t is None:
-            continue
-        if conflict(x, y, yaw, tr, p, speed=0.0, radius=p.obstacle_radius) is not None:
-            continue            # it would hit us standing still too: stopping cannot help
-        return True, (f'track {tr.id} at ({tr.x:.2f}, {tr.y:.2f}) moving '
-                      f'({tr.vx:.2f}, {tr.vy:.2f}) m/s: contact in {t:.1f} s if driving on')
-    return False, 'no predicted conflict'
+        where = (f'track {tr.id} at ({tr.x:.2f}, {tr.y:.2f}) moving '
+                 f'({tr.vx:.2f}, {tr.vy:.2f}) m/s')
+        # Checked even without a driving-on conflict: Nav2 may itself have stopped the robot
+        # in the obstacle's path (task_a_run17), and then "if driving on" is not what happens.
+        stand = min_clearance(x, y, yaw, tr, p, 0.0, p.stand_radius)
+        if stand >= 0.0:
+            if t is None:
+                continue
+            return True, False, f'{where}: contact in {t:.1f} s if driving on'
+        # Standing still would be hit too: take the choice that keeps the most clearance.
+        options = {'stand': stand,
+                   'back': min_clearance(x, y, yaw, tr, p, -p.backoff_speed, p.stand_radius)}
+        if in_lane(x, y, tr, p):
+            options['go'] = min_clearance(x, y, yaw, tr, p, p.sim_speed, p.stand_radius)
+        best = max(options, key=options.get)       # ties: the first one, i.e. stand
+        if best == 'go':
+            continue                                # in its lane: drive on and clear it
+        if best == 'back':
+            return True, True, f'{where}: would reach the robot standing still, backing off'
+        return True, False, f'{where}: would reach the robot standing still, nothing better'
+    return False, False, 'no predicted conflict'
 
 
 @dataclass

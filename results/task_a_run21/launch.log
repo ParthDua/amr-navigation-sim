@@ -1,0 +1,1150 @@
+[INFO] [launch]: All log files can be found below /home/parth/.ros/log/2026-11-30-13-17-51-078551-humble.HAL-13000-267608
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [ign gazebo-1]: process started with pid [267615]
+[INFO] [robot_state_publisher-2]: process started with pid [267617]
+[INFO] [create-3]: process started with pid [267620]
+[INFO] [parameter_bridge-4]: process started with pid [267622]
+[INFO] [wheel_odometry-5]: process started with pid [267624]
+[INFO] [ultrasonic_to_range-6]: process started with pid [267626]
+[INFO] [imu_covariance-7]: process started with pid [267628]
+[INFO] [ekf_node-8]: process started with pid [267630]
+[INFO] [scan_relay-9]: process started with pid [267632]
+[INFO] [safety_gate-10]: process started with pid [267634]
+[INFO] [map_server-11]: process started with pid [267638]
+[INFO] [amcl-12]: process started with pid [267641]
+[INFO] [lifecycle_manager-13]: process started with pid [267645]
+[INFO] [controller_server-14]: process started with pid [267651]
+[INFO] [smoother_server-15]: process started with pid [267654]
+[INFO] [planner_server-16]: process started with pid [267657]
+[INFO] [behavior_server-17]: process started with pid [267662]
+[INFO] [bt_navigator-18]: process started with pid [267677]
+[INFO] [waypoint_follower-19]: process started with pid [267682]
+[INFO] [velocity_smoother-20]: process started with pid [267687]
+[INFO] [lifecycle_manager-21]: process started with pid [267692]
+[INFO] [moving_obstacle-22]: process started with pid [267701]
+[INFO] [dynamic_obstacle_monitor-23]: process started with pid [267718]
+[INFO] [waypoint_manager-24]: process started with pid [267739]
+[INFO] [task_a_demo-25]: process started with pid [267748]
+[INFO] [metrics_logger-26]: process started with pid [267763]
+[INFO] [status_overlay-27]: process started with pid [267773]
+[robot_state_publisher-2] [INFO] [1796024871.802928682] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1796024871.803304128] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1796024871.803328523] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-2] [INFO] [1796024871.803335777] [robot_state_publisher]: got segment camera_optical_frame
+[robot_state_publisher-2] [INFO] [1796024871.803341838] [robot_state_publisher]: got segment caster_link
+[robot_state_publisher-2] [INFO] [1796024871.803347649] [robot_state_publisher]: got segment imu_link
+[robot_state_publisher-2] [INFO] [1796024871.803353790] [robot_state_publisher]: got segment left_wheel
+[robot_state_publisher-2] [INFO] [1796024871.803359671] [robot_state_publisher]: got segment lidar_link
+[robot_state_publisher-2] [INFO] [1796024871.803365432] [robot_state_publisher]: got segment right_wheel
+[robot_state_publisher-2] [INFO] [1796024871.803370882] [robot_state_publisher]: got segment us_front_left_link
+[robot_state_publisher-2] [INFO] [1796024871.803376593] [robot_state_publisher]: got segment us_front_right_link
+[robot_state_publisher-2] [INFO] [1796024871.803382564] [robot_state_publisher]: got segment us_rear_left_link
+[robot_state_publisher-2] [INFO] [1796024871.803388415] [robot_state_publisher]: got segment us_rear_right_link
+[amcl-12] [INFO] [1796024871.767318718] [amcl]: 
+[amcl-12] 	amcl lifecycle node launched. 
+[amcl-12] 	Waiting on external lifecycle transitions to activate
+[amcl-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-12] [INFO] [1796024871.768001394] [amcl]: Creating
+[lifecycle_manager-13] [INFO] [1796024871.874746949] [lifecycle_manager_localization]: Creating
+[behavior_server-17] [INFO] [1796024871.890619176] [behavior_server]: 
+[behavior_server-17] 	behavior_server lifecycle node launched. 
+[behavior_server-17] 	Waiting on external lifecycle transitions to activate
+[behavior_server-17] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-16] [INFO] [1796024871.901131563] [planner_server]: 
+[planner_server-16] 	planner_server lifecycle node launched. 
+[planner_server-16] 	Waiting on external lifecycle transitions to activate
+[planner_server-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-16] [INFO] [1796024871.907685488] [planner_server]: Creating
+[smoother_server-15] [INFO] [1796024871.936895402] [smoother_server]: 
+[smoother_server-15] 	smoother_server lifecycle node launched. 
+[smoother_server-15] 	Waiting on external lifecycle transitions to activate
+[smoother_server-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-11] [INFO] [1796024871.952496456] [map_server]: 
+[map_server-11] 	map_server lifecycle node launched. 
+[map_server-11] 	Waiting on external lifecycle transitions to activate
+[map_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-11] [INFO] [1796024871.952624584] [map_server]: Creating
+[lifecycle_manager-13] [INFO] [1796024871.955101959] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[smoother_server-15] [INFO] [1796024871.955212654] [smoother_server]: Creating smoother server
+[bt_navigator-18] [INFO] [1796024871.962058240] [bt_navigator]: 
+[bt_navigator-18] 	bt_navigator lifecycle node launched. 
+[bt_navigator-18] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-18] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-18] [INFO] [1796024871.962224258] [bt_navigator]: Creating
+[lifecycle_manager-21] [INFO] [1796024871.963001910] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-21] [INFO] [1796024871.977430550] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[lifecycle_manager-13] [INFO] [1796024871.987913192] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-13] [INFO] [1796024871.988000824] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-11] [INFO] [1796024871.991623082] [map_server]: Configuring
+[map_server-11] [INFO] [1796024871.991710715] [map_io]: Loading yaml file: /home/parth/projects/AMR_NavSim_T1/install/amr_navigation/share/amr_navigation/maps/rooms.yaml
+[map_server-11] [INFO] [1796024871.992328020] [map_io]: resolution: 0.05
+[map_server-11] [INFO] [1796024871.992343949] [map_io]: origin[0]: 0
+[map_server-11] [INFO] [1796024871.992350481] [map_io]: origin[1]: -0.04
+[map_server-11] [INFO] [1796024871.992356122] [map_io]: origin[2]: 0
+[map_server-11] [INFO] [1796024871.992361822] [map_io]: free_thresh: 0.25
+[map_server-11] [INFO] [1796024871.992367172] [map_io]: occupied_thresh: 0.65
+[map_server-11] [INFO] [1796024871.992373614] [map_io]: mode: trinary
+[map_server-11] [INFO] [1796024871.992379796] [map_io]: negate: 0
+[map_server-11] [INFO] [1796024871.992629389] [map_io]: Loading image_file: /home/parth/projects/AMR_NavSim_T1/install/amr_navigation/share/amr_navigation/maps/rooms.pgm
+[waypoint_follower-19] [INFO] [1796024871.995089711] [waypoint_follower]: 
+[waypoint_follower-19] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-19] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-19] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-19] [INFO] [1796024871.999936070] [waypoint_follower]: Creating
+[map_server-11] [INFO] [1796024872.004846557] [map_io]: Read map /home/parth/projects/AMR_NavSim_T1/install/amr_navigation/share/amr_navigation/maps/rooms.pgm: 270 X 120 map @ 0.05 m/cell
+[controller_server-14] [INFO] [1796024872.025747138] [controller_server]: 
+[controller_server-14] 	controller_server lifecycle node launched. 
+[controller_server-14] 	Waiting on external lifecycle transitions to activate
+[controller_server-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-13] [INFO] [1796024872.037286207] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-12] [INFO] [1796024872.039778159] [amcl]: Configuring
+[amcl-12] [INFO] [1796024872.039939358] [amcl]: initTransforms
+[velocity_smoother-20] [INFO] [1796024872.057727186] [velocity_smoother]: 
+[velocity_smoother-20] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-20] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-20] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-16] [INFO] [1796024872.063482630] [global_costmap.global_costmap]: 
+[planner_server-16] 	global_costmap lifecycle node launched. 
+[planner_server-16] 	Waiting on external lifecycle transitions to activate
+[planner_server-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-16] [INFO] [1796024872.064256565] [global_costmap.global_costmap]: Creating Costmap
+[controller_server-14] [INFO] [1796024872.064529972] [controller_server]: Creating controller server
+[amcl-12] [INFO] [1796024872.093150410] [amcl]: initPubSub
+[amcl-12] [INFO] [1796024872.111988405] [amcl]: Subscribed to map topic.
+[lifecycle_manager-13] [INFO] [1796024872.133694681] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-11] [INFO] [1796024872.134155736] [map_server]: Activating
+[map_server-11] [INFO] [1796024872.134425486] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-12] [INFO] [1796024872.134717878] [amcl]: Received a 270 X 120 map @ 0.050 m/pix
+[controller_server-14] [INFO] [1796024872.136780884] [local_costmap.local_costmap]: 
+[controller_server-14] 	local_costmap lifecycle node launched. 
+[controller_server-14] 	Waiting on external lifecycle transitions to activate
+[controller_server-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-14] [INFO] [1796024872.140560383] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-13] [INFO] [1796024872.247292292] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-13] [INFO] [1796024872.247352243] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-12] [INFO] [1796024872.247727729] [amcl]: Activating
+[amcl-12] [INFO] [1796024872.247773574] [amcl]: initialPoseReceived
+[amcl-12] [INFO] [1796024872.247878058] [amcl]: Setting pose (0.000000): 1.000 1.000 0.000
+[amcl-12] [INFO] [1796024872.248384087] [amcl]: Creating bond (amcl) to lifecycle manager.
+[lifecycle_manager-13] [INFO] [1796024872.385103739] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-13] [INFO] [1796024872.385172246] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-13] [INFO] [1796024872.385191562] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[lifecycle_manager-21] [INFO] [1796024872.410251135] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-21] [INFO] [1796024872.410319041] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-14] [INFO] [1796024872.411270957] [controller_server]: Configuring controller interface
+[controller_server-14] [INFO] [1796024872.412708994] [controller_server]: getting goal checker plugins..
+[controller_server-14] [INFO] [1796024872.412946043] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-14] [INFO] [1796024872.412988412] [local_costmap.local_costmap]: Configuring
+[controller_server-14] [INFO] [1796024872.553886793] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-14] [INFO] [1796024872.579093661] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[scan_relay-9] [INFO] [1796024872.592949046] [scan_relay]: scan_relay up, no scheduled dropout
+[controller_server-14] [INFO] [1796024872.627625565] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-14] [INFO] [1796024872.627670258] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-14] [INFO] [1796024872.636629172] [local_costmap.local_costmap]: Subscribed to Topics: depth
+[safety_gate-10] [INFO] [1796024872.693944456] [safety_gate]: safety_gate up: stop 0.25 m, slow 0.5 m, scan timeout 0.5 s, 20.0 Hz
+[controller_server-14] [INFO] [1796024872.716431229] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-14] [INFO] [1796024872.716476072] [local_costmap.local_costmap]: Using plugin "range_layer"
+[controller_server-14] [INFO] [1796024872.716977632] [local_costmap.local_costmap]: range_layer: VARIABLE as input_sensor_type given
+[controller_server-14] [INFO] [1796024872.721977845] [local_costmap.local_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_front_left/range
+[controller_server-14] [INFO] [1796024872.728211656] [local_costmap.local_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_front_right/range
+[controller_server-14] [INFO] [1796024872.733794189] [local_costmap.local_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_rear_left/range
+[controller_server-14] [INFO] [1796024872.748624142] [local_costmap.local_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_rear_right/range
+[controller_server-14] [INFO] [1796024872.748677921] [local_costmap.local_costmap]: Initialized plugin "range_layer"
+[controller_server-14] [INFO] [1796024872.748688751] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-14] [INFO] [1796024872.755134335] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[metrics_logger-26] [INFO] [1796024872.756647631] [metrics_logger]: metrics_logger writing to /home/parth/projects/AMR_NavSim_T1/results/task_a_run21 at 10.0 Hz
+[dynamic_obstacle_monitor-23] [INFO] [1796024872.799386973] [dynamic_obstacle_monitor]: dynamic_obstacle_monitor up: horizon 5.0 s, sim speed 0.35 m/s, moving >= 0.1 m/s
+[waypoint_manager-24] [INFO] [1796024872.826695668] [waypoint_manager]: loaded ['A', 'B', 'C', 'Home'] policy=retry max_retries=2
+[controller_server-14] [INFO] [1796024872.832800480] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-14] [INFO] [1796024872.833852160] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-14] [INFO] [1796024872.834621096] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-14] [INFO] [1796024872.836560553] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-14] [INFO] [1796024872.838175819] [controller_server]: Setting transform_tolerance to 0.200000
+[controller_server-14] [INFO] [1796024872.847937883] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-14] [INFO] [1796024872.848712630] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1796024872.848873638] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-14] [INFO] [1796024872.849462781] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1796024872.849561564] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-14] [INFO] [1796024872.849692677] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1796024872.849764160] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-14] [INFO] [1796024872.850029071] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1796024872.850113157] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-14] [INFO] [1796024872.850454500] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1796024872.850530170] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-14] [INFO] [1796024872.850720533] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1796024872.850806082] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-14] [INFO] [1796024872.850970607] [controller_server]: Critic plugin initialized
+[controller_server-14] [INFO] [1796024872.850987919] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-21] [INFO] [1796024872.859389761] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-15] [INFO] [1796024872.859575806] [smoother_server]: Configuring smoother server
+[smoother_server-15] [INFO] [1796024872.866974607] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-15] [INFO] [1796024872.867436915] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-21] [INFO] [1796024872.873926059] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-16] [INFO] [1796024872.874171214] [planner_server]: Configuring
+[planner_server-16] [INFO] [1796024872.874207731] [global_costmap.global_costmap]: Configuring
+[planner_server-16] [INFO] [1796024872.881751051] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-16] [INFO] [1796024872.884817888] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-16] [INFO] [1796024872.887009483] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-16] [INFO] [1796024872.887037485] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-16] [INFO] [1796024872.887490605] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-16] [INFO] [1796024872.890482754] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-16] [INFO] [1796024872.890508331] [global_costmap.global_costmap]: Using plugin "range_layer"
+[planner_server-16] [INFO] [1796024872.891221183] [global_costmap.global_costmap]: range_layer: VARIABLE as input_sensor_type given
+[planner_server-16] [INFO] [1796024872.891954363] [global_costmap.global_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_front_left/range
+[planner_server-16] [INFO] [1796024872.892854743] [global_costmap.global_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_front_right/range
+[planner_server-16] [INFO] [1796024872.893454235] [global_costmap.global_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_rear_left/range
+[planner_server-16] [INFO] [1796024872.894003433] [global_costmap.global_costmap]: RangeSensorLayer: subscribed to topic /ultrasonic/us_rear_right/range
+[planner_server-16] [INFO] [1796024872.894024102] [global_costmap.global_costmap]: Initialized plugin "range_layer"
+[planner_server-16] [INFO] [1796024872.894030674] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-16] [INFO] [1796024872.894575244] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-16] [INFO] [1796024872.904491604] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 270 X 120 at 0.050000 m/pix
+[planner_server-16] [INFO] [1796024872.904762596] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-16] [INFO] [1796024872.904783635] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-16] [INFO] [1796024872.905221117] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-21] [INFO] [1796024872.917486754] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-17] [INFO] [1796024872.917743500] [behavior_server]: Configuring
+[behavior_server-17] [INFO] [1796024872.926751937] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-17] [INFO] [1796024872.927502308] [behavior_server]: Configuring spin
+[behavior_server-17] [INFO] [1796024872.933455459] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-17] [INFO] [1796024872.934191173] [behavior_server]: Configuring backup
+[dynamic_obstacle_monitor-23] [INFO] [1796024872.937985830] [dynamic_obstacle_monitor]: map 270 x 120: clear mask built
+[behavior_server-17] [INFO] [1796024872.939517441] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-17] [INFO] [1796024872.940206218] [behavior_server]: Configuring drive_on_heading
+[behavior_server-17] [INFO] [1796024872.945674599] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-17] [INFO] [1796024872.947018552] [behavior_server]: Configuring assisted_teleop
+[behavior_server-17] [INFO] [1796024872.953928887] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-17] [INFO] [1796024872.954545391] [behavior_server]: Configuring wait
+[lifecycle_manager-21] [INFO] [1796024872.959671267] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-18] [INFO] [1796024872.959909429] [bt_navigator]: Configuring
+[lifecycle_manager-21] [INFO] [1796024873.014775047] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-19] [INFO] [1796024873.014948259] [waypoint_follower]: Configuring
+[waypoint_follower-19] [INFO] [1796024873.025520524] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-21] [INFO] [1796024873.026061357] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-20] [INFO] [1796024873.026225712] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-21] [INFO] [1796024873.029258937] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-14] [INFO] [1796024873.029374712] [controller_server]: Activating
+[controller_server-14] [INFO] [1796024873.029408083] [local_costmap.local_costmap]: Activating
+[controller_server-14] [INFO] [1796024873.029418523] [local_costmap.local_costmap]: Checking transform
+[controller_server-14] [INFO] [1796024873.029436707] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-14] [INFO] [1796024873.529790552] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-14] [INFO] [1796024874.029538921] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-14] [INFO] [1796024874.529557344] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-14] [INFO] [1796024875.029848139] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-14] [INFO] [1796024875.529821789] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-3] [INFO] [1796024875.767142117] [ros_gz_sim]: Requesting list of world names.
+[controller_server-14] [INFO] [1796024876.029547456] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-3] [INFO] [1796024876.055039171] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-3] [INFO] [1796024876.067489325] [ros_gz_sim]: Requested creation of entity.
+[create-3] [INFO] [1796024876.067527146] [ros_gz_sim]: OK creation of entity.
+[INFO] [create-3]: process has finished cleanly [pid 267620]
+[controller_server-14] [INFO] [1796024876.529983553] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [create-28]: process started with pid [268007]
+[INFO] [parameter_bridge-29]: process started with pid [268009]
+[parameter_bridge-4] [INFO] [1796024876.768640766] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (ignition.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796024876.771234295] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/cmd_vel_safe (geometry_msgs/msg/Twist) -> /cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796024876.773761020] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/odom (ignition.msgs.Odometry) -> /odom/gz_perfect (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796024876.776326948] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/joint_states (ignition.msgs.Model) -> /joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796024876.778597968] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ground_truth/odom (ignition.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796024876.780091307] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/scan (ignition.msgs.LaserScan) -> /scan_raw (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796024876.781692596] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/imu (ignition.msgs.IMU) -> /imu/data_raw (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796024876.783229846] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/magnetometer (ignition.msgs.Magnetometer) -> /imu/mag (sensor_msgs/msg/MagneticField)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796024876.784797022] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/depth (ignition.msgs.Image) -> /camera/depth/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796024876.786261948] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/depth/points (ignition.msgs.PointCloudPacked) -> /camera/depth/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796024876.787950629] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/camera_info (ignition.msgs.CameraInfo) -> /camera/depth/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796024876.789554243] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ultrasonic/us_front_left/scan/points (ignition.msgs.PointCloudPacked) -> /ultrasonic/us_front_left/scan/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796024876.791154099] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ultrasonic/us_front_right/scan/points (ignition.msgs.PointCloudPacked) -> /ultrasonic/us_front_right/scan/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796024876.792469458] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ultrasonic/us_rear_left/scan/points (ignition.msgs.PointCloudPacked) -> /ultrasonic/us_rear_left/scan/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796024876.793790056] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ultrasonic/us_rear_right/scan/points (ignition.msgs.PointCloudPacked) -> /ultrasonic/us_rear_right/scan/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[create-28] [INFO] [1796024876.835421858] [ros_gz_sim]: Requesting list of world names.
+[controller_server-14] [INFO] [1796024877.029597002] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-28] [INFO] [1796024877.039441744] [ros_gz_sim]: Requested creation of entity.
+[create-28] [INFO] [1796024877.039507096] [ros_gz_sim]: OK creation of entity.
+[INFO] [create-28]: process has finished cleanly [pid 268007]
+[controller_server-14] [INFO] [1796024877.529552438] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-14] [INFO] [1796024878.029545601] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[ign gazebo-1] libEGL warning: egl: failed to create dri2 screen
+[ign gazebo-1] libEGL warning: egl: failed to create dri2 screen
+[parameter_bridge-29] [INFO] [1796024878.154574547] [box_bridge]: Creating ROS->GZ Bridge: [/model/moving_box/cmd_vel (geometry_msgs/msg/Twist) -> /model/moving_box/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[metrics_logger-26] [INFO] [1796024878.262907349] [metrics_logger]: spawn pose from first ground truth: x=1.000 y=1.000 yaw=0.000
+[parameter_bridge-4] [INFO] [1796024878.292018941] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[safety_gate-10] [INFO] [1796024878.292489413] [safety_gate]: [t=0.05s] safety None -> IDLE: no fresh /cmd_vel
+[parameter_bridge-29] [INFO] [1796024878.342026632] [box_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[amcl-12] [INFO] [1796024878.376206900] [amcl]: createLaserObject
+[waypoint_manager-24] [INFO] [1796024878.442752070] [waypoint_manager]: EVENT {"waypoints": ["A", "B", "C", "Home"], "policy": "retry", "event": "mission_start", "t": 0.2}
+[waypoint_manager-24] [INFO] [1796024878.443246126] [waypoint_manager]: EVENT {"name": "A", "goal": [2.25, 4.0, 1.5708], "attempt": 1, "event": "goal_sent", "t": 0.2}
+[waypoint_manager-24] [INFO] [1796024878.444340225] [waypoint_manager]: goal rejected (Nav2 not active yet?), retrying
+[controller_server-14] [INFO] [1796024878.529625288] [local_costmap.local_costmap]: start
+[controller_server-14] [INFO] [1796024878.781740564] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1796024878.890771290] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-21] [INFO] [1796024878.890839306] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-15] [INFO] [1796024878.891109217] [smoother_server]: Activating
+[smoother_server-15] [INFO] [1796024878.891148119] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1796024878.999148785] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-21] [INFO] [1796024878.999185163] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-16] [INFO] [1796024878.999438352] [planner_server]: Activating
+[planner_server-16] [INFO] [1796024878.999474119] [global_costmap.global_costmap]: Activating
+[planner_server-16] [INFO] [1796024878.999484858] [global_costmap.global_costmap]: Checking transform
+[planner_server-16] [INFO] [1796024878.999537646] [global_costmap.global_costmap]: Timed out waiting for transform from base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.720000 but the earliest data is at time 1.100000, when looking up transform from frame [base_footprint] to frame [map]
+[planner_server-16] [INFO] [1796024879.499645436] [global_costmap.global_costmap]: start
+[dynamic_obstacle_monitor-23] [INFO] [1796024879.869498734] [dynamic_obstacle_monitor]: [t=1.10s] dynamic hold OFF: no predicted conflict
+[imu_covariance-7] [INFO] [1796024880.279217329] [imu_covariance]: gyro bias (rad/s): x -0.00046 y 0.00057 z -0.00080
+[dynamic_obstacle_monitor-23] [INFO] [1796024880.369328041] [dynamic_obstacle_monitor]: debug: t 2.0 robot (1.00, 1.00) proc 0.3 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 303 unexplained 0 clusters 0 tracks []
+[waypoint_manager-24] [INFO] [1796024880.461888344] [waypoint_manager]: EVENT {"name": "A", "goal": [2.25, 4.0, 1.5708], "attempt": 1, "event": "goal_sent", "t": 2.2}
+[waypoint_manager-24] [INFO] [1796024880.463709159] [waypoint_manager]: goal rejected (Nav2 not active yet?), retrying
+[planner_server-16] [INFO] [1796024880.550807677] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-16] [INFO] [1796024880.552474948] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1796024880.659414647] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-21] [INFO] [1796024880.659465330] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-17] [INFO] [1796024880.659756871] [behavior_server]: Activating
+[behavior_server-17] [INFO] [1796024880.659782288] [behavior_server]: Activating spin
+[behavior_server-17] [INFO] [1796024880.659792828] [behavior_server]: Activating backup
+[behavior_server-17] [INFO] [1796024880.659800161] [behavior_server]: Activating drive_on_heading
+[behavior_server-17] [INFO] [1796024880.659806834] [behavior_server]: Activating assisted_teleop
+[behavior_server-17] [INFO] [1796024880.659816341] [behavior_server]: Activating wait
+[behavior_server-17] [INFO] [1796024880.659838212] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1796024880.770157665] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-21] [INFO] [1796024880.770202438] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-18] [INFO] [1796024880.770495822] [bt_navigator]: Activating
+[bt_navigator-18] [INFO] [1796024880.873382357] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1796024880.984460217] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-21] [INFO] [1796024880.984517904] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-19] [INFO] [1796024880.984943673] [waypoint_follower]: Activating
+[waypoint_follower-19] [INFO] [1796024880.984992193] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1796024881.091218791] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-21] [INFO] [1796024881.091263674] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-20] [INFO] [1796024881.091669837] [velocity_smoother]: Activating
+[velocity_smoother-20] [INFO] [1796024881.091735198] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1796024881.201071248] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-21] [INFO] [1796024881.201113917] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-21] [INFO] [1796024881.201768901] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[dynamic_obstacle_monitor-23] [INFO] [1796024881.384302453] [dynamic_obstacle_monitor]: debug: t 3.0 robot (1.00, 1.00) proc 0.4 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 303 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024882.406357929] [dynamic_obstacle_monitor]: debug: t 4.0 robot (1.00, 1.00) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 303 unexplained 0 clusters 0 tracks []
+[waypoint_manager-24] [INFO] [1796024882.698383842] [waypoint_manager]: EVENT {"name": "A", "goal": [2.25, 4.0, 1.5708], "attempt": 1, "event": "goal_sent", "t": 4.4}
+[bt_navigator-18] [INFO] [1796024882.699473702] [bt_navigator]: Begin navigating from current location (1.00, 1.00) to (2.25, 4.00)
+[controller_server-14] [INFO] [1796024882.720253739] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-14] [WARN] [1796024882.720300245] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[safety_gate-10] [INFO] [1796024882.747877711] [safety_gate]: [t=4.45s] safety IDLE -> OK: clear
+[dynamic_obstacle_monitor-23] [INFO] [1796024883.409370138] [dynamic_obstacle_monitor]: debug: t 5.0 robot (1.13, 1.02) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 302 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024883.770557019] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024884.413797862] [dynamic_obstacle_monitor]: debug: t 6.0 robot (1.50, 1.17) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 288 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024884.820516905] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024885.436954558] [dynamic_obstacle_monitor]: debug: t 7.0 robot (1.80, 1.44) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 272 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024885.820562641] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024886.439912291] [dynamic_obstacle_monitor]: debug: t 8.0 robot (2.02, 1.78) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 292 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024886.870569347] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024887.440010299] [dynamic_obstacle_monitor]: debug: t 9.0 robot (2.10, 2.16) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 346 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024887.870562649] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024888.460106847] [dynamic_obstacle_monitor]: debug: t 10.0 robot (2.14, 2.52) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024888.920685434] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024889.474213969] [dynamic_obstacle_monitor]: debug: t 11.0 robot (2.16, 2.90) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024889.970562268] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024890.471359828] [dynamic_obstacle_monitor]: debug: t 12.0 robot (2.16, 3.27) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024890.970562539] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024891.491781585] [dynamic_obstacle_monitor]: debug: t 13.0 robot (2.19, 3.60) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 348 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024892.020575581] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024892.511091775] [dynamic_obstacle_monitor]: debug: t 14.0 robot (2.21, 3.78) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 324 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024893.020609711] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1796024893.374470997] [controller_server]: Reached the goal!
+[bt_navigator-18] [INFO] [1796024893.409816465] [bt_navigator]: Goal succeeded
+[waypoint_manager-24] [INFO] [1796024893.411105162] [waypoint_manager]: EVENT {"name": "A", "goal": [2.25, 4.0, 1.5708], "outcome": "reached", "attempts": 1, "mission_time_at_result": 14.81, "event": "waypoint_result", "t": 15.007}
+[dynamic_obstacle_monitor-23] [INFO] [1796024893.511112896] [dynamic_obstacle_monitor]: debug: t 15.0 robot (2.22, 3.86) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 325 unexplained 0 clusters 0 tracks []
+[waypoint_manager-24] [INFO] [1796024893.604092951] [waypoint_manager]: EVENT {"name": "B", "goal": [6.75, 4.0, 0.0], "attempt": 1, "event": "goal_sent", "t": 15.2}
+[bt_navigator-18] [INFO] [1796024893.604873527] [bt_navigator]: Begin navigating from current location (2.22, 3.86) to (6.75, 4.00)
+[controller_server-14] [INFO] [1796024893.625671254] [controller_server]: Received a goal, begin computing control effort.
+[dynamic_obstacle_monitor-23] [INFO] [1796024894.515047211] [dynamic_obstacle_monitor]: debug: t 16.0 robot (2.22, 3.86) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 325 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024894.675934098] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024895.539299448] [dynamic_obstacle_monitor]: debug: t 17.0 robot (2.28, 3.89) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 344 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024895.725935886] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024896.543099235] [dynamic_obstacle_monitor]: debug: t 18.0 robot (2.56, 3.72) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 353 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024896.725933033] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024897.550432594] [dynamic_obstacle_monitor]: debug: t 19.0 robot (2.65, 3.33) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 358 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024897.775933369] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024898.573669183] [dynamic_obstacle_monitor]: debug: t 20.0 robot (2.60, 2.98) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024898.775976502] [controller_server]: Passing new path to controller.
+[waypoint_manager-24] [INFO] [1796024898.972987964] [waypoint_manager]: EVENT {"op": "add", "ok": true, "queue": ["C", "D", "Home"], "event": "waypoints_changed", "t": 20.5}
+[task_a_demo-25] [INFO] [1796024898.993241885] [task_a_demo]: DEMO add: success=True added D at position 1
+[task_a_demo-25] [INFO] [1796024898.994586966] [task_a_demo]: DEMO list: active=B remaining=['C', 'D', 'Home'] state=RUNNING
+[dynamic_obstacle_monitor-23] [INFO] [1796024899.584074012] [dynamic_obstacle_monitor]: debug: t 21.0 robot (2.52, 2.58) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 348 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024899.825930606] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024900.587755648] [dynamic_obstacle_monitor]: debug: t 22.0 robot (2.47, 2.20) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 295 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024900.875934242] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024901.613600042] [dynamic_obstacle_monitor]: debug: t 23.0 robot (2.46, 1.85) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 269 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024901.875938089] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024902.619236634] [dynamic_obstacle_monitor]: debug: t 24.0 robot (2.59, 1.48) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 276 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024902.925929427] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024903.620630908] [dynamic_obstacle_monitor]: debug: t 25.0 robot (2.83, 1.18) proc 0.4 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 291 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024903.925997028] [controller_server]: Passing new path to controller.
+[waypoint_manager-24] [INFO] [1796024904.016996469] [waypoint_manager]: EVENT {"op": "reorder", "ok": true, "queue": ["D", "C", "Home"], "event": "waypoints_changed", "t": 25.5}
+[task_a_demo-25] [INFO] [1796024904.019001502] [task_a_demo]: DEMO reorder: success=True new order ['D', 'C', 'Home']
+[task_a_demo-25] [INFO] [1796024904.020350249] [task_a_demo]: DEMO list: active=B remaining=['D', 'C', 'Home'] state=RUNNING
+[dynamic_obstacle_monitor-23] [INFO] [1796024904.637488604] [dynamic_obstacle_monitor]: debug: t 26.0 robot (3.15, 0.95) proc 0.4 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 303 unexplained 0 clusters 0 tracks []
+[planner_server-16] [WARN] [1796024904.936930988] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024904.936993925] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, 4.00)
+[planner_server-16] [WARN] [1796024904.937008492] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1796024904.955532920] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[safety_gate-10] [WARN] [1796024905.297834831] [safety_gate]: [t=26.75s] safety OK -> SLOW: front obstacle 0.49 m, speed x0.95
+[planner_server-16] [WARN] [1796024905.507261865] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.8692 Hz
+[controller_server-14] [INFO] [1796024905.525932742] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024905.662759984] [dynamic_obstacle_monitor]: debug: t 27.0 robot (3.46, 0.80) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 321 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024906.575934013] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024906.668437386] [dynamic_obstacle_monitor]: debug: t 28.0 robot (3.57, 0.76) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 316 unexplained 0 clusters 0 tracks []
+[safety_gate-10] [WARN] [1796024906.710430097] [safety_gate]: [t=28.15s] safety SLOW -> STOP_FRONT: front obstacle 0.24 m < stop 0.25 m
+[safety_gate-10] [INFO] [1796024906.911940286] [safety_gate]: [t=28.35s] safety STOP_FRONT -> OK: clear
+[controller_server-14] [INFO] [1796024907.625937120] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024907.675452064] [dynamic_obstacle_monitor]: debug: t 29.0 robot (3.70, 0.85) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 309 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024908.625931998] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024908.705918234] [dynamic_obstacle_monitor]: debug: t 30.0 robot (3.98, 1.08) proc 0.4 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 283 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024909.675947909] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024909.714853476] [dynamic_obstacle_monitor]: debug: t 31.0 robot (4.32, 1.25) proc 0.4 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 287 unexplained 1 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024910.675949340] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024910.718082316] [dynamic_obstacle_monitor]: debug: t 32.0 robot (4.70, 1.32) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 286 unexplained 1 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024911.725930749] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024911.743171880] [dynamic_obstacle_monitor]: debug: t 33.0 robot (5.05, 1.33) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 283 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024912.748779616] [dynamic_obstacle_monitor]: debug: t 34.0 robot (5.39, 1.36) proc 0.4 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 275 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024912.775931839] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024913.751961785] [dynamic_obstacle_monitor]: debug: t 35.0 robot (5.77, 1.37) proc 0.4 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 256 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024913.776022695] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024914.767119500] [dynamic_obstacle_monitor]: debug: t 36.0 robot (6.14, 1.49) proc 0.4 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 239 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024914.825982042] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024915.793239723] [dynamic_obstacle_monitor]: debug: t 37.0 robot (6.40, 1.72) proc 0.4 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 241 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024915.825930217] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024916.795764202] [dynamic_obstacle_monitor]: debug: t 38.0 robot (6.56, 2.05) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 329 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024916.876234057] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024917.804243495] [dynamic_obstacle_monitor]: debug: t 39.0 robot (6.64, 2.43) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024917.925935298] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024918.826902838] [dynamic_obstacle_monitor]: debug: t 40.0 robot (6.65, 2.80) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024918.925989135] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024919.831068526] [dynamic_obstacle_monitor]: debug: t 41.0 robot (6.63, 3.17) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 1 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024919.975935728] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024920.834242354] [dynamic_obstacle_monitor]: debug: t 42.0 robot (6.64, 3.55) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 355 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024920.975930321] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024921.858049660] [dynamic_obstacle_monitor]: debug: t 43.0 robot (6.67, 3.75) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 324 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024922.025936462] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024922.866013359] [dynamic_obstacle_monitor]: debug: t 44.0 robot (6.69, 3.86) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 325 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024923.025927818] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024923.868312424] [dynamic_obstacle_monitor]: debug: t 45.0 robot (6.70, 3.87) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 325 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024924.075934248] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796024924.885330854] [dynamic_obstacle_monitor]: debug: t 46.0 robot (6.70, 3.88) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 323 unexplained 1 clusters 0 tracks []
+[controller_server-14] [INFO] [1796024925.125934585] [controller_server]: Passing new path to controller.
+[controller_server-14] [INFO] [1796024925.380306012] [controller_server]: Reached the goal!
+[bt_navigator-18] [INFO] [1796024925.415091584] [bt_navigator]: Goal succeeded
+[waypoint_manager-24] [INFO] [1796024925.416017898] [waypoint_manager]: EVENT {"name": "B", "goal": [6.75, 4.0, 0.0], "outcome": "reached", "attempts": 1, "mission_time_at_result": 46.43, "event": "waypoint_result", "t": 46.626}
+[waypoint_manager-24] [INFO] [1796024925.591985833] [waypoint_manager]: EVENT {"name": "D", "goal": [6.75, -1.0, 0.0], "attempt": 1, "event": "goal_sent", "t": 46.8}
+[bt_navigator-18] [INFO] [1796024925.592626087] [bt_navigator]: Begin navigating from current location (6.70, 3.87) to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024925.593086749] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024925.593130090] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024925.593140218] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024925.593150157] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1796024925.612904426] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[dynamic_obstacle_monitor-23] [INFO] [1796024925.901673358] [dynamic_obstacle_monitor]: debug: t 47.0 robot (6.70, 3.87) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 332 unexplained 0 clusters 0 tracks []
+[planner_server-16] [WARN] [1796024926.513636455] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024926.513689654] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024926.513701465] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024926.513714490] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1796024926.532927827] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-16] [INFO] [1796024926.542908527] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[safety_gate-10] [INFO] [1796024926.897146867] [safety_gate]: [t=48.10s] safety OK -> IDLE: no fresh /cmd_vel
+[dynamic_obstacle_monitor-23] [INFO] [1796024926.905696681] [dynamic_obstacle_monitor]: debug: t 48.0 robot (6.70, 3.88) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 333 unexplained 0 clusters 0 tracks []
+[planner_server-16] [WARN] [1796024927.513529218] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024927.513604477] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024927.513617892] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024927.513634212] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1796024927.533480619] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[dynamic_obstacle_monitor-23] [INFO] [1796024927.909665561] [dynamic_obstacle_monitor]: debug: t 49.0 robot (6.70, 3.88) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 332 unexplained 0 clusters 0 tracks []
+[planner_server-16] [WARN] [1796024928.514220426] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024928.514279836] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024928.514287861] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024928.514299162] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1796024928.533458466] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1796024928.533591382] [behavior_server]: Turning 1.57 for spin behavior.
+[safety_gate-10] [INFO] [1796024928.565974773] [safety_gate]: [t=49.75s] safety IDLE -> OK: clear
+[dynamic_obstacle_monitor-23] [INFO] [1796024928.930132972] [dynamic_obstacle_monitor]: debug: t 50.0 robot (6.70, 3.88) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 325 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024929.938044417] [dynamic_obstacle_monitor]: debug: t 51.0 robot (6.70, 3.88) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 326 unexplained 0 clusters 0 tracks []
+[behavior_server-17] [INFO] [1796024930.533776817] [behavior_server]: spin completed successfully
+[planner_server-16] [WARN] [1796024930.563181414] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024930.563228071] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024930.563236135] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024930.563243619] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1796024930.582919856] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[dynamic_obstacle_monitor-23] [INFO] [1796024930.939065368] [dynamic_obstacle_monitor]: debug: t 52.0 robot (6.71, 3.90) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 326 unexplained 0 clusters 0 tracks []
+[safety_gate-10] [INFO] [1796024931.085552477] [safety_gate]: [t=52.25s] safety OK -> IDLE: no fresh /cmd_vel
+[planner_server-16] [WARN] [1796024931.513477555] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024931.513530062] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024931.513542314] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024931.513556701] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1796024931.533409042] [behavior_server]: Running wait
+[dynamic_obstacle_monitor-23] [INFO] [1796024931.959261357] [dynamic_obstacle_monitor]: debug: t 53.0 robot (6.73, 3.91) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 326 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024932.963557611] [dynamic_obstacle_monitor]: debug: t 54.0 robot (6.73, 3.91) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 326 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024933.966619422] [dynamic_obstacle_monitor]: debug: t 55.0 robot (6.73, 3.91) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 326 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024934.991590793] [dynamic_obstacle_monitor]: debug: t 56.0 robot (6.73, 3.91) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 326 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024935.993790188] [dynamic_obstacle_monitor]: debug: t 57.0 robot (6.73, 3.91) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 326 unexplained 0 clusters 0 tracks []
+[behavior_server-17] [INFO] [1796024936.633559162] [behavior_server]: wait completed successfully
+[planner_server-16] [WARN] [1796024936.663124592] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024936.663174334] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024936.663186908] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024936.663198369] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1796024936.682884775] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[dynamic_obstacle_monitor-23] [INFO] [1796024936.993656189] [dynamic_obstacle_monitor]: debug: t 58.0 robot (6.73, 3.91) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 326 unexplained 0 clusters 0 tracks []
+[planner_server-16] [WARN] [1796024937.543925784] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024937.543969935] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024937.543977229] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024937.543986416] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1796024937.563268152] [behavior_server]: Running backup
+[behavior_server-17] [INFO] [1796024937.563388104] [behavior_server]: DriveOnHeading: no acceleration or deceleration limits set
+[safety_gate-10] [INFO] [1796024937.592963320] [safety_gate]: [t=58.70s] safety IDLE -> OK: clear
+[dynamic_obstacle_monitor-23] [INFO] [1796024938.006643439] [dynamic_obstacle_monitor]: debug: t 59.0 robot (6.73, 3.90) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 326 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024939.024702382] [dynamic_obstacle_monitor]: debug: t 60.0 robot (6.75, 3.85) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 325 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024940.030356355] [dynamic_obstacle_monitor]: debug: t 61.0 robot (6.78, 3.81) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 324 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024941.033556232] [dynamic_obstacle_monitor]: debug: t 62.0 robot (6.80, 3.76) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 323 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024942.055648131] [dynamic_obstacle_monitor]: debug: t 63.0 robot (6.82, 3.71) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 332 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024943.065610420] [dynamic_obstacle_monitor]: debug: t 64.0 robot (6.84, 3.67) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 344 unexplained 0 clusters 0 tracks []
+[behavior_server-17] [INFO] [1796024943.663546227] [behavior_server]: backup completed successfully
+[planner_server-16] [WARN] [1796024943.693258462] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024943.693302213] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024943.693311521] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024943.693321609] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1796024943.712982648] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[dynamic_obstacle_monitor-23] [INFO] [1796024944.068502714] [dynamic_obstacle_monitor]: debug: t 65.0 robot (6.85, 3.63) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 347 unexplained 0 clusters 0 tracks []
+[safety_gate-10] [INFO] [1796024944.211201035] [safety_gate]: [t=65.25s] safety OK -> IDLE: no fresh /cmd_vel
+[planner_server-16] [WARN] [1796024944.513845245] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024944.513919262] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024944.513932567] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024944.513949258] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1796024944.532941909] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-16] [INFO] [1796024944.537874546] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[dynamic_obstacle_monitor-23] [INFO] [1796024945.081775745] [dynamic_obstacle_monitor]: debug: t 66.0 robot (6.85, 3.63) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 348 unexplained 9 clusters 1 tracks [(8.55, 5.75, -0.02, 0.02, 9)]
+[planner_server-16] [WARN] [1796024945.528873988] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024945.528919271] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024945.528926996] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024945.528937044] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1796024945.542916760] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[dynamic_obstacle_monitor-23] [INFO] [1796024946.103749948] [dynamic_obstacle_monitor]: debug: t 67.0 robot (6.85, 3.63) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 348 unexplained 8 clusters 2 tracks [(8.66, 5.73, 0.33, -0.03, 19), (8.37, 5.75, 0.37, -0.0, 3)]
+[planner_server-16] [WARN] [1796024946.513564906] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024946.513621231] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024946.513634154] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024946.513646818] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1796024946.534315674] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1796024946.534379412] [behavior_server]: Turning 1.57 for spin behavior.
+[safety_gate-10] [INFO] [1796024946.548800573] [safety_gate]: [t=67.55s] safety IDLE -> OK: clear
+[dynamic_obstacle_monitor-23] [INFO] [1796024947.107427281] [dynamic_obstacle_monitor]: debug: t 68.0 robot (6.85, 3.63) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 350 unexplained 11 clusters 1 tracks [(8.57, 5.73, 0.12, -0.01, 27), (8.28, 5.75, -0.16, 0.0, 7)]
+[dynamic_obstacle_monitor-23] [INFO] [1796024948.115635159] [dynamic_obstacle_monitor]: debug: t 69.0 robot (6.85, 3.62) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 357 unexplained 14 clusters 1 tracks [(8.37, 5.74, -0.31, 0.02, 37)]
+[behavior_server-17] [INFO] [1796024948.534531756] [behavior_server]: spin completed successfully
+[planner_server-16] [WARN] [1796024948.563192878] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024948.563253019] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024948.563267927] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024948.563279078] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1796024948.582906737] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[safety_gate-10] [INFO] [1796024949.077647169] [safety_gate]: [t=70.05s] safety OK -> IDLE: no fresh /cmd_vel
+[dynamic_obstacle_monitor-23] [INFO] [1796024949.136208729] [dynamic_obstacle_monitor]: debug: t 70.0 robot (6.87, 3.68) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 0 clusters 0 tracks [(8.37, 5.74, -0.31, 0.02, 37)]
+[planner_server-16] [WARN] [1796024949.513805441] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024949.513865813] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024949.513878095] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024949.513891079] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1796024949.542867973] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1796024949.543786660] [bt_navigator]: Goal failed
+[waypoint_manager-24] [WARN] [1796024949.545039165] [waypoint_manager]: D: attempt 1 failed (nav2_aborted) -> retry
+[waypoint_manager-24] [INFO] [1796024949.545715114] [waypoint_manager]: EVENT {"name": "D", "attempt": 1, "reason": "nav2_aborted", "action": "retry", "event": "waypoint_failed_attempt", "t": 70.515}
+[dynamic_obstacle_monitor-23] [INFO] [1796024950.136724009] [dynamic_obstacle_monitor]: debug: t 71.0 robot (6.86, 3.68) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024951.143466600] [dynamic_obstacle_monitor]: debug: t 72.0 robot (6.86, 3.68) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 0 clusters 0 tracks []
+[waypoint_manager-24] [INFO] [1796024951.644937862] [waypoint_manager]: EVENT {"name": "D", "goal": [6.75, -1.0, 0.0], "attempt": 2, "event": "goal_sent", "t": 72.6}
+[bt_navigator-18] [INFO] [1796024951.645673642] [bt_navigator]: Begin navigating from current location (6.86, 3.68) to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024951.646031413] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024951.646062500] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024951.646069724] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024951.646079782] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1796024951.665935869] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[dynamic_obstacle_monitor-23] [INFO] [1796024952.162952790] [dynamic_obstacle_monitor]: debug: t 73.0 robot (6.86, 3.68) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 0 clusters 0 tracks []
+[planner_server-16] [WARN] [1796024952.517092520] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024952.517137132] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024952.517146219] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024952.517155826] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1796024952.536100759] [behavior_server]: Running wait
+[dynamic_obstacle_monitor-23] [INFO] [1796024953.165875602] [dynamic_obstacle_monitor]: debug: t 74.0 robot (6.86, 3.68) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024954.166108591] [dynamic_obstacle_monitor]: debug: t 75.0 robot (6.86, 3.68) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024955.185051169] [dynamic_obstacle_monitor]: debug: t 76.0 robot (6.86, 3.68) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024956.192154801] [dynamic_obstacle_monitor]: debug: t 77.0 robot (6.86, 3.68) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024957.200462213] [dynamic_obstacle_monitor]: debug: t 78.0 robot (6.86, 3.68) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 0 clusters 0 tracks []
+[behavior_server-17] [INFO] [1796024957.636263358] [behavior_server]: wait completed successfully
+[planner_server-16] [WARN] [1796024957.666272461] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024957.666319558] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024957.666331650] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024957.666341799] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1796024957.685939039] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[dynamic_obstacle_monitor-23] [INFO] [1796024958.216925756] [dynamic_obstacle_monitor]: debug: t 79.0 robot (6.86, 3.68) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 0 clusters 0 tracks []
+[planner_server-16] [WARN] [1796024958.516670845] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024958.516729674] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024958.516741696] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024958.516751614] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1796024958.536068886] [behavior_server]: Running backup
+[safety_gate-10] [INFO] [1796024958.563621790] [safety_gate]: [t=79.45s] safety IDLE -> OK: clear
+[dynamic_obstacle_monitor-23] [INFO] [1796024959.134507734] [dynamic_obstacle_monitor]: debug: t 80.0 robot (6.88, 3.69) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 0 points 360 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024960.235779635] [dynamic_obstacle_monitor]: debug: t 81.0 robot (6.92, 3.72) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024961.243655765] [dynamic_obstacle_monitor]: debug: t 82.0 robot (6.96, 3.75) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024962.262677626] [dynamic_obstacle_monitor]: debug: t 83.0 robot (7.00, 3.78) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024963.267970059] [dynamic_obstacle_monitor]: debug: t 84.0 robot (7.04, 3.81) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024964.272396991] [dynamic_obstacle_monitor]: debug: t 85.0 robot (7.08, 3.84) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 0 clusters 0 tracks []
+[behavior_server-17] [INFO] [1796024964.736309521] [behavior_server]: backup completed successfully
+[planner_server-16] [WARN] [1796024964.766149256] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024964.766192466] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024964.766202134] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024964.766212623] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1796024964.785959289] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[safety_gate-10] [INFO] [1796024965.280812377] [safety_gate]: [t=86.10s] safety OK -> IDLE: no fresh /cmd_vel
+[dynamic_obstacle_monitor-23] [INFO] [1796024965.288405649] [dynamic_obstacle_monitor]: debug: t 86.0 robot (7.11, 3.85) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 357 unexplained 0 clusters 0 tracks []
+[planner_server-16] [WARN] [1796024965.536547446] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024965.536590616] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024965.536598280] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024965.536607878] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1796024965.555936801] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-16] [INFO] [1796024965.556268374] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[dynamic_obstacle_monitor-23] [INFO] [1796024966.197995586] [dynamic_obstacle_monitor]: debug: t 87.0 robot (7.11, 3.85) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 0 points 357 unexplained 0 clusters 0 tracks []
+[planner_server-16] [WARN] [1796024966.517102617] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024966.517150977] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024966.517158671] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024966.517167878] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1796024966.535925495] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[dynamic_obstacle_monitor-23] [INFO] [1796024967.299503169] [dynamic_obstacle_monitor]: debug: t 88.0 robot (7.11, 3.85) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 358 unexplained 0 clusters 0 tracks []
+[planner_server-16] [WARN] [1796024967.516611488] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024967.516665388] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024967.516673924] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024967.516683531] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1796024967.536170324] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1796024967.536258336] [behavior_server]: Turning 1.57 for spin behavior.
+[safety_gate-10] [INFO] [1796024967.544968650] [safety_gate]: [t=88.35s] safety IDLE -> OK: clear
+[dynamic_obstacle_monitor-23] [INFO] [1796024968.322703320] [dynamic_obstacle_monitor]: debug: t 89.0 robot (7.11, 3.86) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 358 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024969.324476566] [dynamic_obstacle_monitor]: debug: t 90.0 robot (7.11, 3.86) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 353 unexplained 0 clusters 0 tracks []
+[behavior_server-17] [INFO] [1796024969.536424146] [behavior_server]: spin completed successfully
+[planner_server-16] [WARN] [1796024969.566194904] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024969.566233775] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024969.566241139] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024969.566248342] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1796024969.586325923] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[safety_gate-10] [INFO] [1796024970.069928650] [safety_gate]: [t=90.85s] safety OK -> IDLE: no fresh /cmd_vel
+[dynamic_obstacle_monitor-23] [INFO] [1796024970.326012253] [dynamic_obstacle_monitor]: debug: t 91.0 robot (7.09, 3.81) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 350 unexplained 0 clusters 0 tracks []
+[planner_server-16] [WARN] [1796024970.517293423] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024970.517350879] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024970.517361940] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024970.517374473] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1796024970.536217092] [behavior_server]: Running wait
+[dynamic_obstacle_monitor-23] [INFO] [1796024971.338637506] [dynamic_obstacle_monitor]: debug: t 92.0 robot (7.09, 3.81) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 350 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024972.352643566] [dynamic_obstacle_monitor]: debug: t 93.0 robot (7.09, 3.81) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 349 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024973.356574998] [dynamic_obstacle_monitor]: debug: t 94.0 robot (7.09, 3.81) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 350 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024974.357672119] [dynamic_obstacle_monitor]: debug: t 95.0 robot (7.09, 3.81) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 350 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024975.382503603] [dynamic_obstacle_monitor]: debug: t 96.0 robot (7.09, 3.81) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 349 unexplained 0 clusters 0 tracks []
+[behavior_server-17] [INFO] [1796024975.636387088] [behavior_server]: wait completed successfully
+[planner_server-16] [WARN] [1796024975.666213576] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024975.666255834] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024975.666264319] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024975.666271332] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1796024975.686077002] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[dynamic_obstacle_monitor-23] [INFO] [1796024976.391423466] [dynamic_obstacle_monitor]: debug: t 97.0 robot (7.09, 3.81) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 349 unexplained 0 clusters 0 tracks []
+[planner_server-16] [WARN] [1796024976.527924910] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024976.527970194] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024976.527981505] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024976.527993998] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1796024976.546062691] [behavior_server]: Running backup
+[safety_gate-10] [INFO] [1796024976.579751736] [safety_gate]: [t=97.30s] safety IDLE -> OK: clear
+[dynamic_obstacle_monitor-23] [INFO] [1796024977.390138914] [dynamic_obstacle_monitor]: debug: t 98.0 robot (7.07, 3.84) proc 0.7 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 349 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024978.404442357] [dynamic_obstacle_monitor]: debug: t 99.0 robot (7.03, 3.87) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 350 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024979.415970459] [dynamic_obstacle_monitor]: debug: t 100.0 robot (6.99, 3.91) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 350 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024980.418981052] [dynamic_obstacle_monitor]: debug: t 101.0 robot (6.95, 3.94) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 351 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024981.427525331] [dynamic_obstacle_monitor]: debug: t 102.0 robot (6.92, 3.98) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 349 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024982.447116189] [dynamic_obstacle_monitor]: debug: t 103.0 robot (6.88, 4.01) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 349 unexplained 0 clusters 0 tracks []
+[behavior_server-17] [INFO] [1796024982.646448953] [behavior_server]: backup completed successfully
+[planner_server-16] [WARN] [1796024982.676207922] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024982.676249188] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024982.676256952] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024982.676264086] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1796024982.695954244] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[safety_gate-10] [INFO] [1796024983.195581931] [safety_gate]: [t=103.85s] safety OK -> IDLE: no fresh /cmd_vel
+[dynamic_obstacle_monitor-23] [INFO] [1796024983.455687733] [dynamic_obstacle_monitor]: debug: t 104.0 robot (6.87, 4.03) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 349 unexplained 0 clusters 0 tracks []
+[planner_server-16] [WARN] [1796024983.516601845] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024983.516645475] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024983.516653179] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024983.516662447] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1796024983.545802532] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1796024983.545954102] [bt_navigator]: Goal failed
+[waypoint_manager-24] [WARN] [1796024983.547434353] [waypoint_manager]: D: attempt 2 failed (nav2_aborted) -> retry
+[waypoint_manager-24] [INFO] [1796024983.548192973] [waypoint_manager]: EVENT {"name": "D", "attempt": 2, "reason": "nav2_aborted", "action": "retry", "event": "waypoint_failed_attempt", "t": 104.199}
+[dynamic_obstacle_monitor-23] [INFO] [1796024984.462179453] [dynamic_obstacle_monitor]: debug: t 105.0 robot (6.87, 4.03) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 348 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024985.480584539] [dynamic_obstacle_monitor]: debug: t 106.0 robot (6.87, 4.03) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 348 unexplained 0 clusters 0 tracks []
+[waypoint_manager-24] [INFO] [1796024985.574933650] [waypoint_manager]: EVENT {"name": "D", "goal": [6.75, -1.0, 0.0], "attempt": 3, "event": "goal_sent", "t": 106.2}
+[bt_navigator-18] [INFO] [1796024985.575547993] [bt_navigator]: Begin navigating from current location (6.87, 4.03) to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024985.575930810] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024985.575980672] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024985.575993786] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024985.576005077] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1796024985.595809852] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[dynamic_obstacle_monitor-23] [INFO] [1796024986.490003417] [dynamic_obstacle_monitor]: debug: t 107.0 robot (6.87, 4.03) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 349 unexplained 0 clusters 0 tracks []
+[planner_server-16] [WARN] [1796024986.526502125] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024986.526559360] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024986.526571914] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024986.526585549] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1796024986.545832173] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-16] [INFO] [1796024986.546129341] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[dynamic_obstacle_monitor-23] [INFO] [1796024987.492501488] [dynamic_obstacle_monitor]: debug: t 108.0 robot (6.87, 4.03) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 348 unexplained 0 clusters 0 tracks []
+[planner_server-16] [WARN] [1796024987.536648005] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024987.536727913] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024987.536740496] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024987.536753860] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1796024987.555803931] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1796024988.516391846] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024988.516442118] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024988.516453219] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024988.516465171] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[dynamic_obstacle_monitor-23] [INFO] [1796024988.516540720] [dynamic_obstacle_monitor]: debug: t 109.0 robot (6.87, 4.03) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 349 unexplained 0 clusters 0 tracks []
+[behavior_server-17] [INFO] [1796024988.536012137] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1796024988.536112362] [behavior_server]: Turning 1.57 for spin behavior.
+[safety_gate-10] [INFO] [1796024988.558839836] [safety_gate]: [t=109.15s] safety IDLE -> OK: clear
+[dynamic_obstacle_monitor-23] [INFO] [1796024989.525791770] [dynamic_obstacle_monitor]: debug: t 110.0 robot (6.86, 4.03) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 331 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024990.528206512] [dynamic_obstacle_monitor]: debug: t 111.0 robot (6.87, 4.04) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 327 unexplained 0 clusters 0 tracks []
+[behavior_server-17] [INFO] [1796024990.536388517] [behavior_server]: spin completed successfully
+[planner_server-16] [WARN] [1796024990.566039783] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024990.566081239] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024990.566088563] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024990.566096016] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1796024990.585785733] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[safety_gate-10] [INFO] [1796024991.074886348] [safety_gate]: [t=111.65s] safety OK -> IDLE: no fresh /cmd_vel
+[planner_server-16] [WARN] [1796024991.516923889] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024991.516973230] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024991.516984501] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024991.516997335] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1796024991.536057759] [behavior_server]: Running wait
+[dynamic_obstacle_monitor-23] [INFO] [1796024991.541547948] [dynamic_obstacle_monitor]: debug: t 112.0 robot (6.90, 4.05) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 327 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024992.550551146] [dynamic_obstacle_monitor]: debug: t 113.0 robot (6.90, 4.03) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 327 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024993.551440911] [dynamic_obstacle_monitor]: debug: t 114.0 robot (6.90, 4.03) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 327 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024994.560442838] [dynamic_obstacle_monitor]: debug: t 115.0 robot (6.90, 4.03) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 327 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024995.589624445] [dynamic_obstacle_monitor]: debug: t 116.0 robot (6.90, 4.03) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 327 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024996.594385050] [dynamic_obstacle_monitor]: debug: t 117.0 robot (6.90, 4.03) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 327 unexplained 0 clusters 0 tracks []
+[behavior_server-17] [INFO] [1796024996.636230427] [behavior_server]: wait completed successfully
+[planner_server-16] [WARN] [1796024996.666234151] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024996.666273303] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024996.666280817] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024996.666287600] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1796024996.686233992] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-16] [WARN] [1796024997.537006054] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796024997.537047300] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796024997.537054523] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796024997.537063420] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1796024997.556025095] [behavior_server]: Running backup
+[safety_gate-10] [INFO] [1796024997.588690897] [safety_gate]: [t=118.10s] safety IDLE -> OK: clear
+[dynamic_obstacle_monitor-23] [INFO] [1796024997.597521706] [dynamic_obstacle_monitor]: debug: t 118.0 robot (6.90, 4.03) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 327 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024998.615489535] [dynamic_obstacle_monitor]: debug: t 119.0 robot (6.88, 3.99) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 327 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796024999.623043683] [dynamic_obstacle_monitor]: debug: t 120.0 robot (6.85, 3.95) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 326 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796025000.627583368] [dynamic_obstacle_monitor]: debug: t 121.0 robot (6.82, 3.91) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 325 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796025001.655973479] [dynamic_obstacle_monitor]: debug: t 122.0 robot (6.80, 3.87) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 325 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796025002.661569878] [dynamic_obstacle_monitor]: debug: t 123.0 robot (6.77, 3.82) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 324 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796025003.665888719] [dynamic_obstacle_monitor]: debug: t 124.0 robot (6.74, 3.78) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 324 unexplained 0 clusters 0 tracks []
+[behavior_server-17] [INFO] [1796025003.756627004] [behavior_server]: backup completed successfully
+[planner_server-16] [WARN] [1796025003.786181647] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796025003.786230417] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796025003.786241748] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796025003.786252758] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1796025003.805804054] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[safety_gate-10] [INFO] [1796025004.267644639] [safety_gate]: [t=124.70s] safety OK -> IDLE: no fresh /cmd_vel
+[planner_server-16] [WARN] [1796025004.516469193] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796025004.516524365] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796025004.516534343] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796025004.516546115] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1796025004.535811793] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-16] [INFO] [1796025004.540485802] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[dynamic_obstacle_monitor-23] [INFO] [1796025004.682407317] [dynamic_obstacle_monitor]: debug: t 125.0 robot (6.74, 3.77) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 326 unexplained 0 clusters 0 tracks []
+[planner_server-16] [WARN] [1796025005.531917394] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796025005.532113286] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796025005.532128133] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796025005.532143922] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1796025005.545756434] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[dynamic_obstacle_monitor-23] [INFO] [1796025005.698077217] [dynamic_obstacle_monitor]: debug: t 126.0 robot (6.73, 3.79) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 326 unexplained 0 clusters 0 tracks []
+[planner_server-16] [WARN] [1796025006.536697392] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796025006.536750881] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796025006.536762522] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796025006.536775166] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [INFO] [1796025006.556194494] [behavior_server]: Running spin
+[behavior_server-17] [INFO] [1796025006.556280914] [behavior_server]: Turning 1.57 for spin behavior.
+[safety_gate-10] [INFO] [1796025006.590545647] [safety_gate]: [t=127.00s] safety IDLE -> OK: clear
+[dynamic_obstacle_monitor-23] [INFO] [1796025006.698754420] [dynamic_obstacle_monitor]: debug: t 127.0 robot (6.73, 3.79) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 326 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796025007.702695059] [dynamic_obstacle_monitor]: debug: t 128.0 robot (6.73, 3.79) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 324 unexplained 0 clusters 0 tracks []
+[behavior_server-17] [INFO] [1796025008.556437577] [behavior_server]: spin completed successfully
+[planner_server-16] [WARN] [1796025008.586340834] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796025008.586403178] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796025008.586415501] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796025008.586427113] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-16] [INFO] [1796025008.605785236] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[dynamic_obstacle_monitor-23] [INFO] [1796025008.726168204] [dynamic_obstacle_monitor]: debug: t 129.0 robot (6.72, 3.79) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 344 unexplained 0 clusters 0 tracks []
+[safety_gate-10] [INFO] [1796025009.072498289] [safety_gate]: [t=129.45s] safety OK -> IDLE: no fresh /cmd_vel
+[planner_server-16] [WARN] [1796025009.516869995] [planner_server]: The goal sent to the planner is off the global costmap. Planning will always fail to this goal.
+[planner_server-16] [WARN] [1796025009.516922221] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-16] [WARN] [1796025009.516930116] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (6.75, -1.00)
+[planner_server-16] [WARN] [1796025009.516940635] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1796025009.545670457] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1796025009.545784758] [bt_navigator]: Goal failed
+[waypoint_manager-24] [WARN] [1796025009.546900094] [waypoint_manager]: D: attempt 3 failed (nav2_aborted) -> skip
+[waypoint_manager-24] [INFO] [1796025009.547525367] [waypoint_manager]: EVENT {"name": "D", "attempt": 3, "reason": "nav2_aborted", "action": "skip", "event": "waypoint_failed_attempt", "t": 129.923}
+[waypoint_manager-24] [INFO] [1796025009.548156110] [waypoint_manager]: EVENT {"name": "D", "goal": [6.75, -1.0, 0.0], "outcome": "skipped", "attempts": 3, "mission_time_at_result": 129.72, "reason": "nav2_aborted", "event": "waypoint_result", "t": 129.923}
+[waypoint_manager-24] [INFO] [1796025009.624605937] [waypoint_manager]: EVENT {"name": "C", "goal": [11.25, 4.0, 3.1416], "attempt": 1, "event": "goal_sent", "t": 130.0}
+[bt_navigator-18] [INFO] [1796025009.625133981] [bt_navigator]: Begin navigating from current location (6.67, 3.79) to (11.25, 4.00)
+[controller_server-14] [INFO] [1796025009.645670626] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [INFO] [1796025009.723589943] [safety_gate]: [t=130.10s] safety IDLE -> OK: clear
+[dynamic_obstacle_monitor-23] [INFO] [1796025009.732392332] [dynamic_obstacle_monitor]: debug: t 130.0 robot (6.67, 3.79) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 346 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025010.695918498] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025010.731413821] [dynamic_obstacle_monitor]: debug: t 131.0 robot (6.66, 3.78) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 351 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025011.745919569] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025011.746735794] [dynamic_obstacle_monitor]: debug: t 132.0 robot (6.49, 3.61) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 357 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025012.745954608] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025012.760007546] [dynamic_obstacle_monitor]: debug: t 133.0 robot (6.46, 3.25) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796025013.766682477] [dynamic_obstacle_monitor]: debug: t 134.0 robot (6.53, 2.87) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 358 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025013.795966634] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025014.775675812] [dynamic_obstacle_monitor]: debug: t 135.0 robot (6.63, 2.51) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 328 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025014.795920002] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025015.802131279] [dynamic_obstacle_monitor]: debug: t 136.0 robot (6.77, 2.13) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 242 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025015.845932814] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025016.811118844] [dynamic_obstacle_monitor]: debug: t 137.0 robot (6.93, 1.79) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 243 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025016.845927359] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025017.815236374] [dynamic_obstacle_monitor]: debug: t 138.0 robot (7.16, 1.53) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 264 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025017.895923306] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025018.836695151] [dynamic_obstacle_monitor]: debug: t 139.0 robot (7.56, 1.38) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 285 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025018.945922535] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025019.844996305] [dynamic_obstacle_monitor]: debug: t 140.0 robot (7.98, 1.34) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 290 unexplained 2 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025019.945931670] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025020.850310086] [dynamic_obstacle_monitor]: debug: t 141.0 robot (8.39, 1.34) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 290 unexplained 11 clusters 2 tracks [(11.92, 0.3, 0.46, 0.24, 2), (11.4, 0.28, 0.0, 0.0, 1)]
+[controller_server-14] [INFO] [1796025020.995919265] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025021.869552180] [dynamic_obstacle_monitor]: debug: t 142.0 robot (8.79, 1.31) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 288 unexplained 1 clusters 0 tracks [(12.43, 0.33, 0.72, 0.06, 8), (11.65, 0.29, 0.39, 0.01, 6)]
+[controller_server-14] [INFO] [1796025021.995968026] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025022.886586166] [dynamic_obstacle_monitor]: debug: t 143.0 robot (9.16, 1.32) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 294 unexplained 8 clusters 1 tracks [(12.69, 3.12, 0.28, 0.31, 6)]
+[controller_server-14] [INFO] [1796025023.045923047] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025023.898458682] [dynamic_obstacle_monitor]: debug: t 144.0 robot (9.49, 1.33) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 318 unexplained 10 clusters 1 tracks [(12.39, 3.09, -0.44, -0.0, 16)]
+[controller_server-14] [INFO] [1796025024.096198988] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025024.917263295] [dynamic_obstacle_monitor]: debug: t 145.0 robot (9.85, 1.34) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 312 unexplained 12 clusters 1 tracks [(12.09, 3.04, -0.31, -0.09, 26)]
+[controller_server-14] [INFO] [1796025025.095919459] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025025.936695367] [dynamic_obstacle_monitor]: debug: t 146.0 robot (10.19, 1.34) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 295 unexplained 25 clusters 2 tracks [(11.77, 2.97, -0.32, -0.07, 36), (13.27, 3.7, -0.04, 0.44, 8)]
+[controller_server-14] [INFO] [1796025026.145920783] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025026.937995006] [dynamic_obstacle_monitor]: debug: t 147.0 robot (10.53, 1.41) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 282 unexplained 65 clusters 5 tracks [(11.49, 2.9, -0.26, -0.05, 46), (13.27, 3.93, -0.04, 0.91, 11), (13.26, 3.81, -0.02, 0.21, 9), (11.78, 2.04, -0.02, -0.03, 6), (13.27, 1.42, -0.03, 0.85, 5), (13.27, 1.71, 0.0, 0.0, 1), (13.28, 0.86, 0.0, 0.0, 1)]
+[controller_server-14] [INFO] [1796025027.146312047] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025027.741830752] [dynamic_obstacle_monitor]: [t=147.80s] dynamic hold ON: track 4 at (11.29, 2.83) moving (-0.25, -0.10) m/s: contact in 1.1 s if driving on
+[safety_gate-10] [WARN] [1796025027.786909531] [safety_gate]: [t=147.95s] safety OK -> WAIT_DYNAMIC: moving obstacle predicted across the path
+[dynamic_obstacle_monitor-23] [INFO] [1796025027.944788053] [dynamic_obstacle_monitor]: debug: t 148.0 robot (10.83, 1.62) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 286 unexplained 95 clusters 5 tracks [(11.23, 2.83, -0.32, -0.04, 56), (13.24, 2.81, -0.01, -1.14, 14), (11.74, 2.02, -0.11, 0.02, 16), (13.23, 1.06, -0.11, -0.67, 15), (13.28, 0.86, 0.0, 0.0, 1), (13.25, 3.98, -0.09, 0.28, 7), (13.28, 4.73, 0.07, 2.62, 2), (13.28, 4.52, 0.0, 0.0, 1)]
+[controller_server-14] [INFO] [1796025028.196032234] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025028.969983574] [dynamic_obstacle_monitor]: debug: t 149.0 robot (10.88, 1.64) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 289 unexplained 86 clusters 5 tracks [(10.94, 2.81, -0.16, -0.07, 66), (13.25, 2.8, 0.02, -0.08, 18), (11.75, 1.99, 0.08, -0.09, 26), (13.23, 1.07, 0.1, 0.07, 25), (13.28, 3.45, 0.16, -0.58, 17), (13.24, 2.55, -0.0, -0.15, 2), (13.29, 4.18, 0.0, 0.0, 1)]
+[controller_server-14] [INFO] [1796025029.245923265] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025029.974657012] [dynamic_obstacle_monitor]: debug: t 150.0 robot (10.88, 1.64) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 291 unexplained 94 clusters 4 tracks [(10.65, 2.81, -0.3, 0.01, 76), (11.75, 2.0, -0.0, -0.01, 36), (13.24, 1.06, -0.0, -0.28, 35), (13.28, 3.99, -0.0, 0.37, 27), (13.29, 4.95, 0.0, 1.23, 3), (13.25, 2.75, 0.0, 0.0, 1), (13.23, 0.42, 0.0, 0.0, 1)]
+[controller_server-14] [INFO] [1796025030.245920812] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025030.978555888] [dynamic_obstacle_monitor]: debug: t 151.0 robot (10.93, 1.63) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 280 unexplained 50 clusters 4 tracks [(10.45, 2.87, -0.22, 0.07, 86), (11.78, 2.0, -0.01, 0.01, 43), (13.28, 1.29, 0.02, 0.34, 45), (13.28, 3.99, -0.0, 0.37, 27), (13.28, 0.81, 0.02, 0.18, 3), (13.29, 1.71, -0.01, 0.3, 4)]
+[dynamic_obstacle_monitor-23] [INFO] [1796025031.077878926] [dynamic_obstacle_monitor]: [t=151.10s] dynamic hold OFF: no predicted conflict
+[safety_gate-10] [INFO] [1796025031.123287342] [safety_gate]: [t=151.25s] safety WAIT_DYNAMIC -> OK: clear
+[controller_server-14] [INFO] [1796025031.295927037] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025031.998896423] [dynamic_obstacle_monitor]: debug: t 152.0 robot (10.99, 1.84) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 304 unexplained 49 clusters 3 tracks [(10.22, 2.91, -0.21, 0.04, 96), (11.79, 1.96, -0.01, -0.06, 48), (13.29, 1.63, 0.0, 0.43, 51), (13.28, 1.18, -0.0, -0.22, 10), (13.29, 1.69, 0.0, 0.01, 7), (13.28, 0.94, -0.0, 0.03, 6)]
+[controller_server-14] [INFO] [1796025032.295921146] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025033.006398958] [dynamic_obstacle_monitor]: debug: t 153.0 robot (11.13, 2.16) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 343 unexplained 20 clusters 1 tracks [(9.95, 2.96, -0.25, 0.06, 106), (11.79, 1.98, -0.01, 0.0, 52), (13.28, 0.87, -0.0, -0.17, 18), (13.28, 0.73, -0.0, -0.25, 7)]
+[controller_server-14] [INFO] [1796025033.345924980] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025034.006281549] [dynamic_obstacle_monitor]: debug: t 154.0 robot (11.18, 2.38) proc 0.7 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 358 unexplained 67 clusters 3 tracks [(9.67, 2.95, -0.24, 0.03, 116), (11.79, 2.02, -0.01, 0.06, 58), (13.28, 2.28, -0.02, -0.01, 4), (13.28, 2.75, -0.01, -0.04, 4), (13.27, 4.23, -0.0, 0.25, 7)]
+[controller_server-14] [INFO] [1796025034.345922675] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025034.515507874] [dynamic_obstacle_monitor]: [t=154.50s] back off ON: track 4 at (9.78, 2.97) moving (0.28, 0.04) m/s: would reach the robot standing still, backing off
+[dynamic_obstacle_monitor-23] [INFO] [1796025034.516062696] [dynamic_obstacle_monitor]: [t=154.50s] dynamic hold ON: track 4 at (9.78, 2.97) moving (0.28, 0.04) m/s: would reach the robot standing still, backing off
+[safety_gate-10] [WARN] [1796025034.559283114] [safety_gate]: [t=154.65s] safety OK -> WAIT_BACKOFF: moving obstacle would reach the robot standing still: backing off
+[dynamic_obstacle_monitor-23] [INFO] [1796025035.033263151] [dynamic_obstacle_monitor]: debug: t 155.0 robot (11.23, 2.67) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 23 clusters 2 tracks [(9.93, 2.98, 0.3, 0.01, 126), (11.8, 1.98, 0.0, -0.02, 61), (13.29, 2.28, -0.0, -0.01, 5), (13.28, 2.77, -0.0, 0.06, 6), (13.27, 4.2, -0.02, 0.07, 9)]
+[controller_server-14] [INFO] [1796025035.395920542] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025035.433363333] [dynamic_obstacle_monitor]: [t=155.40s] back off OFF: no predicted conflict
+[dynamic_obstacle_monitor-23] [INFO] [1796025035.433742632] [dynamic_obstacle_monitor]: [t=155.40s] dynamic hold OFF: no predicted conflict
+[safety_gate-10] [INFO] [1796025035.475234353] [safety_gate]: [t=155.55s] safety WAIT_BACKOFF -> OK: clear
+[dynamic_obstacle_monitor-23] [INFO] [1796025035.740140856] [dynamic_obstacle_monitor]: [t=155.70s] back off ON: track 4 at (10.15, 2.99) moving (0.31, 0.02) m/s: would reach the robot standing still, backing off
+[dynamic_obstacle_monitor-23] [INFO] [1796025035.740579464] [dynamic_obstacle_monitor]: [t=155.70s] dynamic hold ON: track 4 at (10.15, 2.99) moving (0.31, 0.02) m/s: would reach the robot standing still, backing off
+[safety_gate-10] [WARN] [1796025035.781177939] [safety_gate]: [t=155.85s] safety OK -> WAIT_BACKOFF: moving obstacle would reach the robot standing still: backing off
+[dynamic_obstacle_monitor-23] [INFO] [1796025036.036461060] [dynamic_obstacle_monitor]: debug: t 156.0 robot (11.24, 2.63) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 22 clusters 1 tracks [(10.24, 2.99, 0.31, 0.01, 136), (11.79, 1.98, -0.0, -0.02, 62), (13.29, 2.28, -0.0, -0.01, 5), (13.29, 2.75, 0.01, 0.02, 7), (13.29, 3.21, 0.0, 0.0, 1)]
+[dynamic_obstacle_monitor-23] [INFO] [1796025036.343020094] [dynamic_obstacle_monitor]: [t=156.30s] back off OFF: no predicted conflict
+[dynamic_obstacle_monitor-23] [INFO] [1796025036.343535173] [dynamic_obstacle_monitor]: [t=156.30s] dynamic hold OFF: no predicted conflict
+[safety_gate-10] [INFO] [1796025036.382403248] [safety_gate]: [t=156.45s] safety WAIT_BACKOFF -> OK: clear
+[dynamic_obstacle_monitor-23] [INFO] [1796025036.441689900] [dynamic_obstacle_monitor]: [t=156.40s] back off ON: track 4 at (10.36, 2.99) moving (0.29, 0.01) m/s: would reach the robot standing still, backing off
+[dynamic_obstacle_monitor-23] [INFO] [1796025036.442140109] [dynamic_obstacle_monitor]: [t=156.40s] dynamic hold ON: track 4 at (10.36, 2.99) moving (0.29, 0.01) m/s: would reach the robot standing still, backing off
+[controller_server-14] [INFO] [1796025036.445921085] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1796025036.482429774] [safety_gate]: [t=156.55s] safety OK -> WAIT_BACKOFF: moving obstacle would reach the robot standing still: backing off
+[dynamic_obstacle_monitor-23] [INFO] [1796025037.040374705] [dynamic_obstacle_monitor]: debug: t 157.0 robot (11.23, 2.50) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 29 clusters 1 tracks [(10.54, 2.97, 0.31, -0.01, 146)]
+[controller_server-14] [INFO] [1796025037.445921859] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025038.058599108] [dynamic_obstacle_monitor]: debug: t 158.0 robot (11.22, 2.35) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 358 unexplained 44 clusters 1 tracks [(10.8, 2.91, 0.24, -0.08, 156)]
+[controller_server-14] [INFO] [1796025038.495921997] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025039.079055848] [dynamic_obstacle_monitor]: debug: t 159.0 robot (11.21, 2.20) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 353 unexplained 49 clusters 1 tracks [(11.0, 2.8, 0.18, -0.1, 166)]
+[controller_server-14] [INFO] [1796025039.495919666] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025040.086268017] [dynamic_obstacle_monitor]: debug: t 160.0 robot (11.17, 2.05) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 333 unexplained 68 clusters 4 tracks [(11.24, 2.78, 0.27, -0.02, 176), (13.22, 0.6, -0.17, -0.33, 5), (11.79, 1.96, 0.02, -0.0, 4), (13.29, 2.29, -0.01, -0.34, 2)]
+[dynamic_obstacle_monitor-23] [INFO] [1796025040.286299876] [dynamic_obstacle_monitor]: [t=160.20s] back off OFF: track 4 at (11.29, 2.77) moving (0.26, -0.02) m/s: contact in 0.0 s if driving on
+[safety_gate-10] [WARN] [1796025040.329641835] [safety_gate]: [t=160.35s] safety WAIT_BACKOFF -> WAIT_DYNAMIC: moving obstacle predicted across the path
+[controller_server-14] [INFO] [1796025040.545936181] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025041.094371884] [dynamic_obstacle_monitor]: debug: t 161.0 robot (11.17, 1.99) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 336 unexplained 64 clusters 4 tracks [(11.49, 2.79, 0.2, 0.05, 186), (13.22, 0.7, -0.0, 0.05, 15), (11.78, 1.95, 0.01, 0.0, 14), (13.29, 2.27, -0.01, -0.08, 6)]
+[controller_server-14] [INFO] [1796025041.595920177] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025042.115436461] [dynamic_obstacle_monitor]: debug: t 162.0 robot (11.18, 2.01) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 332 unexplained 56 clusters 3 tracks [(11.74, 2.87, 0.25, 0.07, 196), (13.24, 0.77, 0.02, -0.04, 25), (11.79, 2.0, -0.01, 0.2, 24), (13.29, 2.27, -0.01, -0.08, 6), (13.22, 0.44, 0.0, 0.0, 1)]
+[dynamic_obstacle_monitor-23] [INFO] [1796025042.416886708] [dynamic_obstacle_monitor]: [t=162.30s] dynamic hold OFF: no predicted conflict
+[safety_gate-10] [INFO] [1796025042.461331473] [safety_gate]: [t=162.45s] safety WAIT_DYNAMIC -> OK: clear
+[controller_server-14] [INFO] [1796025042.595917253] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025043.124800974] [dynamic_obstacle_monitor]: debug: t 163.0 robot (11.16, 2.15) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 343 unexplained 34 clusters 2 tracks [(12.02, 2.91, 0.24, 0.04, 206), (13.26, 0.84, -0.01, -0.16, 35), (11.78, 1.96, -0.02, -0.01, 26), (13.24, 0.43, 0.02, 0.0, 3)]
+[controller_server-14] [INFO] [1796025043.645924711] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025044.129120541] [dynamic_obstacle_monitor]: debug: t 164.0 robot (11.09, 2.39) proc 0.7 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 358 unexplained 22 clusters 1 tracks [(12.28, 2.95, 0.26, 0.03, 216), (13.26, 0.75, 0.02, -0.06, 40), (13.24, 0.4, 0.02, 0.03, 7)]
+[controller_server-14] [INFO] [1796025044.695923225] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025045.154766896] [dynamic_obstacle_monitor]: debug: t 165.0 robot (11.03, 2.60) proc 0.7 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 14 clusters 1 tracks [(12.56, 2.96, 0.29, 0.02, 226), (13.24, 0.41, 0.01, 0.03, 8)]
+[controller_server-14] [INFO] [1796025045.695929857] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025046.170606284] [dynamic_obstacle_monitor]: debug: t 166.0 robot (11.00, 2.86) proc 0.7 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 18 clusters 1 tracks [(12.31, 2.97, -0.3, 0.03, 236)]
+[controller_server-14] [INFO] [1796025046.746450081] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025047.178457939] [dynamic_obstacle_monitor]: debug: t 167.0 robot (11.02, 3.26) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 22 clusters 1 tracks [(12.05, 3.02, -0.3, 0.05, 246)]
+[controller_server-14] [INFO] [1796025047.745923346] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025048.190249007] [dynamic_obstacle_monitor]: debug: t 168.0 robot (11.10, 3.58) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 355 unexplained 27 clusters 1 tracks [(11.85, 3.08, -0.22, 0.06, 256)]
+[controller_server-14] [INFO] [1796025048.745919673] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025049.209682387] [dynamic_obstacle_monitor]: debug: t 169.0 robot (11.15, 3.77) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 331 unexplained 25 clusters 1 tracks [(11.6, 3.12, -0.27, 0.02, 266)]
+[controller_server-14] [INFO] [1796025049.795927820] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025050.212054384] [dynamic_obstacle_monitor]: debug: t 170.0 robot (11.19, 3.87) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 347 unexplained 23 clusters 1 tracks [(11.35, 3.15, -0.26, 0.02, 276)]
+[controller_server-14] [INFO] [1796025050.795920366] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025051.221040070] [dynamic_obstacle_monitor]: debug: t 171.0 robot (11.20, 3.88) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 348 unexplained 23 clusters 1 tracks [(11.29, 3.14, 0.09, -0.02, 283), (11.04, 3.14, -0.12, -0.01, 6)]
+[controller_server-14] [INFO] [1796025051.845924007] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025052.239042588] [dynamic_obstacle_monitor]: debug: t 172.0 robot (11.22, 3.88) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 336 unexplained 25 clusters 1 tracks [(10.78, 3.14, -0.22, 0.02, 16)]
+[controller_server-14] [INFO] [1796025052.895922322] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025053.241924281] [dynamic_obstacle_monitor]: debug: t 173.0 robot (11.23, 3.88) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 339 unexplained 27 clusters 1 tracks [(10.56, 3.08, -0.23, -0.06, 26)]
+[controller_server-14] [INFO] [1796025053.449537458] [controller_server]: Reached the goal!
+[bt_navigator-18] [INFO] [1796025053.485339042] [bt_navigator]: Goal succeeded
+[waypoint_manager-24] [INFO] [1796025053.486752124] [waypoint_manager]: EVENT {"name": "C", "goal": [11.25, 4.0, 3.1416], "outcome": "reached", "attempts": 1, "mission_time_at_result": 173.15, "event": "waypoint_result", "t": 173.35}
+[waypoint_manager-24] [INFO] [1796025053.536698986] [waypoint_manager]: EVENT {"name": "Home", "goal": [1.0, 1.0, 0.0], "attempt": 1, "event": "goal_sent", "t": 173.4}
+[bt_navigator-18] [INFO] [1796025053.537325660] [bt_navigator]: Begin navigating from current location (11.23, 3.87) to (1.00, 1.00)
+[controller_server-14] [INFO] [1796025053.558015287] [controller_server]: Received a goal, begin computing control effort.
+[dynamic_obstacle_monitor-23] [INFO] [1796025054.242593260] [dynamic_obstacle_monitor]: debug: t 174.0 robot (11.22, 3.87) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 349 unexplained 25 clusters 1 tracks [(10.3, 3.04, -0.28, 0.0, 36)]
+[dynamic_obstacle_monitor-23] [INFO] [1796025054.445203524] [dynamic_obstacle_monitor]: [t=174.20s] dynamic hold ON: track 28 at (10.24, 3.04) moving (-0.31, 0.02) m/s: contact in 3.6 s if driving on
+[safety_gate-10] [WARN] [1796025054.492499562] [safety_gate]: [t=174.35s] safety OK -> WAIT_DYNAMIC: moving obstacle predicted across the path
+[safety_gate-10] [INFO] [1796025054.543967101] [safety_gate]: [t=174.40s] safety WAIT_DYNAMIC -> OK: clear
+[controller_server-14] [INFO] [1796025054.608299168] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1796025054.643410290] [safety_gate]: [t=174.50s] safety OK -> WAIT_DYNAMIC: moving obstacle predicted across the path
+[safety_gate-10] [INFO] [1796025055.151994378] [safety_gate]: [t=175.00s] safety WAIT_DYNAMIC -> OK: clear
+[safety_gate-10] [WARN] [1796025055.201906300] [safety_gate]: [t=175.05s] safety OK -> WAIT_DYNAMIC: moving obstacle predicted across the path
+[dynamic_obstacle_monitor-23] [INFO] [1796025055.265060084] [dynamic_obstacle_monitor]: debug: t 175.0 robot (11.22, 3.85) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 357 unexplained 23 clusters 1 tracks [(10.02, 3.0, -0.35, -0.02, 46)]
+[dynamic_obstacle_monitor-23] [INFO] [1796025055.573233030] [dynamic_obstacle_monitor]: [t=175.30s] dynamic hold OFF: no predicted conflict
+[controller_server-14] [INFO] [1796025055.608262790] [controller_server]: Passing new path to controller.
+[safety_gate-10] [INFO] [1796025055.615247741] [safety_gate]: [t=175.45s] safety WAIT_DYNAMIC -> OK: clear
+[dynamic_obstacle_monitor-23] [INFO] [1796025056.279373595] [dynamic_obstacle_monitor]: debug: t 176.0 robot (11.20, 3.85) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 17 clusters 1 tracks [(9.74, 2.97, -0.31, -0.03, 56)]
+[controller_server-14] [INFO] [1796025056.658263282] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025056.780314588] [dynamic_obstacle_monitor]: [t=176.50s] dynamic hold ON: track 28 at (9.84, 2.95) moving (0.28, -0.05) m/s: contact in 2.0 s if driving on
+[safety_gate-10] [WARN] [1796025056.822921717] [safety_gate]: [t=176.65s] safety OK -> WAIT_DYNAMIC: moving obstacle predicted across the path
+[dynamic_obstacle_monitor-23] [INFO] [1796025057.084159865] [dynamic_obstacle_monitor]: [t=176.80s] back off ON: track 28 at (9.93, 2.97) moving (0.31, 0.07) m/s: would reach the robot standing still, backing off
+[safety_gate-10] [WARN] [1796025057.126075099] [safety_gate]: [t=176.95s] safety WAIT_DYNAMIC -> WAIT_BACKOFF: moving obstacle would reach the robot standing still: backing off
+[dynamic_obstacle_monitor-23] [INFO] [1796025057.284909093] [dynamic_obstacle_monitor]: debug: t 177.0 robot (11.20, 3.84) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 359 unexplained 21 clusters 1 tracks [(9.96, 2.98, 0.21, 0.07, 66)]
+[controller_server-14] [INFO] [1796025057.708264090] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025058.305556414] [dynamic_obstacle_monitor]: debug: t 178.0 robot (11.25, 3.98) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 358 unexplained 24 clusters 1 tracks [(10.23, 3.02, 0.27, 0.03, 76)]
+[controller_server-14] [INFO] [1796025058.708299191] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025059.317028902] [dynamic_obstacle_monitor]: debug: t 179.0 robot (11.31, 4.12) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 345 unexplained 26 clusters 1 tracks [(10.49, 3.06, 0.21, 0.03, 86)]
+[controller_server-14] [INFO] [1796025059.758264167] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025059.820550412] [dynamic_obstacle_monitor]: [t=179.50s] back off OFF: track 28 at (10.64, 3.07) moving (0.28, 0.01) m/s: contact in 0.8 s if driving on
+[safety_gate-10] [WARN] [1796025059.863491621] [safety_gate]: [t=179.65s] safety WAIT_BACKOFF -> WAIT_DYNAMIC: moving obstacle predicted across the path
+[dynamic_obstacle_monitor-23] [INFO] [1796025060.324486550] [dynamic_obstacle_monitor]: debug: t 180.0 robot (11.34, 4.23) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 331 unexplained 26 clusters 1 tracks [(10.8, 3.06, 0.36, -0.07, 96)]
+[controller_server-14] [INFO] [1796025060.758263672] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025061.129283670] [dynamic_obstacle_monitor]: [t=180.80s] dynamic hold OFF: no predicted conflict
+[safety_gate-10] [INFO] [1796025061.176806569] [safety_gate]: [t=180.95s] safety WAIT_DYNAMIC -> OK: clear
+[dynamic_obstacle_monitor-23] [INFO] [1796025061.332879208] [dynamic_obstacle_monitor]: debug: t 181.0 robot (11.34, 4.23) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 342 unexplained 26 clusters 1 tracks [(11.06, 3.09, 0.28, -0.0, 106)]
+[safety_gate-10] [WARN] [1796025061.786298872] [safety_gate]: [t=181.55s] safety OK -> SLOW: front obstacle 0.47 m, speed x0.89
+[controller_server-14] [INFO] [1796025061.808266905] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025062.050878890] [dynamic_obstacle_monitor]: [t=181.70s] dynamic hold ON: track 28 at (11.25, 3.13) moving (0.28, 0.03) m/s: contact in 0.0 s if driving on
+[safety_gate-10] [WARN] [1796025062.093717223] [safety_gate]: [t=181.85s] safety SLOW -> WAIT_DYNAMIC: moving obstacle predicted across the path
+[dynamic_obstacle_monitor-23] [INFO] [1796025062.356357640] [dynamic_obstacle_monitor]: debug: t 182.0 robot (11.37, 3.98) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 36 clusters 1 tracks [(11.33, 3.14, 0.28, 0.01, 116)]
+[controller_server-14] [INFO] [1796025062.858267149] [controller_server]: Passing new path to controller.
+[safety_gate-10] [INFO] [1796025063.100867779] [safety_gate]: [t=182.85s] safety WAIT_DYNAMIC -> OK: clear
+[safety_gate-10] [WARN] [1796025063.250438163] [safety_gate]: [t=183.00s] safety OK -> WAIT_DYNAMIC: moving obstacle predicted across the path
+[dynamic_obstacle_monitor-23] [INFO] [1796025063.355087402] [dynamic_obstacle_monitor]: debug: t 183.0 robot (11.35, 3.98) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 352 unexplained 33 clusters 1 tracks [(11.61, 3.13, 0.27, -0.01, 126)]
+[controller_server-14] [ERROR] [1796025063.708331018] [controller_server]: Failed to make progress
+[controller_server-14] [WARN] [1796025063.708450999] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-14] [INFO] [1796025063.727601753] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-14] [INFO] [1796025063.728072991] [controller_server]: Received a goal, begin computing control effort.
+[safety_gate-10] [INFO] [1796025063.752387331] [safety_gate]: [t=183.50s] safety WAIT_DYNAMIC -> OK: clear
+[safety_gate-10] [WARN] [1796025063.802673212] [safety_gate]: [t=183.55s] safety OK -> WAIT_DYNAMIC: moving obstacle predicted across the path
+[controller_server-14] [INFO] [1796025063.878341770] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025064.363615753] [dynamic_obstacle_monitor]: debug: t 184.0 robot (11.35, 4.00) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 355 unexplained 33 clusters 1 tracks [(11.83, 3.1, 0.14, -0.06, 136)]
+[controller_server-14] [INFO] [1796025064.878344462] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025065.082727016] [dynamic_obstacle_monitor]: [t=184.70s] dynamic hold OFF: no predicted conflict
+[safety_gate-10] [INFO] [1796025065.116170288] [safety_gate]: [t=184.85s] safety WAIT_DYNAMIC -> OK: clear
+[dynamic_obstacle_monitor-23] [INFO] [1796025065.383439949] [dynamic_obstacle_monitor]: debug: t 185.0 robot (11.35, 3.98) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 356 unexplained 26 clusters 1 tracks [(12.07, 3.04, 0.26, -0.04, 146)]
+[controller_server-14] [INFO] [1796025065.928342938] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025066.385146796] [dynamic_obstacle_monitor]: debug: t 186.0 robot (11.28, 3.61) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 21 clusters 1 tracks [(12.31, 2.99, 0.18, -0.07, 156)]
+[controller_server-14] [INFO] [1796025066.978345891] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025067.390363987] [dynamic_obstacle_monitor]: debug: t 187.0 robot (11.23, 3.23) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 16 clusters 1 tracks [(12.59, 2.94, 0.28, 0.02, 166)]
+[controller_server-14] [INFO] [1796025067.978344678] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025068.418226102] [dynamic_obstacle_monitor]: debug: t 188.0 robot (11.19, 2.84) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 360 unexplained 19 clusters 1 tracks [(12.36, 2.93, -0.28, 0.01, 176)]
+[controller_server-14] [INFO] [1796025069.028346255] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025069.421543539] [dynamic_obstacle_monitor]: debug: t 189.0 robot (11.13, 2.46) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 331 unexplained 22 clusters 1 tracks [(12.12, 2.88, -0.29, -0.07, 186)]
+[controller_server-14] [INFO] [1796025070.028345035] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025070.423602273] [dynamic_obstacle_monitor]: debug: t 190.0 robot (11.07, 2.05) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 274 unexplained 23 clusters 1 tracks [(11.87, 2.83, -0.23, -0.01, 196)]
+[controller_server-14] [INFO] [1796025071.078342994] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025071.432448302] [dynamic_obstacle_monitor]: debug: t 191.0 robot (10.95, 1.71) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 283 unexplained 18 clusters 2 tracks [(11.72, 2.79, 0.12, -0.05, 206), (11.48, 2.87, -0.15, -0.63, 3)]
+[controller_server-14] [INFO] [1796025072.128345550] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025072.447610709] [dynamic_obstacle_monitor]: debug: t 192.0 robot (10.68, 1.44) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 300 unexplained 16 clusters 1 tracks [(11.74, 2.8, 0.14, 0.01, 207), (11.3, 2.85, -0.3, 0.0, 13)]
+[controller_server-14] [INFO] [1796025073.128346470] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025073.450767713] [dynamic_obstacle_monitor]: debug: t 193.0 robot (10.29, 1.32) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 309 unexplained 7 clusters 1 tracks [(11.09, 2.81, -0.07, -0.07, 23)]
+[controller_server-14] [INFO] [1796025074.178348234] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025074.457560712] [dynamic_obstacle_monitor]: debug: t 194.0 robot (9.88, 1.28) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 309 unexplained 0 clusters 0 tracks [(11.08, 2.8, -0.08, -0.08, 24)]
+[controller_server-14] [INFO] [1796025075.178345733] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025075.484479012] [dynamic_obstacle_monitor]: debug: t 195.0 robot (9.44, 1.30) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 286 unexplained 2 clusters 0 tracks [(5.9, 0.3, -0.98, 0.04, 5)]
+[controller_server-14] [INFO] [1796025076.228344704] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025076.489990689] [dynamic_obstacle_monitor]: debug: t 196.0 robot (9.09, 1.31) proc 0.7 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 288 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025077.228345024] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025077.493009412] [dynamic_obstacle_monitor]: debug: t 197.0 robot (8.69, 1.32) proc 0.7 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 289 unexplained 3 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025078.278346892] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025078.509079677] [dynamic_obstacle_monitor]: debug: t 198.0 robot (8.32, 1.30) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 286 unexplained 5 clusters 0 tracks [(4.66, 0.28, -0.55, -0.01, 8), (5.44, 0.28, -0.09, -0.0, 7)]
+[controller_server-14] [INFO] [1796025079.328348069] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025079.524460677] [dynamic_obstacle_monitor]: debug: t 199.0 robot (7.92, 1.28) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 278 unexplained 0 clusters 0 tracks [(4.33, 0.29, -1.63, 0.02, 11), (4.92, 0.28, -0.35, -0.0, 8)]
+[controller_server-14] [INFO] [1796025080.328349461] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025080.528790364] [dynamic_obstacle_monitor]: debug: t 200.0 robot (7.54, 1.28) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 262 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025081.378347676] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025081.539912786] [dynamic_obstacle_monitor]: debug: t 201.0 robot (7.25, 1.28) proc 0.4 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 246 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025082.378342283] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025082.562505247] [dynamic_obstacle_monitor]: debug: t 202.0 robot (6.88, 1.29) proc 0.4 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 245 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025083.428345661] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025083.565973212] [dynamic_obstacle_monitor]: debug: t 203.0 robot (6.41, 1.26) proc 0.4 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 253 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025084.428346429] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025084.573840488] [dynamic_obstacle_monitor]: debug: t 204.0 robot (6.04, 1.24) proc 0.4 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 270 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025085.478347748] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025085.595053172] [dynamic_obstacle_monitor]: debug: t 205.0 robot (5.64, 1.29) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 284 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025086.528687671] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025086.600939322] [dynamic_obstacle_monitor]: debug: t 206.0 robot (5.23, 1.35) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 286 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025087.528397026] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025087.604680382] [dynamic_obstacle_monitor]: debug: t 207.0 robot (4.87, 1.41) proc 0.4 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 289 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025088.579072051] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025088.623651837] [dynamic_obstacle_monitor]: debug: t 208.0 robot (4.49, 1.36) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 285 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025089.578407519] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025089.635878880] [dynamic_obstacle_monitor]: debug: t 209.0 robot (4.13, 1.30) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 307 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025090.628426855] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025090.637831085] [dynamic_obstacle_monitor]: debug: t 210.0 robot (3.72, 1.30) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 305 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025091.628348512] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025091.656608189] [dynamic_obstacle_monitor]: debug: t 211.0 robot (3.37, 1.28) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 293 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796025092.671212903] [dynamic_obstacle_monitor]: debug: t 212.0 robot (3.00, 1.28) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 278 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025092.678343651] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025093.674326966] [dynamic_obstacle_monitor]: debug: t 213.0 robot (2.63, 1.27) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 273 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025093.678341771] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025094.682179471] [dynamic_obstacle_monitor]: debug: t 214.0 robot (2.20, 1.24) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 282 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025094.728344983] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025095.707571557] [dynamic_obstacle_monitor]: debug: t 215.0 robot (1.82, 1.20) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 297 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025095.778345643] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025096.712152228] [dynamic_obstacle_monitor]: debug: t 216.0 robot (1.48, 1.15) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 309 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025096.778344432] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025097.714978238] [dynamic_obstacle_monitor]: debug: t 217.0 robot (1.27, 1.09) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 311 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025097.828344751] [controller_server]: Passing new path to controller.
+[safety_gate-10] [WARN] [1796025098.570710883] [safety_gate]: [t=217.95s] safety OK -> SLOW: front obstacle 0.48 m, speed x0.94
+[safety_gate-10] [INFO] [1796025098.674406203] [safety_gate]: [t=218.05s] safety SLOW -> OK: clear
+[dynamic_obstacle_monitor-23] [INFO] [1796025098.733897257] [dynamic_obstacle_monitor]: debug: t 218.0 robot (1.13, 1.05) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 313 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025098.828347001] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025099.740675842] [dynamic_obstacle_monitor]: debug: t 219.0 robot (1.13, 1.05) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 308 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025099.878409123] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025100.744894998] [dynamic_obstacle_monitor]: debug: t 220.0 robot (1.13, 1.03) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 304 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025100.878341579] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025101.772582204] [dynamic_obstacle_monitor]: debug: t 221.0 robot (1.10, 1.03) proc 0.6 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 302 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025101.928346947] [controller_server]: Passing new path to controller.
+[dynamic_obstacle_monitor-23] [INFO] [1796025102.777302698] [dynamic_obstacle_monitor]: debug: t 222.0 robot (1.09, 1.04) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 302 unexplained 0 clusters 0 tracks []
+[controller_server-14] [INFO] [1796025102.881969056] [controller_server]: Reached the goal!
+[bt_navigator-18] [INFO] [1796025102.917530189] [bt_navigator]: Goal succeeded
+[waypoint_manager-24] [INFO] [1796025102.918800215] [waypoint_manager]: EVENT {"name": "Home", "goal": [1.0, 1.0, 0.0], "outcome": "reached", "attempts": 1, "mission_time_at_result": 222.05, "event": "waypoint_result", "t": 222.248}
+[waypoint_manager-24] [INFO] [1796025103.071376625] [waypoint_manager]: EVENT {"outcome": "DONE", "reached": ["A", "B", "C", "Home"], "skipped": ["D"], "mission_time": 222.2, "event": "mission_done", "t": 222.4}
+[dynamic_obstacle_monitor-23] [INFO] [1796025103.780642901] [dynamic_obstacle_monitor]: debug: t 223.0 robot (1.09, 1.04) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 302 unexplained 0 clusters 0 tracks []
+[safety_gate-10] [INFO] [1796025104.436144590] [safety_gate]: [t=223.75s] safety OK -> IDLE: no fresh /cmd_vel
+[dynamic_obstacle_monitor-23] [INFO] [1796025104.797126655] [dynamic_obstacle_monitor]: debug: t 224.0 robot (1.09, 1.04) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 302 unexplained 0 clusters 0 tracks []
+[dynamic_obstacle_monitor-23] [INFO] [1796025105.816438418] [dynamic_obstacle_monitor]: debug: t 225.0 robot (1.09, 1.04) proc 0.5 ms tf_fail 11 (Lookup would require extrapolation into the past) queued 1 points 302 unexplained 0 clusters 0 tracks []
+[parameter_bridge-29] [INFO] [1796025106.609177862] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-12] [INFO] [1796025106.609277545] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-12] [INFO] [1796025106.609362281] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[lifecycle_manager-21] [INFO] [1796025106.609293414] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-15] [INFO] [1796025106.609392346] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-15] [INFO] [1796025106.609475078] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-15] [INFO] [1796025106.609531302] [smoother_server]: Deactivating
+[smoother_server-15] [INFO] [1796025106.609548864] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[amcl-12] [INFO] [1796025106.609426699] [amcl]: Deactivating
+[amcl-12] [INFO] [1796025106.609445614] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[planner_server-16] [INFO] [1796025106.609422081] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-16] [INFO] [1796025106.609472975] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-16] [INFO] [1796025106.609526954] [planner_server]: Deactivating
+[planner_server-16] [INFO] [1796025106.609558061] [global_costmap.global_costmap]: Deactivating
+[ekf_node-8] [INFO] [1796025106.609417553] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-11] [INFO] [1796025106.609445875] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-11] [INFO] [1796025106.609553673] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-11] [INFO] [1796025106.609610568] [map_server]: Deactivating
+[map_server-11] [INFO] [1796025106.609630815] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[velocity_smoother-20] [INFO] [1796025106.609504893] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-20] [INFO] [1796025106.609602172] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-20] [INFO] [1796025106.609657674] [velocity_smoother]: Deactivating
+[velocity_smoother-20] [INFO] [1796025106.609680426] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[parameter_bridge-4] [INFO] [1796025106.609599357] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-21] [INFO] [1796025106.609619063] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-21] [INFO] [1796025106.609660790] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[behavior_server-17] [INFO] [1796025106.609633981] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-17] [INFO] [1796025106.609685385] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-17] [INFO] [1796025106.609736319] [behavior_server]: Deactivating
+[behavior_server-17] [INFO] [1796025106.609768859] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[bt_navigator-18] [INFO] [1796025106.609655390] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-18] [INFO] [1796025106.609709359] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-18] [INFO] [1796025106.609752909] [bt_navigator]: Deactivating
+[bt_navigator-18] [INFO] [1796025106.609789587] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-13] [INFO] [1796025106.609680787] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-13] [INFO] [1796025106.609748922] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-13] [INFO] [1796025106.609783225] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[waypoint_follower-19] [INFO] [1796025106.609689352] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-19] [INFO] [1796025106.609782023] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-19] [INFO] [1796025106.609848144] [waypoint_follower]: Deactivating
+[waypoint_follower-19] [INFO] [1796025106.609865376] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[controller_server-14] [INFO] [1796025106.610151522] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-14] [INFO] [1796025106.610227522] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-14] [INFO] [1796025106.610276642] [controller_server]: Deactivating
+[controller_server-14] [INFO] [1796025106.610309723] [local_costmap.local_costmap]: Deactivating
+[robot_state_publisher-2] [INFO] [1796025106.610592233] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[metrics_logger-26] metrics_logger: data saved in /home/parth/projects/AMR_NavSim_T1/results/task_a_run21
+[amcl-12] [INFO] [1796025106.619717755] [amcl]: Cleaning up
+[smoother_server-15] [INFO] [1796025106.619785129] [smoother_server]: Cleaning up
+[velocity_smoother-20] [INFO] [1796025106.619892075] [velocity_smoother]: Cleaning up
+[velocity_smoother-20] [INFO] [1796025106.619930676] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[waypoint_follower-19] [INFO] [1796025106.620081894] [waypoint_follower]: Cleaning up
+[bt_navigator-18] [INFO] [1796025106.620271653] [bt_navigator]: Cleaning up
+[map_server-11] [INFO] [1796025106.620919945] [map_server]: Cleaning up
+[map_server-11] [INFO] [1796025106.620960280] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[behavior_server-17] [INFO] [1796025106.621004651] [behavior_server]: Cleaning up
+[waypoint_follower-19] [INFO] [1796025106.625990450] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[velocity_smoother-20] [INFO] [1796025106.627165922] [velocity_smoother]: Destroying
+[map_server-11] [INFO] [1796025106.644326149] [map_server]: Destroying
+[behavior_server-17] [INFO] [1796025106.649942528] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-13] [INFO] [1796025106.652407100] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[waypoint_follower-19] [INFO] [1796025106.653154976] [waypoint_follower]: Destroying
+[smoother_server-15] [INFO] [1796025106.663193176] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[amcl-12] [INFO] [1796025106.671784726] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[smoother_server-15] [INFO] [1796025106.674305782] [smoother_server]: Destroying
+[amcl-12] [INFO] [1796025106.698652666] [amcl]: Destroying
+[behavior_server-17] [INFO] [1796025106.705022861] [behavior_server]: Destroying
+[controller_server-14] [INFO] [1796025106.730050937] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-14] [INFO] [1796025106.740306838] [controller_server]: Cleaning up
+[controller_server-14] [INFO] [1796025106.740621136] [local_costmap.local_costmap]: Cleaning up
+[lifecycle_manager-21] [INFO] [1796025106.745350503] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[INFO] [parameter_bridge-29]: process has finished cleanly [pid 268009]
+[controller_server-14] [INFO] [1796025106.764503836] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-14] [INFO] [1796025106.768339550] [local_costmap.local_costmap]: Destroying
+[bt_navigator-18] [INFO] [1796025106.770490375] [bt_navigator]: Completed Cleaning up
+[bt_navigator-18] [INFO] [1796025106.770554804] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-18] [INFO] [1796025106.773731285] [bt_navigator]: Destroying
+[controller_server-14] [INFO] [1796025106.774480102] [controller_server]: Destroying
+[INFO] [parameter_bridge-4]: process has finished cleanly [pid 267622]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 267617]
+[INFO] [lifecycle_manager-13]: process has finished cleanly [pid 267645]
+[INFO] [velocity_smoother-20]: process has finished cleanly [pid 267687]
+[INFO] [map_server-11]: process has finished cleanly [pid 267638]
+[INFO] [smoother_server-15]: process has finished cleanly [pid 267654]
+[INFO] [waypoint_follower-19]: process has finished cleanly [pid 267682]
+[INFO] [ekf_node-8]: process has finished cleanly [pid 267630]
+[INFO] [behavior_server-17]: process has finished cleanly [pid 267662]
+[INFO] [amcl-12]: process has finished cleanly [pid 267641]
+[INFO] [lifecycle_manager-21]: process has finished cleanly [pid 267692]
+[INFO] [task_a_demo-25]: process has finished cleanly [pid 267748]
+[INFO] [imu_covariance-7]: process has finished cleanly [pid 267628]
+[INFO] [safety_gate-10]: process has finished cleanly [pid 267634]
+[INFO] [scan_relay-9]: process has finished cleanly [pid 267632]
+[INFO] [moving_obstacle-22]: process has finished cleanly [pid 267701]
+[INFO] [ultrasonic_to_range-6]: process has finished cleanly [pid 267626]
+[INFO] [wheel_odometry-5]: process has finished cleanly [pid 267624]
+[INFO] [bt_navigator-18]: process has finished cleanly [pid 267677]
+[INFO] [controller_server-14]: process has finished cleanly [pid 267651]
+[INFO] [waypoint_manager-24]: process has finished cleanly [pid 267739]
+[INFO] [metrics_logger-26]: process has finished cleanly [pid 267763]
+[INFO] [dynamic_obstacle_monitor-23]: process has finished cleanly [pid 267718]
+[INFO] [status_overlay-27]: process has finished cleanly [pid 267773]
+[planner_server-16] [INFO] [1796025107.499874992] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-16] [INFO] [1796025107.499930054] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-16] [INFO] [1796025107.510093604] [planner_server]: Cleaning up
+[planner_server-16] [INFO] [1796025107.512637602] [global_costmap.global_costmap]: Cleaning up
+[planner_server-16] [INFO] [1796025107.513465475] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-16] [INFO] [1796025107.513527288] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[planner_server-16] [INFO] [1796025107.515554456] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-16] [INFO] [1796025107.517259432] [global_costmap.global_costmap]: Destroying
+[planner_server-16] [INFO] [1796025107.518613482] [planner_server]: Destroying
+[INFO] [planner_server-16]: process has finished cleanly [pid 267657]
+[INFO] [ign gazebo-1]: process has finished cleanly [pid 267615]

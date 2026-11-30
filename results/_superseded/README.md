@@ -50,3 +50,21 @@
   - run11: monitor working, but the "in the lane" exception released a hold too early. 214.4 s,
     1 collision episode (box against the robot's side).
   Details: docs/design/08_dynamic_obstacles.md, "What went wrong".
+- task_a_run15 (30 Nov): first run with stand_radius 0.20. 346.0 s, 43 holds, 11 collision
+  episodes, 16 safety stops. The robot was waiting in door C when the box's predicted path grazed
+  its nose even standing still. The "stopping cannot help" exception released the hold, and the
+  robot drove into the box head-on, pushing it off its track. Fixed by the in-lane condition
+  and the clearance comparison (design 08, "What went wrong" 6).
+- task_a_run16, task_a_run17 (30 Nov): with the in-lane rule. Run 16 clean (211.6 s, 0
+  collisions, closest 0.171 m). Run 17: 256.4 s, 4 collision episodes. Nav2 had stopped the
+  robot with its nose at the edge of the box's path; the driving-on prediction was clear, so
+  there was no action, and the box grazed the waiting robot. Fixed by the back-off choice (design
+  08, "What went wrong" 7). Superseded because the final rule differs.
+- task_a_run18 (30 Nov): first run with the back-off. 245.5 s, 0 collisions, closest 0.064 m,
+  2 gate stops, but the back-off toggled 19 times (every 0.1-0.2 s). Fixed by the release delay
+  on the back-off. Superseded because the final rule differs.
+- task_a_run12 to task_a_run14 (30 Nov): the first published Task A numbers (201.4 ± 1.1 s,
+  0 collisions, closest 0.103 m). Rule at the time: "no hold if standing still would be hit,
+  with obstacle_radius 0.30". Clean only by timing: the same rule let the box hit the robot in
+  both GIF recordings (box just reversed near the crossing) and in run 15. Superseded by runs
+  19-21 with the final rule (in-lane condition, back-off, release delays).

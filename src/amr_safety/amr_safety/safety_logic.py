@@ -17,6 +17,9 @@ Rules, checked in this order (the first one that matches wins):
        otherwise, a fresh dynamic hold      -> vx = 0, keep wz.            WAIT_DYNAMIC
        (dynamic_obstacle_monitor predicts a moving obstacle across the path; a stale
        or missing hold is ignored: that monitor is an extra, not the core e-stop)
+     Before 3: a fresh dynamic BACK-OFF (the obstacle would reach the robot even standing
+       still) replaces a forward or turning command by a slow reverse (vx = -backoff_speed,
+       wz = 0), checked like any reverse against the rear ultrasonics.   WAIT_BACKOFF
   4. Moving backward (vx < 0): the same three checks with the rear sensors
                                           (STOP_NO_SENSOR_DATA, STOP_REAR, SLOW).
   5. Otherwise                            -> pass the command through.   OK
@@ -40,9 +43,10 @@ STOP_LIDAR_DROPOUT = 'STOP_LIDAR_DROPOUT'
 STOP_NO_SENSOR_DATA = 'STOP_NO_SENSOR_DATA'
 # Not a STOP_ state: the robot waits for a moving obstacle to pass (not a hazard stop).
 WAIT_DYNAMIC = 'WAIT_DYNAMIC'
+WAIT_BACKOFF = 'WAIT_BACKOFF'      # the same, and the robot reverses out of the obstacle's way
 
 ALL_STATES = (OK, SLOW, IDLE, STOP_FRONT, STOP_REAR, STOP_LIDAR_DROPOUT,
-              STOP_NO_SENSOR_DATA, WAIT_DYNAMIC)
+              STOP_NO_SENSOR_DATA, WAIT_DYNAMIC, WAIT_BACKOFF)
 
 
 @dataclass
@@ -55,6 +59,7 @@ class SafetyParams:
     range_timeout: float = 0.5    # s; ultrasonic older than this = no data
     cmd_timeout: float = 0.5      # s; /cmd_vel older than this = nobody driving
     release_margin: float = 0.0   # m; once stopped, stay stopped until gap >= stop + this
+    backoff_speed: float = 0.15   # m/s; reverse speed on a dynamic back-off
 
     def validate(self):
         """Raise ValueError if the numbers make no sense together."""
@@ -64,6 +69,8 @@ class SafetyParams:
             raise ValueError('slow_distance must be greater than stop_distance')
         if self.release_margin < 0.0:
             raise ValueError('release_margin must be >= 0')
+        if self.backoff_speed < 0.0:
+            raise ValueError('backoff_speed must be >= 0')
         for name in ('scan_timeout', 'range_timeout', 'cmd_timeout'):
             if getattr(self, name) <= 0.0:
                 raise ValueError(f'{name} must be > 0')
@@ -137,7 +144,8 @@ def decide(cmd_vx: float, cmd_wz: float, cmd_age: Optional[float],
            front_min: float, rear_min: float,
            scan_age: Optional[float], front_age: Optional[float],
            rear_age: Optional[float], params: SafetyParams,
-           prev_state: Optional[str] = None, dynamic_hold: bool = False) -> Decision:
+           prev_state: Optional[str] = None, dynamic_hold: bool = False,
+           dynamic_backoff: bool = False) -> Decision:
     """Turn the requested command into a safe one.
 
     cmd_vx, cmd_wz : requested forward (m/s) and turn (rad/s) speed from /cmd_vel
@@ -149,6 +157,7 @@ def decide(cmd_vx: float, cmd_wz: float, cmd_age: Optional[float],
     rear_age       : same for the rear
     prev_state     : the previous decision's state (for the stop hysteresis; None = no memory)
     dynamic_hold   : True if a FRESH dynamic hold is active (the node checks its age)
+    dynamic_backoff: True if a FRESH dynamic back-off is active
     """
     # 1. LiDAR dropout: Nav2 and the costmap are blind, so nothing may move.
     if is_stale(scan_age, params.scan_timeout):
@@ -163,6 +172,15 @@ def decide(cmd_vx: float, cmd_wz: float, cmd_age: Optional[float],
         return Decision(0.0, 0.0, IDLE, 'no fresh /cmd_vel')
     if not (math.isfinite(cmd_vx) and math.isfinite(cmd_wz)):
         return Decision(0.0, 0.0, IDLE, 'invalid /cmd_vel (NaN or inf)')
+
+    # Dynamic back-off: reverse out of a moving obstacle's way (rear sensors still apply).
+    if dynamic_backoff and cmd_vx >= 0.0:
+        d = _check_direction(-params.backoff_speed, 0.0, rear_min, rear_age,
+                             'rear', STOP_REAR, params, prev_state)
+        if d.vx < 0.0:
+            return Decision(d.vx, 0.0, WAIT_BACKOFF,
+                            'moving obstacle would reach the robot standing still: backing off')
+        return d
 
     # 3./4. Check only the side we are driving towards.
     if cmd_vx > 0.0:

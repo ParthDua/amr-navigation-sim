@@ -32,3 +32,14 @@ square_drive:
     stop_hold: 1.0     # s of zero commands at the end
     cmd_topic: "/cmd_vel"
     events_topic: "/mission/events"
+
+status_overlay:
+  ros__parameters:
+    # Text next to the robot in RViz: gate state + latest mission event (demos and GIFs only).
+    frames: ["map", "odom"]   # first frame with a TF to base_frame is used (fault demo: odom)
+    base_frame: base_footprint
+    rate: 5.0                 # Hz
+    text_size: 0.35           # m (letter height)
+    offset_y: 0.9             # m from the robot to the first line (+y = up in the top view)
+    line_gap: 0.45            # m between the two lines
+    event_seconds: 8.0        # s an event line stays visible

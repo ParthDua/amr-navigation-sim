@@ -25,5 +25,6 @@ setup(
         'analyze_odometry = amr_evaluation.analyze_odometry:main',
         'analyze_mission = amr_evaluation.analyze_mission:main',
         'aggregate_runs = amr_evaluation.aggregate_runs:main',
+        'status_overlay = amr_evaluation.status_overlay:main',
     ]},
 )

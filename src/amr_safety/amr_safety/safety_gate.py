@@ -42,7 +42,7 @@ class SafetyGate(Node):
         # ParameterUninitializedException at start-up. ---
         for name in ('rate', 'stop_distance', 'slow_distance', 'scan_timeout',
                      'range_timeout', 'cmd_timeout', 'release_margin',
-                     'dynamic_hold_timeout'):
+                     'dynamic_hold_timeout', 'backoff_speed'):
             self.declare_parameter(name, Parameter.Type.DOUBLE)
         for name in ('front_range_topics', 'rear_range_topics'):
             self.declare_parameter(name, Parameter.Type.STRING_ARRAY)
@@ -55,6 +55,7 @@ class SafetyGate(Node):
             range_timeout=gp('range_timeout').value,
             cmd_timeout=gp('cmd_timeout').value,
             release_margin=gp('release_margin').value,
+            backoff_speed=gp('backoff_speed').value,
         )
         self.params.validate()   # crash early on nonsense config
         rate = gp('rate').value
@@ -74,6 +75,8 @@ class SafetyGate(Node):
         self.hold = False          # last /safety/dynamic_hold and when it arrived
         self.hold_time = None
         self.hold_timeout = gp('dynamic_hold_timeout').value
+        self.backoff = False       # last /safety/dynamic_backoff and when it arrived
+        self.backoff_time = None
         self.rear_topics = rear_topics
 
         # --- Subscriptions. Sensors use best-effort "sensor data" QoS, which also
@@ -81,6 +84,7 @@ class SafetyGate(Node):
         self.create_subscription(Twist, '/cmd_vel', self.on_cmd, 10)
         self.create_subscription(LaserScan, '/scan', self.on_scan, qos_profile_sensor_data)
         self.create_subscription(Bool, '/safety/dynamic_hold', self.on_hold, 10)
+        self.create_subscription(Bool, '/safety/dynamic_backoff', self.on_backoff, 10)
         for topic in self.ranges:
             self.create_subscription(
                 Range, topic, lambda msg, t=topic: self.on_range(t, msg),
@@ -110,6 +114,10 @@ class SafetyGate(Node):
     def on_hold(self, msg):
         self.hold = msg.data
         self.hold_time = self.now_sec()
+
+    def on_backoff(self, msg):
+        self.backoff = msg.data
+        self.backoff_time = self.now_sec()
 
     def on_scan(self, _msg):
         self.scan_time = self.now_sec()
@@ -147,7 +155,9 @@ class SafetyGate(Node):
             self.cmd_vx, self.cmd_wz, self.age(now, self.cmd_time),
             front_min, rear_min, scan_age, front_age, rear_age, self.params, self.state,
             dynamic_hold=self.hold and not is_stale(self.age(now, self.hold_time),
-                                                    self.hold_timeout))
+                                                    self.hold_timeout),
+            dynamic_backoff=self.backoff and not is_stale(self.age(now, self.backoff_time),
+                                                          self.hold_timeout))
 
         out = Twist()
         out.linear.x = float(vx)

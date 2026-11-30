@@ -199,6 +199,8 @@ def test_every_state_is_reachable():
         run(0.4, 0.0, scan_age=None).state,
         run(0.4, 0.0, front_age=None).state,
         decide(0.4, 0.0, FRESH, FAR, FAR, FRESH, FRESH, FRESH, P, dynamic_hold=True).state,
+        decide(0.4, 0.0, FRESH, FAR, FAR, FRESH, FRESH, FRESH, P,
+               dynamic_backoff=True).state,
     }
     assert seen == set(sl.ALL_STATES)
 
@@ -275,3 +277,22 @@ def test_dynamic_hold_blocks_forward_only_and_keeps_turning():
 
 def test_wait_dynamic_is_not_a_stop_state():
     assert not sl.is_stop_state('WAIT_DYNAMIC')
+
+
+def test_dynamic_backoff_reverses_and_respects_the_rear_sensors():
+    p = SafetyParams(backoff_speed=0.15)
+    args = dict(cmd_age=0.0, front_min=float('inf'), rear_min=float('inf'), scan_age=0.0,
+                front_age=0.0, rear_age=0.0, params=p, dynamic_hold=True, dynamic_backoff=True)
+    d = decide(0.3, 0.4, **args)                       # Nav2 wants forward + turn
+    assert (d.vx, d.wz, d.state) == (-0.15, 0.0, 'WAIT_BACKOFF')
+    assert decide(0.0, 0.5, **args).state == 'WAIT_BACKOFF'     # turning swings the nose too
+    assert decide(0.3, 0.0, **{**args, 'rear_min': 0.1}).state == 'STOP_REAR'
+    slow = decide(0.3, 0.0, **{**args, 'rear_min': 0.4})
+    assert slow.state == 'WAIT_BACKOFF' and -0.15 < slow.vx < 0.0
+    assert decide(-0.2, 0.0, **args).state == 'OK'     # Nav2 already reversing: pass through
+    assert decide(0.3, 0.0, **{**args, 'cmd_age': None}).state == 'IDLE'   # nobody driving
+
+
+def test_negative_backoff_speed_rejected():
+    with pytest.raises(ValueError):
+        SafetyParams(backoff_speed=-0.1).validate()
