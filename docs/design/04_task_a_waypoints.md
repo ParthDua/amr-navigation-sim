@@ -24,7 +24,7 @@
 | Reorder must be a permutation of the **remaining** names | Clear rule; rejects typos and duplicates instead of guessing | Partial reorders |
 | Removing the active waypoint cancels its Nav2 goal | The user means "stop going there" | Only allowing removal of queued ones |
 | Moving box is a separate model (`amr_gazebo/models/moving_box.sdf`), spawned by the Task A launch 5 s after start | The SLAM map of rooms.sdf must not contain it, or the static map would keep a phantom box where it started | Box inside rooms.sdf |
-| Box driven by Gazebo's `VelocityControl` system + a small ROS node (`moving_obstacle`) | Simple, reproducible oscillation (x 10.35 <-> 12.15 at y 3.0, 0.3 m/s, flips every 6 s), crossing the route to room C | Scripted trajectory plugins (more config, nothing gained) |
+| Box driven by Gazebo's `VelocityControl` system + a small ROS node (`moving_obstacle`) | Simple, reproducible oscillation (x 9.6 <-> 12.9 at y 3.0, 0.3 m/s, flips every 11 s; first version 10.35-12.15 / 6 s), crossing the route to room C. The box is blind; the robot predicts it (`dynamic_obstacle_monitor`, design doc 08) | Scripted trajectory plugins (more config, nothing gained) |
 | Runtime changes shown by a scripted node (`task_a_demo`) | Same calls every run, so the demo and results are reproducible; the same calls can be typed by hand | Typing service calls during the video only |
 | Unreachable waypoint D at (6.75, -1.0), behind the corridor's south wall | Exercises the blocked policy on every run (D can never succeed) | Waiting for a random blockage |
 
@@ -48,7 +48,7 @@
   - task_a_demo: `add_at: 20.0`, `reorder_at: 25.0`, `blocked_name: D`,
     `blocked_xy: [6.75, -1.0]`, `reorder: [D, C, Home]` (the remaining queue only: B is already active at 25 s).
 - `src/amr_bringup/launch/task_a_waypoints.launch.py`: nav.launch (rooms.sdf, AMCL on
-  maps/rooms.yaml, spawn (1, 1, 0)); after 5 s spawns moving_box at (10.35, 3.0, 0.25) and a
+  maps/rooms.yaml, spawn (1, 1, 0)); after 5 s spawns moving_box at (9.6, 3.0, 0.25) and a
   bridge `/model/moving_box/cmd_vel` (ROS -> Gazebo only, remapped to `/moving_box/cmd_vel` on
   the ROS side); moving_obstacle; waypoint_manager; task_a_demo (arg `demo`, default true);
   metrics.launch (arg `run_name`).
@@ -96,7 +96,19 @@ ros2 topic echo /mission/events
 `index: -1` (or past the end) appends before Home. The reorder list must name exactly the
 remaining waypoints (see `/waypoints/list`), else it is rejected with a message.
 
-## Results (one run each; files in results/)
+## Results
+
+**Final (3 runs with the moving-box prediction, `results/summary_task_a.md`):** task_a_run12–14.
+Every run DONE (A, B, C, Home reached; D skipped). 201.4 ± 1.1 s; reached-waypoint error mean
+0.080 ± 0.016 m (max 0.144 m). 0 collisions, 0 near-misses, 0 gate stops; closest approach
+0.103–0.170 m. The robot waited for the box (WAIT_DYNAMIC) 5, 2 and 0 times (3.96, 4.50 and 0 s).
+EKF final error 0.112 m on average, against 1.57 m for the wheel odometry.
+
+**Before the prediction** (blind box on the first track, task_a_run4–6,
+`results/summary_task_a_before_prediction.md`): 0, 1 and 6 collision episodes. Run 6 took
+441 s with 41 gate stops.
+
+Earlier development runs (one run each; files in results/):
 | | run2 | run3 |
 |---|---|---|
 | Config | camera fix + demo fix, **no** gyro bias calibration | + gyro bias calibration |
@@ -131,14 +143,17 @@ remaining waypoints (see `/waypoints/list`), else it is rejected with a message.
 - **Shutdown tracebacks.** rclpy raises `ExternalShutdownException` on launch SIGINT -> caught in
   every node's `main()`.
 - **Nav2 rejects early goals.** Handled by the resend-without-counting rule.
-- **Close pass with the moving box (run2, 0.014 m).** The box drives blind (it never stops for
-  the robot) and Nav2's costmaps have no motion prediction, so the box can come from behind or
-  the side; the gate stops forward motion only for front ranges. Not fixed: a known limitation.
+- **Close pass with the moving box (run2, 0.014 m; up to 6 collision episodes in run 6).** The
+  box drives blind (it never stops for the robot) and Nav2's costmaps have no motion
+  prediction, so the box can come from behind or the side. The gate stops forward motion only
+  for front ranges. Fixed by the robot-side prediction (design doc 08) and a longer box track
+  that leaves real gaps at door C.
 
 ## Honest limitations
-- The moving box ignores the robot. Nav2 reacts to where the box *is*, not where it is going.
+- The moving box ignores the robot. Nav2 still reacts only to where the box *is*. The
+  prediction is a separate monitor that holds forward motion (constant-velocity assumption, see 08).
 - D is unreachable by design, so every run shows ~70 s spent on D (3 x ~23 s of Nav2 recoveries).
-- Waypoint error is measured with ground truth at the event time; one run per configuration.
+- Waypoint error is measured with ground truth at the event time; three final runs.
 - The policy is the same for every waypoint (one parameter), not per waypoint.
 
 ## Rebuild from scratch

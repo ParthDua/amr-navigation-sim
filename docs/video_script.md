@@ -29,7 +29,11 @@ ros2 launch amr_bringup task_a_waypoints.launch.py run_name:=video_task_a
 - Show: RViz with the map, the path, the costmaps and waypoints A, B, C, Home. Then the robot
   driving.
 - Point out:
-  - The moving box in Gazebo crosses the route to room C. Nav2 replans around it.
+  - The moving box in Gazebo crosses the route to room C. It is blind: it does not react to
+    the robot. Near door C, the robot sees it move with the LiDAR and waits before its predicted
+    path. Show the terminal line `dynamic hold ON: track ... moving (0.25, ...) m/s` and the
+    gate state WAIT_DYNAMIC (`ros2 topic echo /safety/status`). The robot drives on once the box
+    has passed. (Some runs need no wait: it depends on where the box is when the robot arrives.)
   - At about 20 s, `task_a_demo` adds waypoint D at runtime. At about 25 s it reorders the
     remaining waypoints. Show the log lines in the terminal.
   - The same calls by hand (optional):
@@ -107,6 +111,6 @@ ros2 launch amr_bringup fault_demo.launch.py fault:=lidar headless:=false rviz:=
   - EKF vs raw wheel odometry final error: <from report> vs <from report>
   - Coverage and overlap: <from report>
   - Collisions and near-misses: <from report>
-- Say one honest limitation, e.g. "Nav2 does not predict the moving box, so close passes still
-  happen". End with "Built with AI coding assistance; design decisions and custom algorithms are
+- Say one honest limitation, e.g. "the box prediction assumes constant velocity, so when the
+  box turns round it is predicted late; Nav2 itself still treats the box as static". End with "Built with AI coding assistance; design decisions and custom algorithms are
   mine and I can explain them."

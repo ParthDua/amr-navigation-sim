@@ -40,6 +40,8 @@ flowchart LR
   NAV2 -- /cmd_vel --> SG[safety_gate]
   UR -- Range x4 --> SG
   SR -- /scan age --> SG
+  SR -- /scan --> DM[dynamic_obstacle_monitor<br/>Task A: predicts the moving box]
+  DM -- /safety/dynamic_hold --> SG
   SG -- /cmd_vel_safe --> GZ
   GZ -- ground truth --> ML[metrics_logger<br/>coverage_tracker]
   ML --> R[(results/run/)]
@@ -60,7 +62,7 @@ truth is recorded for evaluation only. Full graph, launch tree and requirement m
 | `amr_drivers` | `wheel_odometry` (noise + scale error), `ultrasonic_to_range`, `imu_covariance` |
 | `amr_navigation` | EKF, slam_toolbox, Nav2 params; saved maps |
 | `amr_missions` | `waypoint_manager`, `branch_mission` (py_trees), `coverage_math` / `coverage_path` / `coverage_planner` / `coverage_tracker`, mapping `explore` |
-| `amr_safety` | `safety_gate` (between /cmd_vel and /cmd_vel_safe), `scan_relay` (LiDAR dropout), `fault_driver` |
+| `amr_safety` | `safety_gate` (between /cmd_vel and /cmd_vel_safe), `scan_relay` (LiDAR dropout), `dynamic_obstacle_monitor` (tracks moving objects with the LiDAR and holds forward motion before their predicted path), `fault_driver` |
 | `amr_bringup` | One launch file per task, mapping, fault demo |
 | `amr_evaluation` | `metrics_logger`, `analyze_mission`, `analyze_odometry`, `square_drive` |
 
@@ -154,24 +156,32 @@ bash scripts/build_maps.sh rooms branches coverage   # slam_toolbox + automatic 
   first 200 IMU samples at rest (robot_localization does not estimate bias).
 - **Safety gate**: stop 0.25 m (braking 0.125 m from 0.5 m/s + latency), slow from 0.50 m,
   release at 0.30 m (hysteresis), scan timeout 0.5 s.
+- **Moving-obstacle prediction** (design doc 08): a point is unexplained if no unknown or occupied
+  map cell is within 0.15 m. A track counts as moving at 0.10–1.0 m/s, and only once it has
+  travelled 0.20 m (corners seen from a moving robot jitter but do not travel). The prediction
+  covers 5 s with the robot at 0.35 m/s, plus a 0.15 m margin. A hold ends after 0.5 s without
+  conflict. Each scan is processed only with TF at its own timestamp.
 - **Coverage**: clearance 0.15 m from each wall, requested overlap 0.10, cleaning width = robot
   width 0.50 m. In the 2.0 m corridor: U = 2.0 - 0.3 - 0.5 = 1.2 m, n = ceil(1.2/0.45) + 1 = 4
   lanes, spacing 0.40 m, so the real overlap is 0.20 of the width (rounding up the lane count
   never leaves a gap).
 
-## Results (one headless run each; details in docs/report.md)
-| Run | Result |
+## Results (3 headless runs per task; mean ± std; tables in results/summary_task_*.md, details in docs/report.md)
+| Task | Result |
 |---|---|
-| Task A (`results/task_a_run4`) | 203.0 s; A, B, C, Home reached; D (added at run time, deliberately behind a wall) skipped after 3 tries; waypoint error mean 0.087 m, max 0.154 m; 0 collisions, closest 0.045 m |
-| Task B (`results/task_b_run2`) | 197.4 s; B1 open end, B2 dead end, B3 blocked -> skipped, B4 open end (all as expected); 0 collisions, closest 0.150 m |
-| Task C (`results/task_c_run6`) | 164.3 s; 4 lanes, 3 detours; reachable floor 90.0 % covered (lanes only 79.7 %, area overlap 25.5 % vs 17.6 % from the lane geometry); 0 collisions |
-| EKF vs wheel odometry, final position error | A: 0.244 m vs 2.028 m (36.2 m); B: 0.175 m vs 4.997 m (45.1 m); C: 0.094 m vs 1.742 m (27.8 m) |
+| A (`task_a_run12–14`) | every run DONE: A, B, C, Home reached; D (added at run time, deliberately behind a wall) skipped after 3 tries. 201.4 ± 1.1 s; waypoint error mean 0.080 ± 0.016 m; 0 collisions, 0 near-misses, closest 0.103 m; waited for the moving box 5, 2 and 0 times |
+| A before the prediction (`task_a_run4–6`, `summary_task_a_before_prediction.md`) | 0, 1 and 6 collision episodes; one run took 441 s with 41 gate stops |
+| B (`task_b_run2–4`) | every run: B1 open end, B2 dead end, B3 blocked -> skipped, B4 open end (all as expected). 198.9 ± 2.4 s; 0 collisions, closest 0.084 m |
+| C (`task_c_run6–8`) | every run 4/4 lanes, 151.8 ± 13.0 s; reachable floor 88.8 ± 1.4 % covered (lanes only 78.1 ± 2.7 %, overlap 25.3 % vs 17.6 % from the lane geometry); 0 collisions |
+| EKF vs wheel odometry, final position error (mean of 3) | A: 0.112 vs 1.57 m; B: 0.216 vs 5.71 m; C: 0.144 vs 0.77 m |
 | Ultrasonic e-stop (`results/fault_ultrasonic`) | STOP_FRONT at 0.24 m; stopped 0.264 m from the low box the LiDAR cannot see |
 | LiDAR dropout (`results/fault_lidar`) | stop 0.45 s after the fault, automatic recovery 0.05 s after scans returned |
 
 ## Known limitations
-- One measured run per task (not a statistical sample).
-- The moving obstacle drives blind and Nav2 does not predict motion: close passes are possible.
+- Three measured runs per task: a small sample.
+- The moving box drives blind. The robot's prediction assumes the box keeps a constant velocity
+  and that the robot drives straight; both are re-checked every scan. Nav2 itself still treats
+  the box as static.
 - Task C: some lane-end spins next to the outer wall are refused (rear corner swing vs 0.15 m
   clearance); the lane follower recovers. Coverage of all free floor is ~70 % because the strips
   next to the walls (clearance) are never planned; 90 % of the reachable floor is covered.

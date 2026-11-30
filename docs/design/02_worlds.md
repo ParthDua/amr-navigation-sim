@@ -44,7 +44,7 @@ both sides of its centreline). So free space is 0.05 m inside each line:
      |                 |                 |                 |
  4.0 |      A ^        |      B >        |      C <        |
      |                 |                 |                 |
- 3.0 |                 |          [L]    |  [M]==>  <==    |   M: moving_box, x 10.35 <-> 12.15
+ 3.0 |                 |          [L]    |  [M]==>  <==    |   M: moving_box, x 9.6 <-> 12.9
      |                 |       (7.4,3.0) |                 |   L: low_box (0.12 m tall)
  2.0 +------+     +----+-----+     +-----+-----+     +-----+
      |      door A          door B           door C        |
@@ -64,7 +64,7 @@ both sides of its centreline). So free space is 0.05 m inside each line:
 | Waypoint C | (11.25, 4.0), yaw 3.1416 (180°) | centre of room C; 1.95 m clearance |
 | `static_box` | centre (4.5, 0.65, 0.3), size 0.4 x 0.4 x 0.6 m, static | in the corridor between door A and door B; occupies y 0.45 .. 0.85 |
 | `low_box` | centre (7.4, 3.0, 0.06), size 0.3 x 0.3 x 0.12 m, static | in room B, beside the door B -> B route |
-| `moving_box` | start (10.35, 3.0, 0.25), size 0.4 x 0.4 x 0.5 m, mass 5 kg, mu 0.01 | moves along world x only, between x 10.35 and 12.15 at y = 3.0 |
+| `moving_box` | start (10.35, 3.0, 0.25), size 0.4 x 0.4 x 0.5 m, mass 5 kg, mu 0.01 | moves along world x only, between x 9.6 and 12.9 at y = 3.0 (spawned at 9.6 by the Task A launch; first version 10.35-12.15, see below) |
 
 The waypoint yaws are a proposal for the waypoint YAML; they are not in the SDF (the SDF
 header comment lists the waypoint positions only).
@@ -86,11 +86,12 @@ header comment lists the waypoint positions only).
 - **`moving_box` (dynamic obstacle)**: not static, so physics moves it. The Fortress
   VelocityControl system is attached to the model and listens on the Gazebo topic
   `/model/moving_box/cmd_vel` (`ignition.msgs.Twist`). A ROS node (later) will command
-  +0.3 m/s for 6 s, then -0.3 m/s for 6 s: 0.3 x 6 = 1.8 m of travel, from x = 10.35 to
-  x = 12.15 and back. The route from door C (11.25, 2.0) up to waypoint C (11.25, 4.0) crosses
+  +0.3 m/s for 11 s, then -0.3 m/s for 11 s: 0.3 x 11 = 3.3 m of travel, from x = 9.6 to
+  x = 12.9 and back. (First version: 6 s, x 10.35-12.15. It covered door C's exit almost all
+  the time, so no robot could cross safely; it was lengthened for the moving-obstacle
+  prediction, design doc 08.) The route from door C (11.25, 2.0) up to waypoint C (11.25, 4.0) crosses
   y = 3.0 at x = 11.25, the middle of that range, so the box crosses the robot's path on the
-  B -> C leg. At both ends of the travel the box stays 0.955 m from the room C walls, so
-  small timing drift does not push it into a wall.
+  B -> C leg (and again on the way back).
   - Low friction (mu = mu2 = 0.01): the ground cannot fight the commanded velocity.
   - Inertia from the box formula: Ixx = Iyy = 5(0.4² + 0.5²)/12 = 0.1708,
     Izz = 5(0.4² + 0.4²)/12 = 0.1333 kg m².

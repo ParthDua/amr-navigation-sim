@@ -57,6 +57,7 @@ Command path:
 | 3a | vx > 0 and a front ultrasonic is missing/older than `range_timeout` | `STOP_NO_SENSOR_DATA` | 0 | kept | true |
 | 3b | vx > 0 and front gap < `stop_distance` | `STOP_FRONT` | 0 | kept | true |
 | 3c | vx > 0 and front gap < `slow_distance` | `SLOW` | vx x scale | kept | false |
+| 3d | vx > 0, the front checks allow motion, and a fresh `/safety/dynamic_hold` = true (younger than `dynamic_hold_timeout`) | `WAIT_DYNAMIC` | 0 | kept | false |
 | 4a-c | vx < 0: same three checks with the **rear** sensors | `STOP_NO_SENSOR_DATA` / `STOP_REAR` / `SLOW` | | | |
 | 5 | anything else (clear path, or pure rotation vx = 0) | `OK` | vx | wz | false |
 
@@ -75,6 +76,9 @@ Key ideas:
   on it. Without it the robot doesn't know where it is.
 - **Front/rear combine:** `front_min = min(front_left, front_right)` and
   `front_age = age of the OLDEST of the two`. If one sensor is dead, that side is blocked.
+- **WAIT_DYNAMIC** (Task A only): `dynamic_obstacle_monitor` predicts that driving on would
+  meet the moving box (design doc 08). Forward motion waits and turning is allowed. The metrics
+  count it separately from the STOP states: it is a planned wait, not an emergency stop.
 - **IDLE is not a fault.** Nav2 stops publishing when a goal finishes. The gate then
   sends zeros so Gazebo doesn't keep running the last command.
 
