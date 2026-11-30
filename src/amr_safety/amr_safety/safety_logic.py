@@ -14,6 +14,9 @@ Rules, checked in this order (the first one that matches wins):
        front ultrasonics stale             -> vx = 0, keep wz.            STOP_NO_SENSOR_DATA
        front gap < stop_distance           -> vx = 0, keep wz.            STOP_FRONT
        front gap < slow_distance           -> vx scaled down, keep wz.    SLOW
+       otherwise, a fresh dynamic hold      -> vx = 0, keep wz.            WAIT_DYNAMIC
+       (dynamic_obstacle_monitor predicts a moving obstacle across the path; a stale
+       or missing hold is ignored: that monitor is an extra, not the core e-stop)
   4. Moving backward (vx < 0): the same three checks with the rear sensors
                                           (STOP_NO_SENSOR_DATA, STOP_REAR, SLOW).
   5. Otherwise                            -> pass the command through.   OK
@@ -35,9 +38,11 @@ STOP_FRONT = 'STOP_FRONT'
 STOP_REAR = 'STOP_REAR'
 STOP_LIDAR_DROPOUT = 'STOP_LIDAR_DROPOUT'
 STOP_NO_SENSOR_DATA = 'STOP_NO_SENSOR_DATA'
+# Not a STOP_ state: the robot waits for a moving obstacle to pass (not a hazard stop).
+WAIT_DYNAMIC = 'WAIT_DYNAMIC'
 
 ALL_STATES = (OK, SLOW, IDLE, STOP_FRONT, STOP_REAR, STOP_LIDAR_DROPOUT,
-              STOP_NO_SENSOR_DATA)
+              STOP_NO_SENSOR_DATA, WAIT_DYNAMIC)
 
 
 @dataclass
@@ -104,7 +109,7 @@ def _fmt(x: float) -> str:
 
 def _check_direction(cmd_vx: float, cmd_wz: float, gap: float, age: Optional[float],
                      side: str, stop_state: str, params: SafetyParams,
-                     prev_state: Optional[str] = None) -> Decision:
+                     prev_state: Optional[str] = None, dynamic_hold: bool = False) -> Decision:
     """Apply the stale / stop / slow checks for one direction (side = 'front' or 'rear').
 
     Hysteresis: if the previous decision was this side's stop state, the stop is released only
@@ -132,7 +137,7 @@ def decide(cmd_vx: float, cmd_wz: float, cmd_age: Optional[float],
            front_min: float, rear_min: float,
            scan_age: Optional[float], front_age: Optional[float],
            rear_age: Optional[float], params: SafetyParams,
-           prev_state: Optional[str] = None) -> Decision:
+           prev_state: Optional[str] = None, dynamic_hold: bool = False) -> Decision:
     """Turn the requested command into a safe one.
 
     cmd_vx, cmd_wz : requested forward (m/s) and turn (rad/s) speed from /cmd_vel
@@ -143,6 +148,7 @@ def decide(cmd_vx: float, cmd_wz: float, cmd_age: Optional[float],
     front_age      : age of the OLDEST front ultrasonic reading (None = one never arrived)
     rear_age       : same for the rear
     prev_state     : the previous decision's state (for the stop hysteresis; None = no memory)
+    dynamic_hold   : True if a FRESH dynamic hold is active (the node checks its age)
     """
     # 1. LiDAR dropout: Nav2 and the costmap are blind, so nothing may move.
     if is_stale(scan_age, params.scan_timeout):
@@ -160,8 +166,12 @@ def decide(cmd_vx: float, cmd_wz: float, cmd_age: Optional[float],
 
     # 3./4. Check only the side we are driving towards.
     if cmd_vx > 0.0:
-        return _check_direction(cmd_vx, cmd_wz, front_min, front_age,
-                                'front', STOP_FRONT, params, prev_state)
+        d = _check_direction(cmd_vx, cmd_wz, front_min, front_age,
+                             'front', STOP_FRONT, params, prev_state)
+        if dynamic_hold and d.vx > 0.0:
+            return Decision(0.0, cmd_wz, WAIT_DYNAMIC,
+                            'moving obstacle predicted across the path')
+        return d
     if cmd_vx < 0.0:
         return _check_direction(cmd_vx, cmd_wz, rear_min, rear_age,
                                 'rear', STOP_REAR, params, prev_state)

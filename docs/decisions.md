@@ -34,3 +34,20 @@
   pixels in rooms, branches, coverage). Automatic and in the script, not a hand edit.
 - Why: single spurious LiDAR hits in open floor become 0.45 m inflated keep-out blobs in the
   static costmap, which would push coverage lanes and paths around nothing.
+
+## 30 Nov — Task A moving box stays blind; the robot predicts it (dynamic_obstacle_monitor)
+- The robot holds forward motion (gate state WAIT_DYNAMIC, turning allowed) while a LiDAR-tracked
+  moving object is predicted to touch its footprint within 5 s if it drove on. No hold if the
+  robot is already inside the object's lane (it must clear the lane, not stop in it).
+- The box track is longer (x 9.6-12.9, half period 11 s) so real gaps exist at door C; the box
+  still ignores the robot.
+- Why: in runs 4-6 only the ultrasonic stop prevented contact (closest 0.045 m). Making the box
+  yield was rejected (Parth): it would change the test, not the robot.
+- Rejected: a predicted-obstacle costmap layer (C++ plugin, too much for the time left).
+- Design doc: docs/design/08_dynamic_obstacles.md.
+
+## 30 Nov — Monitor processes a scan only with TF at the scan's own stamp
+- Scans are queued until TF for their stamp exists; no fallback to the latest TF. The map
+  check is a precomputed mask.
+- Why: the fallback misplaced the walls by up to ~1 m while driving (run 9: hold flicker all
+  run), and the per-point cell check starved the TF listener thread (probe: buffer 1-7 s behind).

@@ -1,0 +1,51 @@
+{
+  "params": {
+    "output_dir": "results",
+    "run_name": "task_a_run11",
+    "rate": 10.0,
+    "stale_timeout": 1.0,
+    "spawn_from_first_gt": true,
+    "near_miss_threshold": 0.1,
+    "collision_threshold": 0.02,
+    "footprint": [
+      -0.12,
+      0.48,
+      -0.25,
+      0.25
+    ],
+    "lidar_offset": [
+      0.25,
+      0.0
+    ]
+  },
+  "spawn": [
+    1.0,
+    1.0,
+    5.1768996905128915e-36
+  ],
+  "columns": [
+    "t",
+    "gt_x",
+    "gt_y",
+    "gt_yaw",
+    "gt_odom_x",
+    "gt_odom_y",
+    "gt_odom_yaw",
+    "wheel_x",
+    "wheel_y",
+    "wheel_yaw",
+    "ekf_x",
+    "ekf_y",
+    "ekf_yaw",
+    "amcl_x",
+    "amcl_y",
+    "amcl_yaw",
+    "cmd_vx",
+    "cmd_wz",
+    "safe_vx",
+    "safe_wz",
+    "min_clearance",
+    "min_ultrasonic",
+    "safety_state"
+  ]
+}

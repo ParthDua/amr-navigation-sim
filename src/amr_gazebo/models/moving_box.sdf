@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<!-- Spawned by amr_bringup/launch/task_a_waypoints.launch.py at (10.35, 3.0, 0.25) in rooms.sdf.
+<!-- Spawned by amr_bringup/launch/task_a_waypoints.launch.py at (9.6, 3.0, 0.25) in rooms.sdf.
      It is NOT part of rooms.sdf, so the SLAM map built from rooms.sdf does not contain it
      (otherwise the static map would keep a phantom box where it started).
      amr_missions/moving_obstacle publishes the velocity on /model/moving_box/cmd_vel. -->
@@ -8,8 +8,8 @@
      VelocityControl (attached to this MODEL) listens on the Gazebo topic
      /model/moving_box/cmd_vel (ignition.msgs.Twist, body frame) and holds that
      velocity until the next message; with no message it holds 0.
-     Intended motion: along x only, x 10.35 <-> 12.15 at y = 3.0 (+0.3 m/s for 6 s,
-     then -0.3 m/s for 6 s). It crosses the route door C (11.25, 2.0) -> C (11.25, 4.0). -->
+     Intended motion: along x only, x 9.6 <-> 12.9 at y = 3.0 (+0.3 m/s for 11 s, then
+     -0.3 m/s for 11 s), blind. It crosses the route door C (11.25, 2.0) -> C (11.25, 4.0). -->
 <model name="moving_box">
     <link name="link">
     <inertial>

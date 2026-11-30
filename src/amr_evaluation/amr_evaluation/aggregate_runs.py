@@ -30,6 +30,8 @@ def run_numbers(run_dir):
         'Near-miss episodes': m['near_misses'],
         'Collision episodes': m['collisions'],
         'Safety stop episodes': m['safety_stops'],
+        'Dynamic waits (WAIT_DYNAMIC)': m['dynamic_waits'],
+        'Time waiting (s)': m['dynamic_wait_time'],
     }
     reached = [w for w in m['waypoints'] if w['outcome'] in ('reached', 'succeeded')]
     errs = [w['pos_err'] for w in reached if w['pos_err'] is not None]

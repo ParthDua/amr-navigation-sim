@@ -37,3 +37,16 @@
   wall and try to drive forward 0.57 m into it (refused by Nav2). The next lane change then
   started from a pose already touching lethal cells. Fix: decide the facing side from the
   TARGET lane (coverage_path.py; new tests).
+- task_a_run7 to task_a_run11 (30 Nov): development runs of the moving-obstacle monitor on the
+  new, longer box track (x 9.6-12.9). They are kept because they show what happens without
+  working prediction:
+  - run7: monitor never held (TF lookups blocked in a single-threaded executor). 240.4 s,
+    3 collision episodes, 9 gate stops.
+  - run8: TF fixed, but no hold was ever triggered. 200.2 s, 0 collisions (timing luck).
+  - run9: hold flickered all run: the "latest TF" fallback put the walls in the wrong place.
+    2 collision episodes.
+  - run10: no fallback, but almost every TF lookup at the scan stamp failed. 200.2 s, 0
+    collisions (luck).
+  - run11: monitor working, but the "in the lane" exception released a hold too early. 214.4 s,
+    1 collision episode (box against the robot's side).
+  Details: docs/design/08_dynamic_obstacles.md, "What went wrong".

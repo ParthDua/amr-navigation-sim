@@ -20,7 +20,7 @@ import sys
 
 from amr_evaluation.metrics import (column, count_episodes, finite_min, fmt, mission_window,
                                     path_length, read_csv, read_events, rows_between,
-                                    safety_stops, to_float, waypoint_errors, xy_series)
+                                    safety_stops, to_float, is_wait_state, waypoint_errors, xy_series)
 from amr_evaluation.plotting import get_pyplot
 
 DEFAULTS = {'near_miss_threshold': 0.10, 'collision_threshold': 0.02}
@@ -58,6 +58,7 @@ def analyse(run_dir, near_miss=None, collision=None, hysteresis=0.02):
 
     clearance = column(win_rows, 'min_clearance')
     stops, stops_by_state, stopped_time = safety_stops(events, t_start, t_end)
+    waits, _, wait_time = safety_stops(events, t_start, t_end, in_episode=is_wait_state)
     xs, ys = xy_series(win_rows, 'gt')
 
     return {
@@ -73,6 +74,7 @@ def analyse(run_dir, near_miss=None, collision=None, hysteresis=0.02):
         'min_ultrasonic': finite_min(column(win_rows, 'min_ultrasonic')),
         'safety_stops': stops, 'safety_stops_by_state': stops_by_state,
         'stopped_time': stopped_time,
+        'dynamic_waits': waits, 'dynamic_wait_time': wait_time,
         'path_length': path_length(list(zip(xs, ys))) if xs else None,
     }
 
@@ -97,6 +99,8 @@ def report(name, m):
              f"| Min ultrasonic range | {fmt(m['min_ultrasonic'], 3, ' m')} |",
              f"| Safety stop episodes | {m['safety_stops']} |",
              f"| Time in safety stop | {fmt(m['stopped_time'], 1, ' s')} |",
+             f"| Waits for a moving obstacle (WAIT_DYNAMIC) | {m['dynamic_waits']} |",
+             f"| Time waiting for a moving obstacle | {fmt(m['dynamic_wait_time'], 1, ' s')} |",
              '']
     if m['safety_stops_by_state']:
         parts = ', '.join(f'{k}: {v}' for k, v in sorted(m['safety_stops_by_state'].items()))

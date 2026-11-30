@@ -14,7 +14,11 @@ waypoint_manager:
 moving_obstacle:
   ros__parameters:
     speed: 0.3          # m/s
-    half_period: 6.0    # s each way -> 1.8 m of travel, x 10.35 <-> 12.15
+    # s each way -> 3.3 m of travel, x 9.6 <-> 12.9 (spawn x in task_a_waypoints.launch.py).
+    # The box drives blind. Its first track (x 10.35-12.15, 6 s) covered the whole exit of door C
+    # (x 10.55-11.95), leaving gaps of <= 2.7 s when the robot needs ~2.5-3 s to cross, so no
+    # robot could cross safely (runs task_a_run4-6). This track leaves gaps of ~7 s at the door.
+    half_period: 11.0
     axis: x
     start_delay: 0.0
 

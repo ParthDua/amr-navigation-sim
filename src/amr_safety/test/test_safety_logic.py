@@ -198,6 +198,7 @@ def test_every_state_is_reachable():
         run(-0.4, 0.0, rear=0.1).state,
         run(0.4, 0.0, scan_age=None).state,
         run(0.4, 0.0, front_age=None).state,
+        decide(0.4, 0.0, FRESH, FAR, FAR, FRESH, FRESH, FRESH, P, dynamic_hold=True).state,
     }
     assert seen == set(sl.ALL_STATES)
 
@@ -257,3 +258,20 @@ def test_stop_hysteresis_holds_until_release_distance():
 def test_negative_release_margin_rejected():
     with pytest.raises(ValueError):
         SafetyParams(release_margin=-0.01).validate()
+
+
+def test_dynamic_hold_blocks_forward_only_and_keeps_turning():
+    p = SafetyParams()
+    args = dict(cmd_age=0.0, front_min=float('inf'), rear_min=float('inf'), scan_age=0.0,
+                front_age=0.0, rear_age=0.0, params=p, dynamic_hold=True)
+    d = decide(0.3, 0.4, **args)
+    assert (d.vx, d.wz, d.state) == (0.0, 0.4, 'WAIT_DYNAMIC')
+    assert decide(-0.1, 0.0, **args).state == 'OK'          # reversing is still allowed
+    assert decide(0.0, 0.5, **args).state == 'OK'           # turning in place too
+    # A real front stop keeps its own (more important) state.
+    assert decide(0.3, 0.0, **{**args, 'front_min': 0.1}).state == 'STOP_FRONT'
+    assert decide(0.3, 0.0, **{**args, 'dynamic_hold': False}).state == 'OK'
+
+
+def test_wait_dynamic_is_not_a_stop_state():
+    assert not sl.is_stop_state('WAIT_DYNAMIC')

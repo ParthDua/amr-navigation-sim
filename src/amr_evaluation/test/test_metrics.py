@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from amr_evaluation import analyze_mission, analyze_odometry  # noqa: E402
 from amr_evaluation.metrics import (count_episodes, interpolate_pose, mission_window,  # noqa: E402
                                     path_length, pose_errors, read_events, safety_stops,
+                                    is_wait_state,
                                     to_float, waypoint_errors)
 
 approx = pytest.approx
@@ -124,6 +125,16 @@ def test_safety_stops():
     assert n == 2
     assert by_state == {'STOP_LIDAR_DROPOUT': 1, 'STOP_FRONT': 2}
     assert total == approx(3.0 + 1.0)
+
+
+def test_dynamic_waits_are_separate_from_stops():
+    events = [{'t': t, 'source': 'safety', 'data': {'state': s}, 'raw': ''}
+              for t, s in [(0, 'OK'), (1, 'WAIT_DYNAMIC'), (3, 'OK'), (4, 'WAIT_DYNAMIC'),
+                           (5, 'STOP_FRONT'), (6, 'OK')]]
+    n, _, total = safety_stops(events, in_episode=is_wait_state)
+    assert n == 2 and total == approx(2.0 + 1.0)
+    n, by_state, _ = safety_stops(events)
+    assert n == 1 and by_state == {'STOP_FRONT': 1}
 
 
 def test_safety_stops_in_a_window():

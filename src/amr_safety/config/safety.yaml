@@ -15,6 +15,7 @@ safety_gate:
     scan_timeout: 0.5       # s; = 5 missed LiDAR scans at 10 Hz -> STOP_LIDAR_DROPOUT
     range_timeout: 0.5      # s; = 5 missed ultrasonic readings at 10 Hz -> STOP_NO_SENSOR_DATA
     cmd_timeout: 0.5        # s; no /cmd_vel for this long -> publish zero (IDLE)
+    dynamic_hold_timeout: 0.5  # s; a /safety/dynamic_hold older than this is ignored
     front_range_topics: ["/ultrasonic/us_front_left/range", "/ultrasonic/us_front_right/range"]
     rear_range_topics: ["/ultrasonic/us_rear_left/range", "/ultrasonic/us_rear_right/range"]
 
@@ -24,3 +25,34 @@ scan_relay:
     # -1 = disabled. Example: start 20.0, duration 5.0 -> scans dropped from 20 s to 25 s.
     dropout_start_sec: -1.0
     dropout_duration_sec: -1.0
+
+dynamic_obstacle_monitor:
+  ros__parameters:
+    # Waits before crossing a moving obstacle's path (see amr_safety/dynamic_obstacles.py).
+    # Started only by Task A (the only world with a moving obstacle).
+    map_frame: map
+    base_frame: base_footprint
+    debug_every: 10          # scans between debug log lines (0 = off)
+    free_radius: 0.15        # m; LiDAR point is "unexplained" if all map cells this close are free
+                             # (covers AMCL error ~5-10 cm + the map's wall thickness)
+    max_range: 4.0           # m; further points ignored
+    cluster_gap: 0.20        # m; consecutive points closer than this = one object
+    min_cluster_points: 3
+    assoc_distance: 0.5      # m; max centroid jump between scans (0.3 m/s box: 3 cm/scan)
+    track_timeout: 1.0       # s
+    velocity_alpha: 0.4      # weight of the newest velocity sample
+    min_track_updates: 5     # scans before a track can count as moving (0.5 s at 10 Hz)
+    moving_speed: 0.10       # m/s; slower = static (centroid noise is ~1-2 cm/scan)
+    max_speed: 1.0           # m/s; faster = a wrong match between scans, not an object
+    min_travel: 0.20         # m; net distance a track must cover (static clutter jitters
+                             # in place; the 0.3 m/s box covers 0.2 m in < 1 s)
+    obstacle_radius: 0.30    # m; disc around the centroid (0.4 m box: half-diagonal 0.28)
+    margin: 0.15             # m; extra clearance in the prediction
+    sim_speed: 0.35          # m/s; robot speed assumed (Nav2 max 0.4, slower when turning)
+    horizon: 5.0             # s; covers the ~3 s the robot needs to cross a lane + margin
+    sim_dt: 0.1              # s
+    release_delay: 0.5       # s without a predicted conflict before the hold ends (a turning
+                             # robot's straight-line prediction changes every scan)
+    fp_x_min: -0.14          # robot footprint incl. 0.02 m padding (nav2.yaml footprint)
+    fp_x_max: 0.50
+    fp_half_width: 0.27

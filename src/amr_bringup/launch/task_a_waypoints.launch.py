@@ -46,7 +46,8 @@ def generate_launch_description():
         TimerAction(period=5.0, actions=[
             Node(package='ros_gz_sim', executable='create', output='screen',
                  arguments=['-file', box_sdf, '-name', 'moving_box',
-                            '-x', '10.35', '-y', '3.0', '-z', '0.25']),
+                            # start of its track; speed and half_period in task_a.yaml
+                            '-x', '9.6', '-y', '3.0', '-z', '0.25']),
             Node(package='ros_gz_bridge', executable='parameter_bridge', name='box_bridge',
                  # ']' = ROS -> Gazebo only. One name on both sides, so remap the ROS side.
                  arguments=['/model/moving_box/cmd_vel@geometry_msgs/msg/Twist]ignition.msgs.Twist'],
@@ -55,6 +56,10 @@ def generate_launch_description():
         ]),
         Node(package='amr_missions', executable='moving_obstacle', output='screen',
              parameters=[task_yaml, sim_time]),
+        # Robot side: wait before crossing the moving box's path (WAIT_DYNAMIC in the gate).
+        Node(package='amr_safety', executable='dynamic_obstacle_monitor', output='screen',
+             parameters=[os.path.join(get_package_share_directory('amr_safety'), 'config',
+                                      'safety.yaml'), sim_time]),
         Node(package='amr_missions', executable='waypoint_manager', output='screen',
              parameters=[task_yaml, sim_time, {'waypoints_file': wps_yaml}]),
         Node(package='amr_missions', executable='task_a_demo', output='screen',

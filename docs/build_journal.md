@@ -93,3 +93,23 @@
   clone: DONE 202.4 s, A/B/C/Home reached, D skipped (same as run4). The runner missed the end
   because `distrobox enter -- bash run_headless.sh ... '"event": "mission_done"'` lost the inner
   quotes; use the plain regex `mission_done` (README updated). Stopped by hand.
+
+## 30 Nov: Task A moving obstacle, robot-side prediction
+- Parth chose the robot-side fix (box stays blind) with a longer box track (x 9.6-12.9,
+  half period 11 s). New: amr_safety/dynamic_obstacles.py (+ tests), dynamic_obstacle_monitor
+  node, gate state WAIT_DYNAMIC (forward blocked, turning allowed), design doc 08.
+- run7: monitor never held (TF lookups blocked in the single-threaded executor) ->
+  TransformListener(spin_thread=True).
+- run9: hold flickered all run in rooms without the box; median 117 of ~300 points
+  "unexplained". Probes: at rest 0/303 unexplained; raw TF only 0.01 s behind the scan; but with
+  the per-point 7x7 cell check, the node's TF buffer fell 1-7 s behind, so the "latest TF"
+  fallback placed the scan with an old pose. -> precomputed clear mask, no fallback, tracks must
+  travel >= 0.2 m and stay <= 1 m/s.
+- run10: 1938 TF failures (TF for the scan stamp arrives a few ms after the scan, the 0.05 s
+  wall-clock timeout did not catch it). Mission clean by luck, monitor blind. -> scan queue.
+- metrics: WAIT_DYNAMIC episodes and time are reported separately from safety stops.
+- run11: monitor works (11 TF failures, 0 unexplained points in the rooms, holds only at the
+  box with vx -0.30). DONE 214.4 s, but 1 collision episode: hold ON at 176.5 s and OFF 0.1 s
+  later because the "nose in the padded lane band" exception fired (2 cm inside the margin);
+  the box hit the robot's side at 179.8 s. -> exception is now "would be hit standing still"
+  (real radius, no margin) + HoldFilter release delay 0.5 s (+ the logged case as a test).

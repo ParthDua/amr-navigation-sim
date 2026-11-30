@@ -28,7 +28,7 @@ from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import LaserScan, Range
 from std_msgs.msg import Bool, String
 
-from amr_safety.safety_logic import (OK, IDLE, SafetyParams, decide, is_stop_state,
+from amr_safety.safety_logic import (OK, IDLE, SafetyParams, decide, is_stale, is_stop_state,
                                      range_reading_to_gap)
 
 
@@ -41,7 +41,8 @@ class SafetyGate(Node):
         # config/safety.yaml (no numbers hidden in the code). A missing value raises
         # ParameterUninitializedException at start-up. ---
         for name in ('rate', 'stop_distance', 'slow_distance', 'scan_timeout',
-                     'range_timeout', 'cmd_timeout', 'release_margin'):
+                     'range_timeout', 'cmd_timeout', 'release_margin',
+                     'dynamic_hold_timeout'):
             self.declare_parameter(name, Parameter.Type.DOUBLE)
         for name in ('front_range_topics', 'rear_range_topics'):
             self.declare_parameter(name, Parameter.Type.STRING_ARRAY)
@@ -70,12 +71,16 @@ class SafetyGate(Node):
         # topic -> [gap in metres, receive time]
         self.ranges = {t: [math.inf, None] for t in front_topics + rear_topics}
         self.front_topics = front_topics
+        self.hold = False          # last /safety/dynamic_hold and when it arrived
+        self.hold_time = None
+        self.hold_timeout = gp('dynamic_hold_timeout').value
         self.rear_topics = rear_topics
 
         # --- Subscriptions. Sensors use best-effort "sensor data" QoS, which also
         # accepts reliable publishers. Commands use the default reliable QoS. ---
         self.create_subscription(Twist, '/cmd_vel', self.on_cmd, 10)
         self.create_subscription(LaserScan, '/scan', self.on_scan, qos_profile_sensor_data)
+        self.create_subscription(Bool, '/safety/dynamic_hold', self.on_hold, 10)
         for topic in self.ranges:
             self.create_subscription(
                 Range, topic, lambda msg, t=topic: self.on_range(t, msg),
@@ -101,6 +106,10 @@ class SafetyGate(Node):
         self.cmd_vx = msg.linear.x
         self.cmd_wz = msg.angular.z
         self.cmd_time = self.now_sec()
+
+    def on_hold(self, msg):
+        self.hold = msg.data
+        self.hold_time = self.now_sec()
 
     def on_scan(self, _msg):
         self.scan_time = self.now_sec()
@@ -136,7 +145,9 @@ class SafetyGate(Node):
 
         vx, wz, state, reason = decide(
             self.cmd_vx, self.cmd_wz, self.age(now, self.cmd_time),
-            front_min, rear_min, scan_age, front_age, rear_age, self.params, self.state)
+            front_min, rear_min, scan_age, front_age, rear_age, self.params, self.state,
+            dynamic_hold=self.hold and not is_stale(self.age(now, self.hold_time),
+                                                    self.hold_timeout))
 
         out = Twist()
         out.linear.x = float(vx)

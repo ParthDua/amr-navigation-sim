@@ -157,6 +157,10 @@ def is_stop_state(state):
     return isinstance(state, str) and state.startswith('STOP')
 
 
+def is_wait_state(state):
+    return state == 'WAIT_DYNAMIC'
+
+
 def overlap(a0, a1, t0, t1):
     """Length of the part of [a0, a1] inside the window [t0, t1] (None = no limit)."""
     lo = a0 if t0 is None else max(a0, t0)
@@ -164,8 +168,11 @@ def overlap(a0, a1, t0, t1):
     return max(0.0, hi - lo)
 
 
-def safety_stops(events, t0=None, t1=None):
+def safety_stops(events, t0=None, t1=None, in_episode=is_stop_state):
     """Safety stop episodes from the 'safety' events (one event per state change).
+
+    `in_episode(state)` says which states belong to an episode: by default every STOP_* state;
+    `is_wait_state` counts the WAIT_DYNAMIC waits for a moving obstacle instead.
 
     An episode starts when the state changes from a non-STOP state into a STOP_* state;
     STOP_FRONT -> STOP_NO_SENSOR_DATA is still the same episode. Only episodes that START
@@ -183,7 +190,7 @@ def safety_stops(events, t0=None, t1=None):
             continue
         state, t = e['data'].get('state'), e['t']
         last_t = t
-        if is_stop_state(state):
+        if in_episode(state):
             if in_window(t):
                 by_state[state] = by_state.get(state, 0) + 1
             if not inside:
