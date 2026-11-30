@@ -1,0 +1,88 @@
+{
+ "floor": {
+  "coverage_pct": 66.82,
+  "overlap_pct": 64.23,
+  "cells": 6112
+ },
+ "floor_lanes_only": {
+  "coverage_pct": 55.89,
+  "overlap_pct": 23.42,
+  "cells": 6112
+ },
+ "reachable": {
+  "coverage_pct": 87.29,
+  "overlap_pct": 65.72,
+  "cells": 3910
+ },
+ "reachable_lanes_only": {
+  "coverage_pct": 75.06,
+  "overlap_pct": 24.94,
+  "cells": 3910
+ },
+ "plan": {
+  "measured_width": 2.0,
+  "left": 1.0,
+  "right": 1.0,
+  "front": 6.743,
+  "lane_length": 5.793,
+  "n_lanes": 4,
+  "shift": 0.3999,
+  "offsets_from_left": [
+   0.4,
+   0.7999,
+   1.1998,
+   1.5997
+  ],
+  "actual_overlap": 0.2002,
+  "robot_width": 0.5,
+  "overlap": 0.1,
+  "clearance": 0.15,
+  "corridor_origin": [
+   1.001,
+   1.0
+  ],
+  "corridor_yaw": -0.0013,
+  "lanes_world": [
+   [
+    [
+     1.001,
+     0.6
+    ],
+    [
+     6.794,
+     0.592
+    ]
+   ],
+   [
+    [
+     6.793,
+     0.192
+    ],
+    [
+     1.0,
+     0.2
+    ]
+   ],
+   [
+    [
+     1.0,
+     -0.2
+    ],
+    [
+     6.793,
+     -0.207
+    ]
+   ],
+   [
+    [
+     6.792,
+     -0.607
+    ],
+    [
+     0.999,
+     -0.6
+    ]
+   ]
+  ]
+ }
+}
