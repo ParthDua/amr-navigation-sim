@@ -147,14 +147,17 @@ bash scripts/build_maps.sh rooms branches coverage   # slam_toolbox + automatic 
   first 200 IMU samples at rest (robot_localization does not estimate bias).
 - **Safety gate**: stop 0.25 m (braking 0.125 m from 0.5 m/s + latency), slow from 0.50 m,
   release at 0.30 m (hysteresis), scan timeout 0.5 s.
-- **Coverage**: clearance 0.15 m from each wall, overlap 0.20, cleaning width = robot width 0.50 m.
+- **Coverage**: clearance 0.15 m from each wall, requested overlap 0.10, cleaning width = robot
+  width 0.50 m. In the 2.0 m corridor: U = 2.0 - 0.3 - 0.5 = 1.2 m, n = ceil(1.2/0.45) + 1 = 4
+  lanes, spacing 0.40 m, so the real overlap is 0.20 of the width (rounding up the lane count
+  never leaves a gap).
 
 ## Results (one headless run each; details in docs/report.md)
 | Run | Result |
 |---|---|
 | Task A (`results/task_a_run4`) | 203.0 s; A, B, C, Home reached; D (added at run time, deliberately behind a wall) skipped after 3 tries; waypoint error mean 0.087 m, max 0.154 m; 0 collisions, closest 0.045 m |
 | Task B (`results/task_b_run2`) | 197.4 s; B1 open end, B2 dead end, B3 blocked -> skipped, B4 open end (all as expected); 0 collisions, closest 0.150 m |
-| Task C (`results/task_c_run6`) | 164.3 s; 4 lanes, 3 detours; reachable floor 90.0 % covered (lanes only 79.7 %, overlap 25.5 % vs 20 % planned); 0 collisions |
+| Task C (`results/task_c_run6`) | 164.3 s; 4 lanes, 3 detours; reachable floor 90.0 % covered (lanes only 79.7 %, area overlap 25.5 % vs 17.6 % from the lane geometry); 0 collisions |
 | EKF vs wheel odometry, final position error | A: 0.244 m vs 2.028 m (36.2 m); B: 0.175 m vs 4.997 m (45.1 m); C: 0.094 m vs 1.742 m (27.8 m) |
 | Ultrasonic e-stop (`results/fault_ultrasonic`) | STOP_FRONT at 0.24 m; stopped 0.264 m from the low box the LiDAR cannot see |
 | LiDAR dropout (`results/fault_lidar`) | stop 0.45 s after the fault, automatic recovery 0.05 s after scans returned |

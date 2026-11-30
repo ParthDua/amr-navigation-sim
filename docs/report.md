@@ -1,0 +1,104 @@
+# Task 1 report: AMR navigation in simulation
+
+Gazebo Fortress + ROS 2 Humble, diff-drive robot 0.60 x 0.50 m. Every number below comes from a
+headless run in `results/<run>/` (trajectory.csv, events.csv, launch.log), analysed with
+`amr_evaluation` (`analyze_mission`, `analyze_odometry`) and the coverage tracker. One run per
+task; runs that were superseded by a fix are kept in `results/_superseded/` with the reason.
+
+## Setup in one paragraph
+Noisy sensors: 2D LiDAR (1 cm noise), 4 ultrasonics at 8 cm height, a depth camera, an IMU with
+bias, and my own wheel odometry with ±0.5 % wheel-radius error and random slip. Gazebo's perfect
+odometry and TF are not used. robot_localization's EKF fuses the wheel speed and the IMU yaw rate
+(gyro bias averaged at start-up). Maps were built with slam_toolbox while Nav2 followed an
+automatic explore route; task runs use map_server + AMCL. The costmaps use the LiDAR, the
+ultrasonics (range layer) and the depth camera (voxel layer, local costmap). A separate safety
+gate sits between Nav2's `/cmd_vel` and the robot.
+
+## Results
+
+| | Task A: waypoints | Task B: branches | Task C: coverage |
+|---|---|---|---|
+| Run | task_a_run4 | task_b_run2 | task_c_run6 |
+| Outcome | DONE: A, B, C, Home reached; D skipped | DONE: all 4 branch outcomes as expected | DONE: 4/4 lanes |
+| Mission time | 203.0 s | 197.4 s | 164.3 s |
+| Path length (ground truth) | 36.2 m | 45.1 m | 27.8 m |
+| Waypoint error (reached) | mean 0.087 m, max 0.154 m; heading 12.0° | – | – |
+| Closest approach (LiDAR to footprint) | 0.045 m | 0.150 m | 0.046 m |
+| Near-misses (< 0.10 m) / collisions (< 0.02 m) | 1 / 0 | 0 / 0 | 4 / 0 |
+| Safety-gate stops | 3 (2.9 s) | 1 (0.4 s) | 0 |
+| Final error: wheel odom / EKF / AMCL | 2.028 / 0.244 / 0.061 m | 4.997 / 0.175 / 0.079 m | 1.742 / 0.094 / 0.178 m |
+| Final heading error: wheel / EKF | 31.5° / 2.3° | 39.1° / 1.4° | 24.1° / 0.7° |
+
+**Task A details.** Waypoint D is added at run time (service `/waypoints/add`) on purpose behind
+a wall. The queue is then reordered to [D, C, Home]. Nav2 aborts D three times and the manager
+skips it (policy `skip` after `max_retries`), as intended. A box moves back and forth across the
+corridor; the three safety stops were the robot crossing the box's track (checked in
+trajectory.csv). A previous run
+(task_a_run3, before the depth-frame fix) gave 197.6 s and a mean error of 0.077 m, so the result
+repeats within ~1 cm.
+
+**Task B details.** The behaviour tree (py_trees) visits each branch: B1 open end, B2 dead end,
+B3 blocked by a box (Nav2 fails, the branch is logged and skipped), B4 open end, then Home.
+Classification uses the LiDAR at the branch end (front / left / right distances).
+
+**Task C details.** The width is measured from the LiDAR: 1.999 m (world 2.0 m). With clearance
+c = 0.15 m, robot width w = 0.50 m and requested overlap o = 0.10: usable width U = W − 2c − w =
+1.2 m, maximum spacing w(1 − o) = 0.45 m, lanes n = ceil(U / 0.45) + 1 = 4, spacing U/(n − 1) =
+0.40 m (real overlap 0.20 of the width; rounding up never leaves a gap). The box on the lanes is
+detected from the LiDAR; the robot detours through the corridor middle and rejoins the lane
+(3 detours).
+
+| Coverage (5 cm grid, ground-truth pose, 0.50 m cleaning width) | Covered | Overlap (cells covered 2+ times / covered) |
+|---|---|---|
+| Reachable floor (cells a lane can reach), all motion | **90.0 %** | 54.7 % |
+| Reachable floor, lane-following only | 79.7 % | 25.5 % (lane geometry alone: 17.6 %) |
+| All free floor incl. the 0.15 m wall strips, all motion | 70.0 % | 53.5 % |
+
+"All motion" also counts turns, lane changes and detours; they pass over cleaned floor, which is
+why that overlap is high. Coverage image: `results/task_c_run6/coverage.png`.
+
+**EKF vs raw odometry.** Over all three tasks the EKF's final error is 8–29 times smaller than
+the wheel odometry's (0.094–0.244 m against 1.74–5.00 m). Its heading error stays under 2.3°,
+against 24–39° for the wheels: the gyro fixes the heading, which is what makes wheel odometry
+drift. A separate 0.8 m square test (two laps) gave 0.016 m (EKF) against 0.098 m (wheel).
+
+**Faults** (`fault_demo.launch.py`, no planner: a "blind" driver keeps commanding forward).
+
+| Fault | Detection | Reaction | Recovery |
+|---|---|---|---|
+| Low box (0.12 m) under the LiDAR plane, 0.3 m/s | front ultrasonics: SLOW at 0.47 m, STOP_FRONT at 0.24 m | stopped 0.264 m from the box (ground truth) | when the command stops |
+| LiDAR dropout, 5 s, at 0.2 m/s | 0.45 s after the fault (`/scan` older than 0.5 s) | full stop (STOP_LIDAR_DROPOUT) | automatic, 0.05 s after scans returned |
+
+## Failure analysis (what went wrong and what I changed)
+1. **Depth cloud in the wrong frame.** Fortress publishes the cloud x-forward, but it was labelled
+   with the optical (z-forward) frame. The floor appeared as a lethal block beside the robot, and
+   Nav2's spin/backup refused to move. Fix: frame `camera_link`. Found by dumping the costmap.
+2. **LiDAR saw its own camera mast.** Clearance was 0 in every row of the first Task A run. Fix:
+   camera mounted at 0.22 m, below the scan plane (0.25 m).
+3. **Gyro bias.** The EKF drifted 0.077°/s at rest; robot_localization does not estimate bias.
+   Fix: average 200 IMU samples at start. The remaining bias (≈ 0.0024/√200 rad/s) still gives
+   ~2° heading drift in 3 min. In Task A run4 that grows into 0.24 m on the last 7 m straight;
+   AMCL corrects it in the map frame (0.061 m). Fix for later: more samples.
+4. **Coverage lane changes.** A diff-drive robot cannot move sideways, and the front overhang
+   (0.48 m) cannot face a nearby wall. NavigateToPose turned it to the wall. My manoeuvre: spin
+   to face the corridor middle, drive or back up the lateral distance, spin to the lane heading.
+   Two bugs on the way: Nav2's Spin collision check looked 2 s ahead, past its target heading,
+   into the wall (fix: 0.3 s); and "face the middle" decided from the robot's side faced the wall
+   when the robot stood 1 mm off centre (fix: decide from the target lane).
+5. **Still not solved.** In Task C, 3 spins and 1 drive at lane ends next to the outer wall were
+   refused ("Collision Ahead"). At 0.15 m clearance the axle is ~0.40 m from the wall and the
+   padded rear corner swings out 0.30 m, so a few cm of lane error is enough. The lane follower
+   recovered every time. A clearance of ~0.20 m would avoid it but leave wider strips uncleaned.
+6. **Safety-gate flicker.** With ~1 cm ultrasonic noise at the 0.25 m threshold, the gate
+   switched STOP/SLOW 14 times in 3 s. Fix: release the stop only above 0.30 m (hysteresis).
+7. **Near-misses.** Task A's closest approach (0.045 m, t = 150.7 s) and all three gate stops
+   were where the robot crossed the moving box's track (x 10.35–12.15 m, y 3.0 m). The box
+   drives blind and Nav2 does not predict motion, so only the gate stopped the robot. Task C's
+   (0.046 m) was on lane 0 next to the wall after a detour, and at the following lane-end turn.
+   No episode came under the 0.02 m collision threshold.
+
+## Limitations
+One run per task (no statistics). Ultrasonics miss obstacles lower than 8 cm. The IMU orientation
+from Gazebo is noise-free, so only the gyro rate is fused. The Docker image was written but not
+build-tested. Everything runs in simulation; a real robot needs a hardware e-stop beside the
+software gate.

@@ -125,7 +125,7 @@ From `results/task_c_run6` (one run, 30 Nov; `coverage.json`, `mission_summary.m
 | Metric | Value |
 |---|---|
 | Measured corridor width (from /scan) | 1.999 m (world: 2.0 m) |
-| Lanes / spacing / actual overlap | 4 lanes, 0.400 m apart, 0.20 (asked 0.20) |
+| Lanes / spacing / actual overlap | 4 lanes, 0.400 m apart; overlap 0.20 of the robot width (asked 0.10; the lane count is rounded up) |
 | Mission time | 164.3 s, outcome DONE, all 4 lanes `ok` |
 | Detours around the box | 3 (lanes 0, 1, 2; lane 3 passes beside it) |
 | Coverage of reachable floor, all motion | 90.03 %, overlap 54.66 % |
@@ -141,7 +141,9 @@ at clearance 0.15 m the axle is ~0.40 m from the wall and the padded rear corner
 0.30 m, so a few cm of lane-following error puts the corner into the wall's lethal band.
 Raising clearance to ~0.20 m would fix it at the cost of a wider uncleaned strip at each wall.
 The "all motion" overlap is high because detours and lane changes pass over cleaned floor; the
-lanes-only overlap (25.5 %) is the one to compare with the planned 20 %.
+lanes-only overlap (25.5 %) is the one to compare with the lane geometry: 4 lanes of 0.50 m
+at 0.40 m spacing overlap in 3 bands of 0.10 m, i.e. 0.3 / 1.7 = 17.6 % of the covered area.
+The extra comes from lane-following wobble and lane re-starts after detours.
 
 ## What went wrong (and the fix)
 - task_c_run5: the robot started 1 mm off the measured centre line, so "face the middle as seen
