@@ -24,7 +24,9 @@ def generate_launch_description():
                               'headless': LaunchConfiguration('headless')}.items()),
 
         Node(package='rviz2', executable='rviz2',
+             # No EKF / odom TF in this launch: view from the robot.
              arguments=['-d', PathJoinSubstitution(
-                 [FindPackageShare('amr_description'), 'rviz', 'amr.rviz'])],
+                 [FindPackageShare('amr_description'), 'rviz', 'amr.rviz']),
+                 '-f', 'base_footprint'],
              parameters=[{'use_sim_time': True}]),
     ])

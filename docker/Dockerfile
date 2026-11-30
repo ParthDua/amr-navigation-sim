@@ -2,8 +2,14 @@
 #
 # Build (from the repo root):
 #   docker build -f docker/Dockerfile -t amr_navsim .
-# Run a task headless:
-#   docker run --rm -it amr_navsim ros2 launch amr_bringup task_a_waypoints.launch.py headless:=true
+# Run a task headless (results land in ./results on the host):
+#   docker run --rm -it -v $PWD/results:/ws/results amr_navsim \
+#     ros2 launch amr_bringup task_a_waypoints.launch.py headless:=true rviz:=false
+# Or unattended until the mission ends:
+#   docker run --rm -v $PWD/results:/ws/results amr_navsim \
+#     bash scripts/run_headless.sh task_a_waypoints.launch.py docker_task_a mission_done 900
+# Tests:
+#   docker run --rm amr_navsim bash -c "python3 -m pytest src/*/test -q"
 # With the Gazebo GUI / RViz on a Linux X11 host:
 #   xhost +local:docker
 #   docker run --rm -it --net=host -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix \
@@ -28,6 +34,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       python3-colcon-common-extensions \
       python3-pytest \
       python3-yaml \
+      python3-matplotlib \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /ws

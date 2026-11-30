@@ -1,0 +1,7 @@
+# Only src/, scripts/ and docker/ are copied into the image; keep the build context small.
+build/
+install/
+log/
+results/
+.git/
+docs/
