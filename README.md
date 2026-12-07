@@ -1,4 +1,4 @@
-# AMR navigation in simulation (HRL assessment, Task 1)
+# AMR navigation in simulation
 
 A differential-drive cleaning-style robot in **Gazebo Fortress + ROS 2 Humble** (ros_gz), with
 noisy sensors, an EKF, SLAM-built maps and AMCL, Nav2, and an independent safety layer. It runs
